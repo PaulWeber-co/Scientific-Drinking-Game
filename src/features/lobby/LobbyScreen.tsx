@@ -204,9 +204,19 @@ export function LobbyScreen() {
                 <span className="t-caption">Code teilen, jeder spielt mit</span>
               </button>
             </div>
-            <button className="btn btn--plain btn--block" onClick={() => setJoinOpen(true)}>
-              Mit Code beitreten ›
-            </button>
+            {/* gleiche Kachel wie die beiden Zustände oben – als eigener Block
+                darunter, damit er als Handlungsschritt sofort ins Auge fällt. */}
+            <div className="lobbychoices lobbychoices--eins">
+              <button
+                className="lobbychoice lobbychoice--beitreten pressable"
+                disabled={busy}
+                onClick={() => setJoinOpen(true)}
+              >
+                <Icon name="qr" size={24} />
+                <span className="t-headline">Mit Code beitreten</span>
+                <span className="t-caption">Du hast schon einen Code?</span>
+              </button>
+            </div>
             {lastCode && (
               <button
                 className="btn btn--plain btn--block"

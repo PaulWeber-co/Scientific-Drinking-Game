@@ -342,7 +342,7 @@ describe('Spielweise und Spieleauswahl', () => {
 
   it('öffnet das Beitreten über den Textknopf', () => {
     mount();
-    fireEvent.click(screen.getByRole('button', { name: 'Mit Code beitreten ›' }));
+    fireEvent.click(screen.getByRole('button', { name: /^Mit Code beitreten/ }));
     expect(screen.getByPlaceholderText('CODE')).toBeInTheDocument();
   });
 
@@ -350,7 +350,7 @@ describe('Spielweise und Spieleauswahl', () => {
     let fail!: () => void;
     const joinOnline = vi.fn(() => new Promise<void>((_, reject) => { fail = () => reject(new Error()); }));
     mount(party({ joinOnline, error: 'Lobby nicht gefunden' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Mit Code beitreten ›' }));
+    fireEvent.click(screen.getByRole('button', { name: /^Mit Code beitreten/ }));
     fireEvent.change(screen.getByPlaceholderText('CODE'), { target: { value: 'abc123' } });
     fireEvent.click(screen.getByRole('button', { name: 'Beitreten' }));
     expect(screen.getByRole('button', { name: 'Beitreten …' })).toBeDisabled();
