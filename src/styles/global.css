@@ -2858,6 +2858,10 @@ body:has(.native-tabbar-anchor) .updatebar {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--s-3);
 }
+/* Eine Kachel in voller Breite – für „Mit Code beitreten". */
+.lobbychoices--eins {
+  grid-template-columns: minmax(0, 1fr);
+}
 .lobby-player-row--guest {
   gap: 0;
   padding: 0 var(--s-4) 0 0;
@@ -2884,6 +2888,16 @@ body:has(.native-tabbar-anchor) .updatebar {
 .lobbychoice--aktiv {
   border-color: var(--brand);
   background: color-mix(in srgb, var(--brand) 10%, var(--surface));
+}
+/* Beitreten ist eine Einladung, aber nicht der Standardweg: darum dezente
+   Marke statt des vollen Brand-Grün. */
+.lobbychoice--beitreten {
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--brand) 45%, var(--surface-3));
+  color: var(--brand);
+}
+.lobbychoice--beitreten .t-caption {
+  color: var(--label-2);
 }
 .lobbychoice:disabled {
   opacity: 0.6;

@@ -130,6 +130,11 @@ const VARIANTS: Record<string, unknown>[] = [
   { special: 'bombe', preset: 'alle', rule: 'noEvenBids', on: true, length: 'kurz', suit: 0 },
   { special: 'hexe', preset: 'klassisch', rule: 'forehead', on: false, length: 'voll', suit: -1 },
   { suit: 2, shape: 'magier', take: -1, value: -1 },
+  // UNO: die Farbe, die zu einer schwarzen Karte gesagt wird. -1 ist keine
+  // Farbe – der Reducer faellt dann auf die haeufigste Farbe der Resthand zurueck.
+  { color: 0 },
+  { color: 3 },
+  { color: -1 },
   // Meme-Duell: Texte fürs Meme, Bastelzeit und ein Modus, den es dort gibt.
   // Die Stimme selbst hängt am gerade gezeigten Meme – die liefert
   // `memeVariants()` aus dem Zustand.
@@ -465,6 +470,7 @@ describe('Registry', () => {
         'never-have-i-ever',
         'schaetzfrage',
         'truth-or-dare',
+        'uno',
         'wer-bin-ich',
         'wortbombe',
         'zwei-wahrheiten',
