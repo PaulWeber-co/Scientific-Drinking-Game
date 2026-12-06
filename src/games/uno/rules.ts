@@ -110,9 +110,13 @@ export function shuffledDeck(rng: () => number = Math.random): number[] {
 }
 
 /**
- * Der Startstapel: Eine Sonderkarte liegt offen, wie es das Spiel vorgibt –
- * keine +4-Karte, denn die darf ja gar nicht am Anfang gelegt werden. Ist
- * es eine +2-Karte, beginnt der nächste Spieler mit zwei Karten.
+ * Der Startstapel: Es liegt eine Ziffernkarte offen.
+ *
+ * Das Grundspiel lässt auch Sonderkarten offen liegen und rechnet ihre
+ * Wirkung auf die erste Person. Diese App legt stattdessen eine Ziffer hin:
+ * niemand soll schon beim Verteilen zwei Karten ziehen oder eine Farbe
+ * ansagen müssen, bevor er überhaupt eine Karte in der Hand hat. Die Karte
+ * wandert nach unten, sie geht nicht verloren.
  */
 export function startDiscard(rng: () => number = Math.random): {
   deck: number[];
@@ -121,8 +125,7 @@ export function startDiscard(rng: () => number = Math.random): {
   const deck = shuffledDeck(rng);
   // Hinten ziehen: der Ablagestapel kommt aus dem Stapelende.
   let top = deck.pop()!;
-  while (top === WILD_DRAW) {
-    // Nach unten schieben und weiterziehen, damit die +4 nicht verloren geht.
+  while (kindOf(top) !== 'zahl') {
     deck.unshift(top);
     top = deck.pop()!;
   }
