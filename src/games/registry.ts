@@ -19,7 +19,6 @@ import { meta as kategorien } from './kategorien/meta';
 import { meta as ersteZeile } from './erste-zeile/meta';
 import { meta as stichmagie } from './stichmagie/meta';
 import { meta as werBinIch } from './wer-bin-ich/meta';
-import { meta as uno } from './uno/meta';
 
 /**
  * Zentrale Spiele-Registry.
@@ -60,7 +59,6 @@ export const GAMES: GameMeta[] = [
   ersteZeile,
   stichmagie,
   werBinIch,
-  uno,
 ];
 
 /** Ein literaler import() je Spiel, damit Vite je Spiel einen Chunk baut. */
@@ -85,7 +83,6 @@ const LOADERS: Record<string, () => Promise<GameDefinition>> = {
   'erste-zeile': () => import('./erste-zeile').then((m) => m.ersteZeile),
   stichmagie: () => import('./stichmagie').then((m) => m.stichmagie),
   'wer-bin-ich': () => import('./wer-bin-ich').then((m) => m.werBinIch),
-  uno: () => import('./uno').then((m) => m.uno),
 };
 
 const INDEX = new Map(GAMES.map((g) => [g.id, g]));
