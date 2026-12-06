@@ -16,6 +16,7 @@ import {
   type Color,
 } from './rules';
 import { botMove } from './bot';
+import { baseFor, roundGoal } from '../shared/rounds';
 
 /**
  * UNO – der Spielablauf als Reducer.
@@ -44,6 +45,12 @@ export interface Seat {
 export interface Options {
   /** Ab welcher Punktzahl die Partie endet. */
   target: number;
+  /**
+   * Obergrenze in Händen (`null`: nur die Punktzahl entscheidet). Die
+   * Spielseite nennt dem Pair eine Rundenzahl, bevor es startet – damit die
+   * Ansage stimmt, hält sich die Partie daran.
+   */
+  goal: number | null;
   /** Vergiss-Ruf kostet zwei Karten. Aus zu haben für eine ruhige Runde. */
   unoStrafe: boolean;
   length: GameLength;
@@ -89,6 +96,7 @@ export interface State {
 
 export const DEFAULT_OPTIONS: Options = {
   target: TARGET_POINTS,
+  goal: null,
   unoStrafe: true,
   length: 'mittel',
 };
@@ -144,12 +152,27 @@ export function targetFor(length: GameLength): number {
   return TARGET_POINTS;
 }
 
+/**
+ * So viele Hände darf die Partie höchstens laufen. Das ist genau die Zahl,
+ * die die Spielseite vor dem Start nennt – dieselbe Rechnung, damit die
+ * Ansage stimmt. „Ohne Ende" lässt sie frei.
+ */
+export function goalFor(length: GameLength): number | null {
+  return roundGoal(baseFor('uno'), length);
+}
+
+/** Ist die Partie entschieden – über die Punkte oder über die Rundenzahl? */
+export function isDone(s: Pick<State, 'scores' | 'options' | 'round'>): boolean {
+  if (Object.values(s.scores).some((v) => v >= s.options.target)) return true;
+  return s.options.goal != null && s.round >= s.options.goal;
+}
+
 export function createState(players: GamePlayer[]): State {
   const seats = toSeats(rosterOf(players));
   const length = lengthDefault();
   return {
     phase: 'setup',
-    options: { ...DEFAULT_OPTIONS, target: targetFor(length), length },
+    options: { ...DEFAULT_OPTIONS, target: targetFor(length), goal: goalFor(length), length },
     seats,
     deck: [],
     discard: [],
@@ -304,7 +327,7 @@ function finishRound(s: State, winner: string): State {
     phase: 'roundEnd',
     log: note(s, `${nameOf(s, winner)} ist Karten los.`),
   };
-  return scores[winner] >= s.options.target ? { ...next, phase: 'over' } : next;
+  return isDone(next) ? { ...next, phase: 'over' } : next;
 }
 
 function core(state: State, action: GameAction, players: GamePlayer[]): State {
@@ -343,8 +366,7 @@ function core(state: State, action: GameAction, players: GamePlayer[]): State {
 
     case 'nextRound': {
       if (state.phase !== 'roundEnd') return state;
-      const done = Object.values(state.scores).some((v) => v >= state.options.target);
-      if (done) return { ...state, phase: 'over', turn: '' };
+      if (isDone(state)) return { ...state, phase: 'over', turn: '' };
       return deal({ ...state, dealer: (state.dealer + 1) % state.seats.length });
     }
 

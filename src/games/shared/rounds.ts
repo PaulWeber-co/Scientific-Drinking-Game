@@ -50,6 +50,9 @@ export const ROUND_BASES: Record<string, number> = {
   // Die Rundenzahl gibt das Deck vor (siehe `rounds` in stichmagie/meta.ts).
   // Der Wert hier greift nur, wo jemand die Funktion nicht fragt.
   stichmagie: 10,
+  // UNO endet über Punkte; die Rundenzahl ist die Deckel dafür und steht im
+  // Spielstand (`goalFor` in uno/game.ts rechnet hier dieselbe Zahl nach).
+  uno: 7,
 };
 
 /** Basis eines Spiels; 0 heisst: das Spiel endet nicht ueber Runden. */

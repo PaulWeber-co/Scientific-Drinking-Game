@@ -470,6 +470,7 @@ describe('Registry', () => {
         'never-have-i-ever',
         'schaetzfrage',
         'truth-or-dare',
+        'uno',
         'wer-bin-ich',
         'wortbombe',
         'zwei-wahrheiten',
