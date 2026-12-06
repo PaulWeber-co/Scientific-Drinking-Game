@@ -1,4 +1,4 @@
-import { COLOR_INFO, colorOf, kindOf, valueOf, type Color } from './rules';
+import { COLOR_INFO, colorOf, handCardName, kindOf, valueOf, type Color } from './rules';
 
 /**
  * Die UNO-Karte als Reines: Farbe, Zahl, ein Oval.
@@ -45,7 +45,6 @@ export function UnoCard({
   }
   const color = colorOf(id);
   const black = color == null;
-  const label = black ? (kindOf(id) === 'plus4' ? 'Wunschfarbe +4' : 'Wunschfarbe') : null;
   return (
     <span
       className={[
@@ -58,7 +57,7 @@ export function UnoCard({
         .join(' ')}
       style={black ? undefined : { ['--c' as string]: COLOR_INFO[color].color }}
       role="img"
-      aria-label={label ?? `Karte ${id}`}
+      aria-label={handCardName(id)}
     >
       {kindOf(id) === 'zahl' ? (
         <>
