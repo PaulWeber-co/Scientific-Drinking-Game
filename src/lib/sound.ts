@@ -15,7 +15,7 @@
  * sichtbaren oder haptischen Zwilling.
  */
 
-export type Sound = 'tick' | 'boom' | 'dice' | 'cup';
+export type Sound = 'tick' | 'boom' | 'dice' | 'cup' | 'paper' | 'click' | 'develop' | 'stamp';
 
 let enabled = true;
 export function setSoundEnabled(v: boolean) {
@@ -237,6 +237,31 @@ export function sound(name: Sound): void {
   }
 
   const { src, filter, gain, offset } = voice(c, out);
+
+  if (name === 'paper' || name === 'develop') {
+    const paper = name === 'paper';
+    const duration = paper ? 0.19 : 0.58;
+    filter.type = 'bandpass';
+    filter.frequency.setValueAtTime(paper ? 4200 : 480, now);
+    filter.frequency.exponentialRampToValueAtTime(paper ? 1200 : 2400, now + duration);
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.exponentialRampToValueAtTime(0.18, now + duration * 0.3);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+    src.start(now, offset, duration);
+    return;
+  }
+
+  if (name === 'click' || name === 'stamp') {
+    const stamp = name === 'stamp';
+    const duration = stamp ? 0.13 : 0.035;
+    filter.type = 'lowpass';
+    filter.frequency.value = stamp ? 1450 : 3800;
+    gain.gain.setValueAtTime(stamp ? 0.85 : 0.4, now);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+    src.start(now, offset, duration);
+    if (stamp) thump(c, out, now, 155, duration);
+    return;
+  }
 
   if (name === 'tick') {
     // Ein Tick lebt oben. Bei 2 kHz kam ein dumpfes „Tuff" heraus; der

@@ -233,6 +233,7 @@ export function FingerTally({
   onSubmit,
   voters = players.length,
   requireVote = false,
+  limitVotes = false,
 }: {
   /** Wer Finger abbekommen kann. */
   players: GamePlayer[];
@@ -241,9 +242,14 @@ export function FingerTally({
   voters?: number;
   /** true = ohne einen einzigen Finger lässt sich nicht aufdecken. */
   requireVote?: boolean;
+  limitVotes?: boolean;
 }) {
   const [counts, setCounts] = useState<Record<string, number>>({});
-  const total = Object.values(counts).reduce((a, b) => a + b, 0);
+  const total = limitVotes
+    ? players.reduce((sum, p) => sum + (counts[p.id] ?? 0), 0)
+    : Object.values(counts).reduce((a, b) => a + b, 0);
+  const difference = Math.abs(voters - total);
+  const amount = `${difference} ${difference === 1 ? 'Stimme' : 'Stimmen'}`;
   const bump = (id: string, delta: number) => {
     haptic('select');
     setCounts((c) => ({
@@ -279,11 +285,17 @@ export function FingerTally({
         ))}
       </div>
       <p className="t-caption t-center">
-        Insgesamt eingetragen: {total} von {voters}
+        {limitVotes && <span>Stimmen {total}/{voters}</span>}
+        {limitVotes && total !== voters && ' · '}
+        {limitVotes && total !== voters
+          ? total > voters
+            ? <span>{`${amount} zu viel`}</span>
+            : <span>{`Noch ${amount} offen`}</span>
+          : !limitVotes && `Insgesamt eingetragen: ${total} von ${voters}`}
       </p>
       <button
         className="btn btn--brand btn--block btn--lg"
-        disabled={requireVote && total === 0}
+        disabled={(requireVote && total === 0) || (limitVotes && total > voters)}
         onClick={() => onSubmit(counts)}
       >
         Aufdecken

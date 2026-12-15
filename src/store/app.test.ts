@@ -47,12 +47,20 @@ describe('Migration der App-Einstellungen', () => {
       await useApp.persist.rehydrate();
       expect(useApp.getState().undercoverCount).toBe(1);
       expect(useApp.getState().gameLength).toBe('lang');
-      expect(JSON.parse(localStorage.getItem('sdg.app')!).version).toBe(7);
+      expect(JSON.parse(localStorage.getItem('sdg.app')!).version).toBe(8);
     } finally {
       useApp.setState(previous, true);
       if (stored === null) localStorage.removeItem('sdg.app');
       else localStorage.setItem('sdg.app', stored);
     }
+  });
+
+  it('ergänzt bei Version 7 nur die Standardregeln', () => {
+    const migrated = migrateApp({ undercoverCount: 3 }, 7);
+    expect(migrated.undercoverCount).toBe(3);
+    expect(migrated.undercoverRules).toEqual({
+      hint: true, countKnown: true, showRemaining: true, revealRole: true, knowEachOther: false,
+    });
   });
 
   it('lässt einen aktuellen Stand unangetastet', () => {
@@ -65,13 +73,15 @@ describe('Migration der App-Einstellungen', () => {
       sound: false,
       calmMotion: true,
       undercoverCount: 2,
+      undercoverRules: { hint: false, countKnown: false, showRemaining: false, revealRole: false, knowEachOther: true },
     } as unknown;
-    const neu = migrateApp(aktuell, 7);
+    const neu = migrateApp(aktuell, 8);
     expect(neu.taskOnSkip).toBe('aus');
     expect(neu.gameLength).toBe('kurz');
     expect(neu.sound).toBe(false);
     expect(neu.calmMotion).toBe(true);
     expect(neu.undercoverCount).toBe(2);
+    expect(neu.undercoverRules.hint).toBe(false);
   });
 });
 
