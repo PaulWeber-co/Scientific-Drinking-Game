@@ -5,6 +5,9 @@ import { useState } from 'react';
 import { undercover } from './index';
 
 vi.mock('../../lib/haptics', () => ({ haptic: vi.fn(), setHapticsEnabled: vi.fn() }));
+import { sound } from '../../lib/sound';
+import { haptic } from '../../lib/haptics';
+vi.mock('../../lib/sound', () => ({ sound: vi.fn(), setSoundEnabled: vi.fn() }));
 import { meta } from './meta';
 import { WORDS } from './words';
 import { PartyCtx, type PartyValue } from '../../features/party/PartyContext';
@@ -55,7 +58,7 @@ beforeEach(() => {
     seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
     return seed / 2 ** 32;
   });
-  useApp.setState({ gameLength: 'endlos', spicy: {}, taskOnSkip: 'aus', undercoverCount: 1 });
+  useApp.setState({ calmMotion: false, gameLength: 'endlos', spicy: {}, taskOnSkip: 'aus', undercoverCount: 1, undercoverRules: useApp.getInitialState().undercoverRules });
   usePlayer.setState({
     profile: { ...defaultProfile(), name: 'Paul' },
     currentDrinkId: 'beer-pils',
@@ -66,7 +69,7 @@ beforeEach(() => {
 afterEach(() => vi.restoreAllMocks());
 
 describe('Undercover mit mehreren Rollen', () => {
-  function mountRound(state: State, players: GamePlayer[], player = me) {
+  function mountRound(state: State, players: GamePlayer[], player = me, online = true) {
     const Game = undercover.Component;
     return render(
       <PartyCtx.Provider value={{
@@ -76,7 +79,7 @@ describe('Undercover mit mehreren Rollen', () => {
           state={state}
           players={players}
           me={player}
-          online
+          online={online}
           isHost={player.id === me.id}
           dispatch={vi.fn()}
           quit={vi.fn()}
@@ -86,7 +89,7 @@ describe('Undercover mit mehreren Rollen', () => {
   }
 
   function raus(s: State, id: string, players: GamePlayer[]) {
-    return tun(s, { type: 'countVotes', counts: { [id]: players.length } }, players);
+    return tun(s, { type: 'countVotes', counts: { [id]: 1 } }, players);
   }
 
   function zwei() {
@@ -94,6 +97,303 @@ describe('Undercover mit mehreren Rollen', () => {
     useApp.getState().setUndercoverCount(2);
     return { players, start: bisVote(players) };
   }
+
+  it('deckt beide Rollen identisch zu und spielt dieselben Geräusche und Impulse', () => {
+    const players = runde(4);
+    const start = { ...undercover.createState(players), order: players.map((p) => p.id) };
+    const runs = ['p0', 'p1'].map((id) => {
+      vi.mocked(sound).mockClear();
+      vi.mocked(haptic).mockClear();
+      const { unmount } = mountRound({ ...start, undercoverIds: [id] }, players, me, false);
+      const card = document.querySelector('.peekcard')!;
+      const closed = `${card.className}|${card.querySelector('.peekcard__lid')!.outerHTML}`;
+      expect(card).toHaveTextContent('STRENG GEHEIM');
+      expect(card.querySelector('.peekcard__under')).toHaveAttribute('aria-hidden', 'true');
+      const lid = screen.getByRole('button', { name: /hochschieben/ });
+      Object.defineProperty(card, 'offsetHeight', { value: 320 });
+      lid.setPointerCapture = vi.fn();
+      fireEvent.pointerDown(lid, { pointerId: 1, clientY: 300 });
+      fireEvent.pointerMove(lid, { pointerId: 1, clientY: 100 });
+      expect(card).toHaveTextContent(id === me.id ? 'DU BIST UNDERCOVER' : 'DU KENNST DAS WORT');
+      fireEvent.pointerUp(lid, { pointerId: 1 });
+      expect(card.querySelector('.peekcard__under')).toHaveAttribute('aria-hidden', 'true');
+      fireEvent.click(screen.getByText('Gemerkt – weitergeben'));
+      expect(vi.mocked(sound).mock.calls).toEqual([['paper'], ['click']]);
+      expect(haptic).toHaveBeenCalledWith('select');
+      unmount();
+      return { closed, impulses: vi.mocked(haptic).mock.calls };
+    });
+    expect(runs[0]).toEqual(runs[1]);
+  });
+
+  it.each(['UNSCHULDIG', 'UNDERCOVER', 'RAUS'])('stempelt %s nach der Wahl', (role) => {
+    const players = runde(4);
+    const start = bisVote(players);
+    const state = raus({ ...start, undercoverIds: [role === 'UNDERCOVER' ? 'p1' : 'p2'],
+      rules: { ...useApp.getState().undercoverRules, revealRole: role !== 'RAUS' } }, 'p1', players);
+    mountRound(state, players);
+    expect(document.querySelector('.uc-exposure .uc-stamp')?.textContent).toBe(role);
+    expect(screen.getByText('1 Stimme gegen Gast 1')).toBeInTheDocument();
+    expect(screen.getByText('Abstimmung anzeigen').parentElement).not.toHaveAttribute('open');
+  });
+
+  it('zeigt am Rundenende keine Stimmenzeile mehr', () => {
+    const players = runde(4);
+    const start = bisVote(players);
+    const guess = raus({ ...start, undercoverIds: ['p1'] }, 'p1', players);
+    const over = tun(guess, { type: 'guess', word: guess.guessOptions.find((w) => w !== guess.word)! }, players);
+    expect(over.phase).toBe('over');
+    mountRound(over, players);
+    expect(screen.queryByText(/Stimmen? gegen/)).toBeNull();
+    expect(screen.queryByText('Abstimmung anzeigen')).toBeNull();
+  });
+
+  it.each([
+    [3, 1, 'DIE GRUPPE GEWINNT'],
+    [1, 3, 'UNDERCOVER GEWINNT'],
+    [2, 2, 'UNENTSCHIEDEN'],
+  ] as const)('zeigt den Endstand %i zu %i', (groupWins, agentWins, title) => {
+    const players = runde(4);
+    useApp.setState({ calmMotion: true });
+    mountRound({ ...bisVote(players), phase: 'final', round: 5, groupWins, agentWins }, players);
+    expect(document.querySelector('.uc-score')).toHaveTextContent(`${groupWins} : ${agentWins}`);
+    expect(screen.getByText(title)).toBeInTheDocument();
+    expect(screen.getByText('4 Runden')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Noch eine Partie' })).toBeEnabled();
+  });
+
+  it('stempelt bei reduzierter Bewegung sofort und ohne Entwicklung', () => {
+    useApp.setState({ calmMotion: true });
+    vi.mocked(sound).mockClear();
+    vi.mocked(haptic).mockClear();
+    const players = runde(4);
+    mountRound(raus({ ...bisVote(players), undercoverIds: ['p2'] }, 'p1', players), players);
+    expect(document.querySelector('.uc-exposure')).toHaveAttribute('data-develop', 'false');
+    expect(vi.mocked(sound).mock.calls).toEqual([['stamp']]);
+    expect(haptic).toHaveBeenCalledWith('heavy');
+  });
+
+  it('zeigt online beim Halten nur die eigene Rolle und schließt beim Loslassen', () => {
+    const players = runde(4);
+    const state = { ...alleGesehen(undercover.createState(players), players), undercoverIds: ['p1'] };
+    for (const viewer of players.slice(0, 2)) {
+      const { unmount } = mountRound(state, players, viewer);
+      const hold = screen.getByRole('button', { name: 'Eigene Karte gedrückt halten' });
+      expect(document.querySelector('.uc-secret')).toBeNull();
+      fireEvent.keyDown(hold, { key: ' ' });
+      const face = document.querySelector('.uc-secret');
+      expect(face).toHaveTextContent(viewer === me ? state.word : state.hint!);
+      expect(face).not.toHaveTextContent(viewer === me ? state.hint! : state.word);
+      fireEvent.keyUp(hold, { key: ' ' });
+      expect(document.querySelector('.uc-secret')).toBeNull();
+      unmount();
+    }
+    mountRound(state, players, me, false);
+    expect(screen.queryByText('Eigene Karte gedrückt halten')).toBeNull();
+  });
+
+  it('lässt ohne Hilfswort State und Karte wortlos', () => {
+    useApp.setState({ undercoverRules: { ...useApp.getState().undercoverRules, hint: false } });
+    const players = runde(4);
+    const state = undercover.createState(players);
+    expect.soft(state).not.toHaveProperty('hint');
+    mountRound(state, players, players.find((p) => state.undercoverIds.includes(p.id)));
+    fireEvent.keyDown(screen.getByRole('button', { name: 'Karte hochschieben' }), { key: 'Enter' });
+    expect(document.querySelector('.peekcard__word')).toBeNull();
+    expect(screen.getByText('Dein Auftrag')).toBeInTheDocument();
+    expect(screen.getByText('Du kennst das Wort nicht. Hör zu und täusch die anderen.')).toBeInTheDocument();
+  });
+
+  it('nennt nur die anderen Undercover bei eingeschaltetem Kennen', () => {
+    useApp.setState({ undercoverRules: { ...useApp.getState().undercoverRules, knowEachOther: true } });
+    const players = runde(6);
+    mountRound({ ...undercover.createState(players), undercoverIds: ['p0', 'p2'] }, players);
+    fireEvent.keyDown(screen.getByRole('button', { name: 'Karte hochschieben' }), { key: 'Enter' });
+    const card = document.querySelector('.peekcard__under');
+    expect(card).toHaveTextContent('Gast 2');
+    expect(card).not.toHaveTextContent('Paul');
+  });
+
+  it('lost pro Runde zwischen eins und der wirksamen Obergrenze', () => {
+    useApp.setState({ undercoverCount: 3, undercoverRules: { ...useApp.getState().undercoverRules, countKnown: false } });
+    const players = runde(6);
+    let s = undercover.createState(players);
+    const sizes = new Set<number>();
+    for (let i = 0; i < 80; i++) {
+      sizes.add(s.undercoverIds.length);
+      s = tun({ ...s, phase: 'over' }, { type: 'newRound' }, players);
+    }
+    expect(sizes).toEqual(new Set([1, 2]));
+  });
+
+  it.each(['countKnown', 'revealRole', 'showRemaining'] as const)('zeigt keine Restzahl ohne %s', (key) => {
+    const { players, start } = zwei();
+    const state = raus({ ...start, rules: { ...useApp.getState().undercoverRules, [key]: false } },
+      players.find((p) => !start.undercoverIds.includes(p.id))!.id, players);
+    mountRound(state, players);
+    expect(screen.queryByText(/Undercover.*im Spiel/)).toBeNull();
+    if (key === 'revealRole') expect(screen.queryByText(/unschuldig|Daneben/i)).toBeNull();
+  });
+
+  function hiddenRound() {
+    const { players, start } = zwei();
+    const rules = { ...useApp.getState().undercoverRules, revealRole: false };
+    const first = raus({ ...start, rules, undercoverIds: ['p1', 'p2'] }, 'p1', players);
+    expect.soft(first).toMatchObject({ phase: 'result', pendingGuess: ['p1'] });
+    const next = (s: State, id: string) => raus(tun(tun(s, { type: 'continue' }, players),
+      { type: 'startVote' }, players), id, players);
+    return { players, first, next };
+  }
+
+  it.each([0, 1, 2])('rät verdeckt erst am Ende bis zum Treffer (0 = keiner): %i', (hit) => {
+    const { players, first, next } = hiddenRound();
+    let s = next(first, 'p2');
+    let pool: string[] | undefined;
+    for (let i = 1; i <= 2; i++) {
+      expect(s).toMatchObject({ phase: 'guess', lastOut: 'p' + i, groupWins: 0, agentWins: 0 });
+      expect(new Set(s.guessOptions).size).toBe(3);
+      // Neue Ablenkungen je Versuch verrieten das Wort als einzige Gemeinsamkeit.
+      pool ??= [...s.guessOptions].sort();
+      expect([...s.guessOptions].sort()).toEqual(pool);
+      const word = hit === i ? s.word : s.guessOptions.find((w) => w !== s.word);
+      s = tun(s, { type: 'guess', word }, players);
+      if (hit === i) break;
+    }
+    expect(s).toMatchObject({ phase: 'over', winner: hit ? 'undercover' : 'gruppe',
+      groupWins: hit ? 0 : 1, agentWins: hit ? 1 : 0 });
+  });
+
+  it('zeigt beim verdeckten Raten keine Stimmen gegen eine andere Person', () => {
+    const { players, first, next } = hiddenRound();
+    const s = next(first, 'p2');
+    expect(s).toMatchObject({ phase: 'guess', lastOut: 'p1' });
+    mountRound(s, players);
+    const other = players.find((p) => p.id === 'p2')!.name;
+    expect(screen.queryByText(new RegExp(`gegen ${other}$`))).toBeNull();
+  });
+
+  it('überspringt gesammelte Versuche bei Überzahl', () => {
+    const { first, next } = hiddenRound();
+    expect(next(next(next(first, 'p3'), 'p4'), 'p5')).toMatchObject({
+      phase: 'over', winner: 'undercover', agentWins: 1,
+    });
+  });
+
+  it('weist zu viele Stimmen auch bei mehreren Zielen ab', () => {
+    const players = runde(4);
+    const vote = bisVote(players);
+    for (const counts of [{ p0: 3, p1: 2 }, { p0: 5 }]) {
+      expect(tun(vote, { type: 'countVotes', counts }, players)).toBe(vote);
+    }
+  });
+
+  it('sperrt Aufdecken bei zu vielen Stimmen und erlaubt Enthaltung', () => {
+    const players = runde(4);
+    mountRound(bisVote(players), players, me, false);
+    const buttons = screen.getAllByLabelText(/Mehr Finger/);
+    const submit = screen.getByRole('button', { name: 'Aufdecken' });
+    for (let i = 0; i < 2; i++) fireEvent.click(buttons[0]);
+    expect(submit).toBeEnabled();
+    expect.soft(screen.queryByText('Noch 2 Stimmen offen')).toBeInTheDocument();
+    for (let i = 0; i < 3; i++) fireEvent.click(buttons[1]);
+    expect(submit).toBeDisabled();
+    expect(screen.getByText('1 Stimme zu viel')).toBeInTheDocument();
+  });
+
+  it('weist Wörter außerhalb der Auswahl ab', () => {
+    const { players, start } = zwei();
+    const guess = raus(start, start.undercoverIds[0], players);
+    expect(tun(guess, { type: 'guess', word: '???' }, players)).toBe(guess);
+  });
+
+  it('nennt am Tisch auch beim Besitzer den Namen', () => {
+    const players = runde(4);
+    mountRound({ ...bisVote(players), phase: 'describe', order: players.map((p) => p.id) }, players, me, false);
+    expect(screen.queryAllByText(/du fängst an/i)).toHaveLength(0);
+    expect(screen.getByText(/Paul fängt an/)).toBeInTheDocument();
+  });
+
+  it('zeigt nur Kandidaten der letzten Abstimmung', () => {
+    const { players, start } = zwei();
+    const s = raus({ ...start, eliminated: ['p1'], undercoverIds: ['p3'] }, 'p2', players);
+    mountRound(s, players);
+    expect(screen.queryByText('Gast 1')).toBeNull();
+    expect(screen.getByText('Gast 3')).toBeInTheDocument();
+    expect(screen.getByText(/Noch 1 Undercover im Spiel/)).toBeInTheDocument();
+  });
+
+  it('bestätigt online die Karte neutral', () => {
+    const players = runde(4);
+    mountRound({ ...undercover.createState(players), seen: [me.id] }, players);
+    expect(screen.getByText(/^Karte gemerkt – warten auf Gast/)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Eigene Karte gedrückt halten' })).toBeEnabled();
+    expect(document.querySelector('.uc-secret')).toBeNull();
+  });
+
+  it('führt Altstände mit Standardregeln in die nächste Runde', () => {
+    const players = runde(4);
+    const old = undercover.createState(players);
+    delete old.rules;
+    delete old.usedWords;
+    const guess = raus(bisVote(players, old), old.undercoverIds[0], players);
+    const over = tun(guess, { type: 'guess', word: old.word }, players);
+    const next = tun(over, { type: 'newRound' }, players);
+    expect(next).toMatchObject({ phase: 'reveal', round: 2, rules: useApp.getInitialState().undercoverRules });
+    expect(next.usedWords).toContain(old.word);
+  });
+
+  it('überspringt abwesende Ratende und akzeptiert nur die nächste Person', () => {
+    const { players, first, next } = hiddenRound();
+    const guess = next(first, 'p2');
+    const online = players.map((p) => ({ ...p, isHost: p.id === me.id, online: p.id !== 'p1' }));
+    const second = tun(guess, { type: 'skipAbsent', who: 'p1' }, online);
+    expect(second).toMatchObject({ phase: 'guess', lastOut: 'p2', groupWins: 0 });
+    expect(tun(second, { type: 'guess', word: second.word }, online)).toBe(second);
+    expect(tun(second, { type: 'guess', by: 'p2', word: second.word }, online).winner).toBe('undercover');
+  });
+
+  it('übernimmt die Startregeln auch nach Store-Änderung und Neustart', () => {
+    const players = runde(6);
+    const rules = { ...useApp.getState().undercoverRules, hint: false, revealRole: false };
+    useApp.setState({ undercoverRules: rules });
+    const first = undercover.createState(players);
+    useApp.setState({ undercoverRules: useApp.getInitialState().undercoverRules });
+    const next = tun({ ...first, phase: 'over' }, { type: 'newRound' }, players);
+    expect(next.rules).toEqual(rules);
+    const fresh = tun({ ...next, phase: 'final' }, { type: 'restart' }, players);
+    expect(fresh.rules).toEqual(rules);
+    expect(fresh.usedWords).toEqual([fresh.word]);
+    expect(fresh).not.toHaveProperty('hint');
+  });
+
+  it('beginnt erst nach dem letzten Wort einen neuen Vorrat', () => {
+    const players = runde(12);
+    vi.mocked(Math.random).mockReturnValue(0);
+    let s = undercover.createState(players);
+    for (const entry of WORDS) {
+      expect(s.word).toBe(entry.word);
+      s = tun({ ...s, phase: 'over' }, { type: 'newRound' }, players);
+    }
+    expect(s.usedWords).toEqual([WORDS[0].word]);
+  });
+
+  it('zieht in kompletten Partien mit zwölf Personen kein Wort doppelt', () => {
+    useApp.setState({ gameLength: 'lang' });
+    const players = runde(12);
+    vi.mocked(Math.random).mockReturnValue(0);
+    for (let i = 0; i < 3; i++) {
+      let s = undercover.createState(players);
+      const words = new Set<string>();
+      for (let j = 0; j < s.goal!; j++) {
+        words.add(s.word);
+        s = raus(bisVote(players, s), s.undercoverIds[0], players);
+        s = tun(s, { type: 'guess', word: s.word }, players);
+        s = tun(s, { type: 'newRound' }, players);
+      }
+      expect(s.phase).toBe('final');
+      expect(words.size).toBe(s.goal);
+    }
+  });
 
   it.each([
     [6, 2, 'zu zweit'],
@@ -110,12 +410,13 @@ describe('Undercover mit mehreren Rollen', () => {
       fireEvent.keyDown(screen.getByRole('button', { name: 'Karte hochschieben' }), { key: 'Enter' });
       const card = document.querySelector('.peekcard__under')!;
       if (state.undercoverIds.includes(p.id)) {
-        expect(card).toHaveTextContent(`Du bist Undercover – ihr seid ${label}`);
-        expect(card.querySelector('.peekcard__word')).toHaveTextContent(state.hint);
+        expect(card).toHaveTextContent('DU BIST UNDERCOVER');
+        expect(card).not.toHaveTextContent(label);
+        expect(card.querySelector('.peekcard__word')).toHaveTextContent(state.hint!);
         for (const other of players) expect(card).not.toHaveTextContent(other.name);
       } else {
-        expect(card).toHaveTextContent('Dein Wort');
-        expect(card).not.toHaveTextContent('Du bist Undercover');
+        expect(card).toHaveTextContent('DU KENNST DAS WORT');
+        expect(card).not.toHaveTextContent('DU BIST UNDERCOVER');
       }
       unmount();
     }
@@ -144,7 +445,7 @@ describe('Undercover mit mehreren Rollen', () => {
     let state = raus(start, group[0].id, players);
     expect(state.phase).toBe('result');
     const { unmount } = mountRound(state, players);
-    expect(screen.getByText(/2 Undercover sind noch im Spiel/)).toBeVisible();
+    expect(screen.getByText(/Noch 2 Undercover im Spiel/)).toBeVisible();
     unmount();
 
     state = tun(state, { type: 'continue' }, players);
@@ -170,7 +471,7 @@ describe('Undercover mit mehreren Rollen', () => {
     const state = abstimmen(start, current, { p0: 'p2', p2: 'p3', p3: 'p2' });
     expect(state).toMatchObject({ phase: 'result', winner: null, lastOut: 'p2', agentWins: 0, groupWins: 0 });
     mountRound(state, current);
-    expect(screen.getByText(/1 Undercover ist noch im Spiel/)).toBeVisible();
+    expect(screen.getByText(/Noch 1 Undercover im Spiel/)).toBeVisible();
   });
 
   it.each(['Fehlversuch', 'Überspringen'] as const)(
@@ -201,7 +502,7 @@ describe('Undercover mit mehreren Rollen', () => {
     const first = tun(raus(start, 'p1', players), { type: 'continue' }, players);
     expect(first.order).toEqual(['p2', 'p3', 'p4', 'p5', 'p0', 'p1']);
     const { unmount } = mountRound(first, players);
-    expect(screen.getByText(/Gast 2 fängt an, dann reihum/)).toBeVisible();
+    expect(screen.getByText(/Gast 2 fängt an/)).toBeVisible();
     unmount();
 
     const second = tun(raus(tun(first, { type: 'startVote' }, players), 'p3', players), { type: 'continue' }, players);
@@ -218,11 +519,11 @@ describe('Undercover mit mehreren Rollen', () => {
     };
     const current = players.map((p) => p.id === 'p1' ? { ...p, online: false } : p);
     const { unmount } = mountRound(state, current);
-    expect(screen.getByText(/Gast 3 fängt an, dann reihum/)).toBeVisible();
+    expect(screen.getByText(/Gast 3 fängt an/)).toBeVisible();
     unmount();
 
     mountRound(state, players.map((p) => ({ ...p, online: false })));
-    expect(screen.getByText(/Gast 1 fängt an, dann reihum/)).toBeVisible();
+    expect(screen.getByText(/Gast 1 fängt an/)).toBeVisible();
   });
 
   it('lässt eine kurz getrennte Person ihre Karte noch aufdecken', () => {
@@ -269,8 +570,22 @@ describe('Undercover mit mehreren Rollen', () => {
     expect(state.order[0]).toBe([...start.order.slice(1), start.order[0]].find((id) => id !== first));
     expect(state.undercoverIds).toContain(second);
     mountRound(state, players);
-    expect(screen.getByText(/daneben\. 1 Undercover ist noch im Spiel/)).toBeVisible();
+    expect(screen.getByText(/daneben\. Noch 1 Undercover im Spiel/)).toBeVisible();
     expect(document.querySelector('.call')).toBeNull();
+  });
+
+  it('bietet dem zweiten Enttarnten derselben Runde dieselben drei Wörter an', () => {
+    const { players, start } = zwei();
+    const [first, second] = start.undercoverIds;
+    // Große Kategorie, mehrere Wörter: ein zufällig gleiches Los bleibt so ausgeschlossen.
+    for (const { word } of WORDS.filter((w) => w.category === 'Orte').slice(0, 5)) {
+      const guess = raus({ ...start, word }, first, players);
+      const wrong = guess.guessOptions.find((w) => w !== word)!;
+      const describe = tun(guess, { type: 'guess', word: wrong, by: first }, players);
+      const again = raus(tun(describe, { type: 'startVote' }, players), second, players);
+      expect(again).toMatchObject({ phase: 'guess', lastOut: second });
+      expect([...again.guessOptions].sort()).toEqual([...guess.guessOptions].sort());
+    }
   });
 
   it('gibt der Gruppe den Sieg, wenn alle Undercover raus sind und falsch raten', () => {
@@ -361,10 +676,10 @@ describe('Undercover nach übersprungenem Aufdecken', () => {
     expect(confirm).toBeDisabled();
     fireEvent.keyDown(card, { key: 'Enter' });
     expect(screen.getByRole('button', { name: 'Karte zudecken' })).toHaveAttribute('aria-pressed', 'true');
-    const face = screen.getByText(agent ? state.hint : state.word, { selector: '.peekcard__word' })
+    const face = screen.getByText(agent ? state.hint! : state.word, { selector: '.peekcard__word' })
       .closest('.peekcard__under');
     expect(face).toHaveAttribute('aria-hidden', 'false');
-    expect(face).toHaveTextContent(agent ? 'Du bist Undercover – ihr seid zu zweit' : 'Dein Wort');
+    expect(face).toHaveTextContent(agent ? 'DU BIST UNDERCOVER' : 'DU KENNST DAS WORT');
     if (agent) expect(face).not.toHaveTextContent(state.word);
     expect(confirm).toBeEnabled();
     const before = state;
@@ -452,7 +767,7 @@ describe('Undercover auf einem geteilten Handy', () => {
     const gesehen: string[] = [];
     const rollen: string[] = [];
     for (let i = 0; i < players.length; i++) {
-      // Keine Übergabe-Seite mehr: der Name steht auf der Karte selbst.
+      // Keine Übergabe-Seite mehr: der Name steht über der Karte.
       expect(screen.queryByRole('button', { name: /^Ich bin / })).toBeNull();
       const weiter = screen.getByRole('button', { name: 'Gemerkt – weitergeben' });
       expect((weiter as HTMLButtonElement).disabled, 'weitergeben ohne hinzusehen').toBe(true);
@@ -466,15 +781,15 @@ describe('Undercover auf einem geteilten Handy', () => {
       players.length,
     );
     // Genau eine Karte sagt es, und sie zeigt den Hinweis statt des Worts.
-    const verdeckt = rollen.filter((t) => t.includes('Du bist Undercover'));
+    const verdeckt = rollen.filter((t) => t.includes('DU BIST UNDERCOVER'));
     expect(verdeckt).toHaveLength(1);
-    expect(rollen.filter((t) => t.includes('Dein Wort'))).toHaveLength(players.length - 1);
-    expect(screen.getByRole('button', { name: /abstimmen/ })).toBeTruthy();
+    expect(rollen.filter((t) => t.includes('DU KENNST DAS WORT'))).toHaveLength(players.length - 1);
+    expect(screen.getByRole('button', { name: /Abstimmen/ })).toBeTruthy();
     expect(screen.queryByRole('button', { name: /hochschieben/ })).not.toBeInTheDocument();
 
     // Und durch die Abstimmung hindurch – dort hing das Spiel am geteilten
     // Handy, weil jede Stimme dieselbe Geräte-ID trug.
-    fireEvent.click(screen.getByRole('button', { name: /abstimmen/ }));
+    fireEvent.click(screen.getByRole('button', { name: /Abstimmen/ }));
     const aufdecken = screen.getByRole('button', { name: 'Aufdecken' }) as HTMLButtonElement;
     expect(aufdecken.disabled, 'ohne Finger ließ sich aufdecken').toBe(true);
     for (let i = 0; i < 3; i++) {
@@ -521,10 +836,10 @@ describe('Undercover: Abstimmung auf einem geteilten Handy', () => {
     expect(tun(start, { type: 'countVotes', counts: {} }, players)).toBe(start);
   });
 
-  it('zählt keine Finger für bereits Ausgeschiedene und deckelt je Person', () => {
+  it('zählt keine Finger für bereits Ausgeschiedene', () => {
     const players = runde(5);
     const start = { ...bisVote(players), eliminated: ['p3'], undercoverIds: ['p4'] };
-    const s = tun(start, { type: 'countVotes', counts: { p3: 4, p1: 99 } }, players);
+    const s = tun(start, { type: 'countVotes', counts: { p3: 4, p1: 4 } }, players);
     expect(s.lastOut).toBe('p1');
     // Vier lebende Personen zeigen – mehr Finger kann niemand abbekommen.
     expect(Object.keys(s.votes)).toHaveLength(4);
@@ -647,7 +962,7 @@ describe('Undercover: Abwechslung', () => {
       let n = bisVote(players, s);
       const stimmen = Object.fromEntries(players.map((p) => [p.id, n.undercoverIds[0]]));
       n = abstimmen(n, players, stimmen);
-      n = tun(n, { type: 'guess', word: 'daneben' }, players);
+      n = tun(n, { type: 'guess', word: n.guessOptions.find((w) => w !== n.word) }, players);
       n = tun(n, { type: 'newRound' }, players);
       expect(n.phase, 'Partie vorzeitig zu Ende').toBe('reveal');
       if (n.undercoverIds[0] === vorher) wiederholt++;
@@ -729,6 +1044,19 @@ describe('Undercover online: der Host schaltet weiter', () => {
     expect(tun(s, { type: 'continue' }, players).phase).toBe('describe');
   });
 
+  it('verweigert Gästen den Neustart', () => {
+    const players = online(4);
+    const final = { ...undercover.createState(players), phase: 'final' as const };
+    expect(tun(final, { type: 'restart', by: 'p2' }, players)).toBe(final);
+    expect(tun(final, { type: 'restart' }, players).phase).toBe('reveal');
+  });
+
+  it('verbirgt Gästen den Neustart', () => {
+    const players = online(4);
+    mountOnline({ ...undercover.createState(players), phase: 'final' }, players[2], players);
+    expect(screen.queryByRole('button', { name: 'Noch eine Partie' })).toBeNull();
+  });
+
   it('neue Runde nur vom Host', () => {
     const players = online(4);
     const over = { ...undercover.createState(players), phase: 'over' as const, winner: 'gruppe' as const };
@@ -768,7 +1096,7 @@ describe('Undercover online: der Host schaltet weiter', () => {
     const players = online(4);
     const beschreiben = alleGesehen(undercover.createState(players), players);
     mountOnline(beschreiben, players[1], players);
-    expect(screen.queryByRole('button', { name: /abstimmen/ })).toBeNull();
+    expect(screen.queryByRole('button', { name: /Abstimmen/ })).toBeNull();
     expect(screen.getByText('Paul schaltet weiter.')).toBeTruthy();
   });
 

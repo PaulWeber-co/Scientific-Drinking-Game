@@ -2189,3 +2189,331 @@
   padding-block: var(--s-2);
   white-space: normal;
 }
+
+/* Undercover – geheime Abzüge */
+.uc-handoff,
+.uc-end,
+.uc-final {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--s-2);
+  overflow-wrap: anywhere;
+}
+.uc-handoff .avatar {
+  animation: uc-develop var(--dur) var(--ease-out);
+}
+.uc-dots {
+  display: flex;
+  gap: var(--s-2);
+}
+.uc-dots span {
+  width: var(--s-2);
+  height: var(--s-2);
+  border-radius: var(--r-full);
+  background: var(--surface-2);
+}
+.uc-dots [data-seen='true'] {
+  background: var(--label-2);
+}
+.uc-dots [aria-current='true'] {
+  background: var(--brand);
+  box-shadow: var(--stamp-glow);
+}
+.uc-handoff .avatar,
+.uc-exposure .avatar {
+  width: clamp(72px, 14dvh, 132px);
+  height: auto;
+  aspect-ratio: 1;
+  font-size: clamp(28px, 6dvh, 52px);
+  outline: 3px solid var(--paper);
+  box-shadow: 0 0 var(--s-12) var(--lamp);
+}
+.uc-name,
+.uc-score {
+  font: 400 clamp(32px, 10vw, 52px)/1.18 var(--font-display);
+  overflow-wrap: anywhere;
+}
+.uc-stamp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-1);
+  border: 0.09em solid;
+  padding: 0.16em 0.32em;
+  font: 400 clamp(21px, 7vw, 34px)/1.15 var(--font-display);
+  letter-spacing: 0.035em;
+  transform: rotate(-5deg);
+  text-align: center;
+  color: var(--paper);
+}
+.uc-stamp[data-agent='true'],
+.uc-orange {
+  color: var(--brand);
+}
+[data-theme='light'] :is(.abzug__foto, .uc-secret) :is(.uc-orange, .uc-stamp[data-agent='true']) {
+  color: var(--stamp);
+}
+.uc-card,
+.uc-back {
+  min-height: max(calc(5 * var(--s-16)), 41dvh);
+  flex-shrink: 0;
+  border: var(--paper-pad) solid var(--paper);
+  position: relative;
+  background: var(--paper);
+}
+.uc-card .peekcard__lid,
+.uc-back {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(110deg, var(--kraft-deep), var(--kraft) 55%, var(--kraft-deep));
+  background-clip: padding-box;
+}
+/* Umgeschlagene Unterkante der Akte. */
+.uc-card .peekcard__lid::after,
+.uc-back::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 14px;
+  background: color-mix(in srgb, var(--kraft-ink) 12%, transparent);
+  border-top: 1px solid color-mix(in srgb, var(--kraft-ink) 25%, transparent);
+  mask-image: none;
+  -webkit-mask-image: none;
+}
+.uc-card .peekcard__lid .uc-stamp,
+.uc-back .uc-stamp {
+  color: var(--kraft-ink);
+  font-size: clamp(28px, 9vw, 48px);
+  transform: rotate(-10deg);
+}
+.uc-card .abzug__stempel,
+.uc-back .abzug__stempel {
+  top: var(--s-3);
+  bottom: auto;
+  color: var(--kraft-ink);
+  text-shadow: none;
+}
+.uc-card .peekcard__label {
+  position: absolute;
+  bottom: 0;
+  color: var(--kraft-ink);
+}
+.uc-card .peekcard__under {
+  padding: var(--s-2);
+  padding-bottom: var(--s-1);
+}
+.uc-secret {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  overflow-wrap: anywhere;
+  width: 100%;
+  min-width: 0;
+  gap: var(--s-1);
+  font-size: var(--t-footnote);
+  color: var(--paper);
+}
+.uc-card .peekcard__under::before {
+  animation-duration: var(--dur);
+}
+.uc-secret .uc-stamp {
+  font-size: clamp(var(--t-headline), 5.5vw, var(--t-title2));
+}
+.uc-secret .peekcard__word {
+  font: 400 clamp(32px, 10vw, 48px)/1.1 var(--font-display);
+  letter-spacing: 0;
+}
+.uc-secret strong {
+  font: 400 clamp(var(--t-title3), 6.5vw, var(--t-title1))/1.15 var(--font-display);
+  letter-spacing: 0;
+}
+.uc-instruction {
+  font: 400 clamp(var(--t-footnote), 4vw, var(--t-subhead))/1.3 var(--font);
+}
+.uc-hold {
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.uc-overlay {
+  --accent: var(--indigo);
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--paper-ink) 88%, transparent);
+  pointer-events: none;
+}
+.uc-overlay .abzug {
+  width: min(90vw, var(--content-max));
+}
+.uc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-3);
+}
+.uc-grid:has(> :nth-child(5)):not([data-compact='true']),
+.uc-grid:has(> :nth-child(3):last-child) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.uc-print {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-1);
+  background: var(--paper);
+  padding: var(--s-1);
+  color: var(--paper-ink);
+  box-shadow: var(--shadow-md);
+  text-align: center;
+  font-size: var(--t-footnote);
+  overflow-wrap: anywhere;
+}
+.uc-print .avatar {
+  width: 100%;
+  height: clamp(64px, 14dvh, 136px);
+  border-radius: 0;
+  font-size: 32px;
+}
+.uc-print:is([data-selected='true'], [aria-pressed='true']) {
+  outline: 3px solid var(--brand);
+  background: var(--brand);
+  color: var(--brand-ink);
+  transform: rotate(-2deg);
+}
+.uc-print[data-out='true'] {
+  filter: grayscale(1);
+  opacity: 0.65;
+}
+.uc-print .uc-stamp {
+  color: var(--paper-ink);
+  font-size: 11px;
+}
+.uc-grid[data-compact='true'] .uc-print {
+  flex-direction: row;
+  flex-wrap: wrap;
+  min-height: var(--s-12);
+}
+.uc-grid[data-compact='true'] .avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: var(--r-full);
+  font-size: 12px;
+}
+.game__body:has(.uc-handoff, .uc-card, .uc-exposure, .uc-grid, .uc-final, .uc-end, .uc-strip) {
+  overflow-wrap: anywhere;
+}
+.game__body:has(.uc-handoff, .uc-card, .uc-exposure, .uc-grid, .uc-final, .uc-end, .uc-strip) .btn {
+  white-space: normal;
+}
+.uc-exposure ~ .choice {
+  grid-auto-rows: 1fr;
+  grid-template-columns: minmax(0, 1fr);
+}
+.uc-strip + .stack-3 .result-row {
+  gap: var(--s-1);
+  padding: var(--s-2);
+}
+.uc-strip + .stack-3 .pchip {
+  min-width: 0;
+  padding: 0;
+  background: transparent;
+}
+.uc-strip .bigcard,
+.uc-words .bigcard {
+  min-height: 0;
+  min-width: 0;
+}
+.uc-strip .abzug__foto,
+.uc-words .abzug__foto {
+  gap: var(--s-2);
+  padding: var(--s-3) var(--s-2);
+}
+.uc-strip .bigcard__text,
+.uc-words .bigcard__text {
+  font-size: 20px;
+  overflow-wrap: anywhere;
+}
+.uc-exposure .abzug__foto {
+  align-items: center;
+  gap: var(--s-3);
+  padding-block: var(--s-6);
+  color: var(--paper);
+  text-align: center;
+}
+.uc-exposure[data-develop='true'] .abzug__foto {
+  animation: uc-develop calc(3 * var(--dur-slow)) var(--ease-emph) both;
+}
+.uc-exposure[data-develop='true'] .uc-stamp {
+  animation: uc-impact var(--dur-fast) var(--ease-out) calc(3 * var(--dur-slow)) both;
+}
+.uc-exposure[data-develop='true'] ~ * {
+  animation: uc-reveal var(--dur) var(--ease-out) calc(3 * var(--dur-slow)) backwards;
+}
+@keyframes uc-develop {
+  from { filter: brightness(0.06) saturate(0); }
+  to { filter: brightness(1) saturate(1); }
+}
+@keyframes uc-impact {
+  from { opacity: 0; transform: scale(1.6) rotate(-9deg); }
+}
+@keyframes uc-reveal {
+  from { visibility: hidden; opacity: 0; }
+}
+.uc-tally summary {
+  padding: var(--s-3);
+  color: var(--label-2);
+  cursor: pointer;
+}
+.uc-end,
+.uc-final {
+  gap: var(--s-4);
+  padding-block: var(--s-4);
+}
+.uc-end > .uc-stamp {
+  background: var(--paper-ink);
+  box-shadow: 0 0 var(--s-8) var(--lamp);
+  margin-bottom: var(--s-3);
+}
+[data-theme='light'] .uc-end > .uc-stamp[data-agent='true'] {
+  color: var(--stamp);
+}
+.uc-words {
+  display: flex;
+  width: 100%;
+  gap: var(--s-3);
+}
+.uc-score {
+  font-size: clamp(64px, 20vw, 112px);
+}
+@media (max-width: 359px) {
+  .uc-words {
+    flex-direction: column;
+  }
+  .uc-words .bigcard {
+    flex: auto;
+  }
+}
+@media (max-height: 720px) {
+  .game__body:has(.uc-handoff) {
+    gap: var(--s-2);
+    padding-block: var(--s-2) calc(var(--safe-bottom) + var(--s-2));
+  }
+  .uc-handoff {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--s-1) var(--s-3);
+    justify-items: center;
+  }
+  .uc-handoff .avatar {
+    grid-area: 1 / 1 / 4 / 2;
+  }
+  .uc-handoff .uc-name {
+    font-size: 28px;
+  }
+}

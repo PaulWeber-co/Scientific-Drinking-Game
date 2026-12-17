@@ -8,14 +8,15 @@ import { CustomCards } from './CustomCards';
 import { SpicyToggle } from './SpicyToggle';
 import { LENGTH_LABEL, baseFor, roundGoal } from '../../games/shared/rounds';
 import { haptic } from '../../lib/haptics';
-import { Segmented, Sheet, Stepper } from '../../components/ui';
+import { Segmented, Sheet, Stepper, Toggle } from '../../components/ui';
 import { Avatar } from '../../components/ui/Avatar';
 import { ZONE_META, bacZone } from '../../engine/bac';
 import { formatBac } from '../../lib/format';
 import { useLiveBac } from '../bac/useLiveBac';
 import { usePlayer } from '../../store/player';
 import { useParty } from '../party/PartyContext';
-import { useApp, type GameLength } from '../../store/app';
+import { effectiveUndercoverCount } from '../../games/undercover/meta';
+import { defaultUndercoverRules, useApp, type GameLength } from '../../store/app';
 import { Link } from 'react-router-dom';
 import { useGoBack } from '../../app/navigation';
 import { useSwipeBack } from '../../lib/gestures';
@@ -180,6 +181,8 @@ export function GameDetail() {
   const blanksOn = useApp((s) => s.blanks[id] === true);
   const toggleBlanks = useApp((s) => s.toggleBlanks);
   const gameLength = useApp((s) => s.gameLength);
+  const rules = useApp((s) => s.undercoverRules);
+  const setRules = useApp((s) => s.setUndercoverRules);
   const undercoverCount = useApp((s) => s.undercoverCount);
   const setUndercoverCount = useApp((s) => s.setUndercoverCount);
   const game = getGame(id);
@@ -202,6 +205,14 @@ export function GameDetail() {
   }
 
   const isUndercover = game.id === 'undercover';
+  const limit = effectiveUndercoverCount(undercoverCount, party.players.filter((p) => p.online !== false).length);
+  const settings = [
+    ['hint', 'Hilfswort', 'Wer Undercover ist, sieht einen Hinweis zum Wort.'],
+    ['countKnown', 'Anzahl bekannt', `Alle wissen vor dem Start, wie viele Undercover mitspielen. Aus: bis zu ${limit}, die App lost.`],
+    ['showRemaining', 'Restzahl zeigen', 'Nach jeder Abstimmung steht da, wie viele noch im Spiel sind.'],
+    ['revealRole', 'Rolle beim Rauswurf', 'Wer rausfliegt, wird aufgedeckt. Aus: erst am Rundenende.'],
+    ['knowEachOther', 'Undercover kennen sich', 'Bei mehreren Undercover sieht jeder, wer die anderen sind.'],
+  ] as const;
   const undercoverGuest = isUndercover && party.mode === 'online' && !party.isHost;
   const canJoinUndercover = undercoverGuest && party.status === 'playing' && party.gameId === game.id;
   const count = party.players.length;
@@ -298,7 +309,9 @@ export function GameDetail() {
           </span>
         ) : (
           <button className="chip pressable" onClick={() => setSheet('undercover')}>
-            {undercoverCount} Undercover <Icon name="chevronDown" size={13} />
+            {rules.countKnown ? `${limit} Undercover` : `bis zu ${limit}`}
+            {settings.some(([key]) => rules[key] !== defaultUndercoverRules[key]) && <span aria-hidden="true">•</span>}
+            <Icon name="chevronDown" size={13} />
           </button>
         ))}
         {game.allowBlanks && (
@@ -407,7 +420,7 @@ export function GameDetail() {
       <Sheet
         open={isUndercover && !undercoverGuest && sheet === 'undercover'}
         onClose={() => setSheet(null)}
-        title="Anzahl Undercover"
+        title="Undercover"
       >
         <div className="stack-3">
           <Stepper
@@ -420,6 +433,24 @@ export function GameDetail() {
           <p className="t-caption">
             Ab 6 Leuten 2, ab 9 Leuten 3 – bei weniger zählt automatisch weniger.
           </p>
+          {settings.map(([key, label, description]) => {
+            const disabled = key === 'showRemaining' && (!rules.countKnown || !rules.revealRole);
+            return (
+              <div key={key} className="row" style={{ opacity: disabled ? 0.5 : 1 }}>
+                <div className="grow">
+                  {label}
+                  <p id={key} className="t-caption">{description}</p>
+                </div>
+                <Toggle
+                  label={label}
+                  describedBy={key}
+                  checked={!disabled && rules[key]}
+                  disabled={disabled}
+                  onChange={(value) => setRules({ [key]: value })}
+                />
+              </div>
+            );
+          })}
         </div>
       </Sheet>
     </div>

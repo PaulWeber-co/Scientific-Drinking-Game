@@ -387,6 +387,7 @@ export function ListItem({
 }
 
 export function Toggle({
+  disabled,
   checked,
   onChange,
   label,
@@ -398,10 +399,12 @@ export function Toggle({
   /** Id eines erklaerenden Textes. Ohne ihn liest ein Screenreader nur
    *  „Schalter, ein" vor und die Einschraenkung darunter faellt weg. */
   describedBy?: string;
+  disabled?: boolean;
 }) {
   return (
     <button
       role="switch"
+      disabled={disabled}
       aria-checked={checked}
       aria-label={label}
       aria-describedby={describedBy}

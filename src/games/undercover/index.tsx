@@ -1,7 +1,12 @@
-import { useState, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
+import { Icon } from '../../components/icons';
+import { Avatar } from '../../components/ui/Avatar';
+import { sound } from '../../lib/sound';
+import { useReducedMotion } from '../../lib/motion';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { haptic } from '../../lib/haptics';
-import { pick, shuffle } from '../../lib/format';
-import { getUndercoverCount } from '../../store/app';
+import { formatStamp, pick, shuffle } from '../../lib/format';
+import { defaultUndercoverRules, getUndercoverCount, getUndercoverRules, type UndercoverRules } from '../../store/app';
 import { hasOnlineGuests } from '../shared/partyMode';
 import { GameFrame } from '../shared/GameFrame';
 import { GameOver } from '../shared/GameOver';
@@ -11,8 +16,7 @@ import {
   BigCard,
   Choice,
   FingerTally,
-  PlayerChip,
-  VoteGrid,
+  CountUp,
   VoteResult,
   WaitingFor,
 } from '../shared/pieces';
@@ -21,7 +25,7 @@ import { fromHost } from '../shared/host';
 import { AbsentAction, canSkipAbsent, lastAbsentId, playerNames, presentPlayer, waitingNames } from '../shared/presence';
 import type { GameActionInput, GameDefinition, GamePlayer, GameRuntime } from '../types';
 import { WORDS } from './words';
-import { meta } from './meta';
+import { effectiveUndercoverCount, meta } from './meta';
 
 /** Vier entschiedene Runden sind bei „mittel" eine Partie – jede dauert ein paar Minuten. */
 const ROUND_BASE = baseFor('undercover');
@@ -33,7 +37,15 @@ interface State {
   /** Das Wort der Gruppe. */
   word: string;
   /** Was Undercover statt des Worts sieht. */
-  hint: string;
+  hint?: string;
+  rules?: UndercoverRules;
+  usedWords?: string[];
+  pendingGuess?: string[];
+  candidates?: string[];
+  /** Die drei Wörter, aus denen in dieser Runde jeder Enttarnte wählt – einmal
+   *  je Runde gelost. Neue Ablenkungen je Versuch verrieten die Lösung als
+   *  einziges gemeinsames Wort. */
+  guessPool?: string[];
   undercoverIds: string[];
   undercoverCount: number;
   seen: string[];
@@ -74,32 +86,38 @@ function guessChoices(civilian: string): string[] {
   return shuffle([civilian, ...shuffle(andere).slice(0, 2).map((w) => w.word)]);
 }
 
-type Carry = Pick<State, 'goal' | 'groupWins' | 'agentWins' | 'undercoverCount'>;
+type Carry = Pick<State, 'goal' | 'groupWins' | 'agentWins' | 'undercoverCount' | 'rules' | 'usedWords'>;
 
-function startParty(players: GamePlayer[], undercoverCount: number): State {
+function startParty(players: GamePlayer[], undercoverCount: number, rules: UndercoverRules): State {
   return newRound(players, 1, {
     goal: roundGoal(ROUND_BASE),
     groupWins: 0,
     agentWins: 0,
     undercoverCount,
+    rules: { ...rules },
   });
 }
 
 function newRound(players: GamePlayer[], round: number, carry: Carry): State {
   const alive = players.filter((p) => p.online !== false).map((p) => p.id);
-  const maxUndercover = alive.length < 6 ? 1 : alive.length < 9 ? 2 : 3;
-  const { word, hints } = pick(WORDS);
+  const rules = carry.rules ?? defaultUndercoverRules;
+  const used = new Set(carry.usedWords);
+  const available = WORDS.filter((entry) => !used.has(entry.word));
+  const { word, hints } = pick(available.length ? available : WORDS);
   // Reines Los (User-Entscheid 2026-09-16): Undercover darf mehrmals
   // hintereinander dran sein und auch als Erstes reden. Jede Sperre verrät
   // etwas – wer letzte Runde dran war oder anfängt, wäre sonst entlastet.
-  const count = Math.max(1, Math.min(Math.trunc(carry.undercoverCount) || 1, maxUndercover));
+  const limit = effectiveUndercoverCount(carry.undercoverCount, alive.length);
+  const count = rules.countKnown ? limit : 1 + Math.floor(Math.random() * limit);
   const undercoverIds = shuffle(alive).slice(0, count);
   const order = shuffle(alive);
   return {
     ...carry,
     phase: 'reveal',
     word,
-    hint: pick(hints),
+    rules,
+    usedWords: available.length ? [...used, word] : [word],
+    ...(rules.hint && { hint: pick(hints) }),
     undercoverIds,
     tie: false,
     guessOptions: [],
@@ -144,9 +162,26 @@ function resumeDescribing(state: State, remaining: GamePlayer[]): State {
   return { ...state, phase: 'describe', votes: {}, order };
 }
 
+function startGuess(state: State, [id, ...pendingGuess]: string[]): State {
+  const pool = state.guessPool ?? guessChoices(state.word);
+  return {
+    ...state,
+    phase: 'guess',
+    lastOut: id,
+    pendingGuess,
+    guessPool: pool,
+    guessOptions: shuffle(pool),
+    guessed: null,
+    guessSkipped: false,
+  };
+}
+
 function resolveGuess(state: State, remaining: GamePlayer[], word: string | null): State {
+  if (word !== state.word && state.pendingGuess?.length) {
+    return startGuess(state, state.pendingGuess);
+  }
   const winner = word === state.word ? 'undercover' : winnerFor(state, remaining);
-  const next = { ...state, guessed: word, guessOptions: [], guessSkipped: word === null };
+  const next = { ...state, guessed: word, pendingGuess: [], guessOptions: [], guessSkipped: word === null };
   return winner ? {
     ...next,
     phase: 'over',
@@ -175,32 +210,21 @@ function resolveVotes(state: State, votes: Record<string, string>, players: Game
   const eliminated = out ? [...state.eliminated, out] : state.eliminated;
   const remaining = players.filter((p) => p.id !== out);
   const undercoverIds = roundUndercoverIds(state);
-  // Der Enttarnte bekommt einen letzten Rateversuch auf das Wort der
-  // Gruppe. Trifft er, dreht die Runde noch. Das ist der dramatischste
-  // Moment des Vorbilds und fehlte hier ganz.
+  const next = {
+    ...state, votes, eliminated, lastOut: out, tie, guessed: null, guessSkipped: false,
+    candidates: players.filter((p) => p.online !== false).map((p) => p.id),
+  };
   if (out && undercoverIds.includes(out)) {
-    return {
-      ...state,
-      votes,
-      eliminated,
-      lastOut: out,
-      tie,
-      phase: 'guess',
-      guessOptions: guessChoices(state.word),
-      guessed: null,
-      guessSkipped: false,
-    };
+    if ((state.rules ?? defaultUndercoverRules).revealRole) return startGuess(next, [out]);
+    next.pendingGuess = [...(state.pendingGuess ?? []), out];
   }
   const winner = winnerFor(state, remaining);
+  if (winner === 'gruppe' && next.pendingGuess?.length) return startGuess(next, next.pendingGuess);
   return {
-    ...state,
-    votes,
-    eliminated,
-    lastOut: out,
-    tie,
+    ...next,
+    pendingGuess: winner ? [] : next.pendingGuess ?? [],
     phase: winner ? 'over' : 'result',
     winner,
-    guessed: null,
     agentWins: state.agentWins + (winner === 'undercover' ? 1 : 0),
     groupWins: state.groupWins + (winner === 'gruppe' ? 1 : 0),
   };
@@ -224,7 +248,7 @@ function lastUnseen(state: State, players: GamePlayer[]) {
 export const undercover: GameDefinition<State> = {
   ...meta,
 
-  createState: (players) => startParty(players, getUndercoverCount()),
+  createState: (players) => startParty(players, getUndercoverCount(), getUndercoverRules()),
 
   reduce: (state, action, players) => {
     const alive = roundPlayers(state, players);
@@ -294,7 +318,8 @@ export const undercover: GameDefinition<State> = {
         const votes: Record<string, string> = {};
         let n = 0;
         for (const p of present) {
-          const count = Math.min(present.length, Math.max(0, Math.floor(Number(raw[p.id]) || 0)));
+          const count = Math.max(0, Math.floor(Number(raw[p.id]) || 0));
+          if (n + count > present.length) return state;
           for (let i = 0; i < count; i++) votes[`@${n++}`] = p.id;
         }
         if (!n) return state;
@@ -303,7 +328,8 @@ export const undercover: GameDefinition<State> = {
       case 'guess': {
         if (state.phase !== 'guess' || !state.lastOut) return state;
         if (online ? action.by !== state.lastOut || !presentPlayer(players, state.lastOut) : !fromHost(action, players)) return state;
-        return resolveGuess(state, alive, String(action.word));
+        if (typeof action.word !== 'string' || !state.guessOptions.includes(action.word)) return state;
+        return resolveGuess(state, alive, action.word);
       }
       case 'continue': {
         if (state.phase !== 'result' || !fromHost(action, players)) return state;
@@ -322,10 +348,14 @@ export const undercover: GameDefinition<State> = {
           groupWins: state.groupWins,
           agentWins: state.agentWins,
           undercoverCount: state.undercoverCount ?? 1,
+          rules: state.rules ?? defaultUndercoverRules,
+          usedWords: state.usedWords ?? [state.word],
         });
       }
       case 'restart':
-        return state.phase === 'final' ? startParty(players, state.undercoverCount ?? 1) : state;
+        return state.phase === 'final' && fromHost(action, players)
+          ? startParty(players, state.undercoverCount ?? 1, state.rules ?? defaultUndercoverRules)
+          : state;
       default:
         return state;
     }
@@ -357,9 +387,28 @@ function UndercoverGame({ state, players, me, dispatch, quit, online, isHost }: 
   const present = alive.filter((p) => p.online !== false);
   const undercoverIds = roundUndercoverIds(state);
   const undercoverLeft = alive.filter((p) => undercoverIds.includes(p.id)).length;
-  const remainingText = undercoverLeft === 1
-    ? '1 Undercover ist noch im Spiel.'
-    : `${undercoverLeft} Undercover sind noch im Spiel.`;
+  const rules = state.rules ?? defaultUndercoverRules;
+  const showRemaining = rules.countKnown && rules.revealRole && rules.showRemaining;
+  const remainingText = `Noch ${undercoverLeft} Undercover im Spiel`;
+  const nameOf = (id: string) => byId(id)?.name ?? state.names?.[id] ?? 'Gast';
+  const out = byId(state.lastOut);
+  const outName = state.lastOut ? nameOf(state.lastOut) : '';
+  const votedOut = state.eliminated.at(-1);
+  const candidates = state.candidates ?? [...alive.map((p) => p.id), votedOut];
+  const counts: Record<string, number> = {};
+  for (const id of Object.values(state.votes)) counts[id] = (counts[id] ?? 0) + 1;
+  // Bei verdeckten Rollen rät am Rundenende jemand, der früher rausflog –
+  // die letzte Abstimmung gehört dann zu einer anderen Person.
+  const tally = votedOut && votedOut === state.lastOut && counts[votedOut] > 0 && (
+    <div className="stack-2 t-center">
+      <strong>{counts[votedOut]} {counts[votedOut] === 1 ? 'Stimme' : 'Stimmen'} gegen {nameOf(votedOut)}</strong>
+      {state.tie && <p className="t-sub">Stimmengleichstand – das Los hat entschieden.</p>}
+      <details className="uc-tally" key={voteKey}>
+        <summary>Abstimmung anzeigen</summary>
+        <VoteResult players={players.filter((p) => candidates.includes(p.id))} counts={counts} highlight={votedOut} />
+      </details>
+    </div>
+  );
 
   if (state.phase === 'final') {
     return (
@@ -370,8 +419,11 @@ function UndercoverGame({ state, players, me, dispatch, quit, online, isHost }: 
         onQuit={quit}
       >
         <GameOver
-          headline={`${state.round - 1} ${state.round === 2 ? 'Runde' : 'Runden'}. Die Gruppe gewinnt ${state.groupWins}, das Undercover-Team ${state.agentWins}.`}
-          onAgain={() => send({ type: 'restart' })}
+          againLabel="Noch eine Partie"
+          headline={
+            <FinalScore {...state} />
+          }
+          onAgain={!online || isHost ? () => send({ type: 'restart' }) : undefined}
           onQuit={quit}
         />
       </GameFrame>
@@ -404,22 +456,37 @@ function UndercoverGame({ state, players, me, dispatch, quit, online, isHost }: 
     if (meDone) {
       return frame(
         <>
-          <BigCard kicker="Merk es dir">Wort gesehen. Jetzt heißt es beschreiben.</BigCard>
-          <WaitingFor names={waiting} what="Warten auf" />
+          <div className="uc-back">
+            <Stamp>STRENG GEHEIM</Stamp>
+            <span className="abzug__stempel" aria-hidden>{formatStamp()}</span>
+          </div>
+          <Reminder state={state} players={players} player={me} />
+          {lastUnseen(state, players) ? (
+            <WaitingFor what="Karte gemerkt – Warten auf" names={waiting} />
+          ) : <p className="t-sub t-center">Karte gemerkt – warten auf {waiting.join(', ')}</p>}
         </>,
       );
     }
     if (!current) return frame(<BigCard kicker="Moment">Du bist ab der nächsten Runde dabei.</BigCard>);
     return frame(
       <>
-        {!online && (
-          <div className="t-caption t-center">
-            {state.seen.length + 1} von {present.length}
+        <div className="uc-handoff" key={current.id}>
+          {online ? <strong>Deine geheime Karte</strong> : (
+            <div className="uc-dots" role="img" aria-label={`${state.seen.length + 1} von ${state.order.length}`}>
+              {state.order.map((id) => <span key={id} aria-current={id === current.id} data-seen={state.seen.includes(id)} />)}
+            </div>
+          )}
+          <Avatar {...current} size="lg" />
+          <div>{!online && <div className="t-sub">Handy an</div>}
+            <div className="uc-name">{current.name}</div>
           </div>
-        )}
+          <div className="t-sub">{online && `${state.seen.length} von ${state.order.length} bereit`}
+            {rules.countKnown && `${online ? ' · ' : ''}${undercoverIds.length} Undercover`}
+          </div>
+        </div>
         <UndercoverPeek
           key={`${state.round}-${current.id}`} state={state} player={current}
-          undercoverIds={undercoverIds} online={online} dispatch={send}
+          players={players} online={online} dispatch={send}
         />
       </>,
     );
@@ -428,16 +495,17 @@ function UndercoverGame({ state, players, me, dispatch, quit, online, isHost }: 
   const lateViewer = online && state.order.includes(me.id) && !state.seen.includes(me.id)
     ? presentPlayer(players, me.id)
     : undefined;
-  const lateCard = lateViewer && (
+  const lateCard = online && state.order.includes(me.id) && state.seen.includes(me.id) && state.phase !== 'over'
+    ? <Reminder key={`${state.phase}-${me.id}`} state={state} players={players} player={me} />
+    : lateViewer && (
     <UndercoverPeek
       key={`${state.round}-${lateViewer.id}`} state={state} player={lateViewer}
-      undercoverIds={undercoverIds} online dispatch={send}
+      players={players} online dispatch={send}
     />
   );
 
   if (state.phase === 'guess') {
-    const out = byId(state.lastOut);
-    const name = out?.name ?? (state.lastOut ? state.names?.[state.lastOut] : undefined) ?? 'Die enttarnte Person';
+    const name = outName;
     const canGuess = !online || (me.id === state.lastOut && Boolean(presentPlayer(players, state.lastOut)));
     return (
       <GameFrame
@@ -447,9 +515,12 @@ function UndercoverGame({ state, players, me, dispatch, quit, online, isHost }: 
         onQuit={quit}
       >
         {lateCard}
-        <BigCard kicker="Erwischt">
-          {name} war Undercover. Ein Rateversuch bleibt: Welches Wort hatte die Gruppe?
-        </BigCard>
+        <Exposure key={state.lastOut} player={out} name={name} role="UNDERCOVER" />
+        {online && state.lastOut && !presentPlayer(players, state.lastOut) ? (
+          <WaitingFor what="Warten auf" names={waitingNames([state.lastOut], players, state.names)} />
+        ) : (
+          <p className="t-headline t-center">{!canGuess ? `${name} rät …` : online ? 'Welches Wort hatte die Gruppe?' : `Handy an ${name} – welches Wort hatte die Gruppe?`}</p>
+        )}
         {canGuess ? (
           <Choice
             options={state.guessOptions.map((w) => ({ id: w, label: w }))}
@@ -458,15 +529,8 @@ function UndercoverGame({ state, players, me, dispatch, quit, online, isHost }: 
               send({ type: 'guess', word });
             }}
           />
-        ) : (
-          <WaitingFor
-            names={state.lastOut ? waitingNames([state.lastOut], players, state.names) : []}
-            what="Warten auf"
-          />
-        )}
-        <p className="t-sub t-center t-balance">
-          Trifft {name} das Wort, dreht die Runde noch.
-        </p>
+        ) : null}
+        {tally}
         {online && (
           <AbsentAction id={state.lastOut} players={players} names={state.names} isHost={isHost} dispatch={send} />
         )}
@@ -488,22 +552,24 @@ function UndercoverGame({ state, players, me, dispatch, quit, online, isHost }: 
         onQuit={quit}
       >
         {lateCard}
-        {state.guessed && (
-          <div className="notice notice--neutral">
-            Geraten wurde „{state.guessed}“ – daneben. {remainingText}
-          </div>
-        )}
-        {erster && (
-          <div className="row" style={{ justifyContent: 'center' }}>
-            <PlayerChip player={erster} note={erster.id === me.id ? 'du fängst an' : 'fängt an'} />
-          </div>
-        )}
-        <BigCard kicker="Reihum ein Satz">
-          {erster
-            ? `${erster.id === me.id ? 'Du fängst' : `${erster.name} fängt`} an, dann reihum. Jede Person sagt einen Satz zu ihrem Wort – ohne es zu nennen.`
-            : 'Gerade ist niemand aus dieser Runde da.'}
-        </BigCard>
-        {weiter('Alle dran gewesen – abstimmen', { type: 'startVote' })}
+        {state.guessed && <p className="t-sub t-center">Geraten wurde „{state.guessed}“ – daneben.{showRemaining && ` ${remainingText}`}</p>}
+        <div className="uc-grid" data-compact={state.order.length > 6}>
+          {[...state.order.filter((id) => !state.eliminated.includes(id)), ...state.eliminated].map((id) => {
+            const player = byId(id);
+            const gone = state.eliminated.includes(id);
+            const first = id === erster?.id;
+            const self = online && id === me.id && first;
+            return (
+              <div key={id} className="uc-print" data-selected={first} data-out={gone}>
+                {player && <Avatar {...player} photo={state.order.length > 6 ? undefined : player.photo} />}
+                <strong>{self ? 'Du fängst an' : nameOf(id) + (first ? ' fängt an' : '')}</strong>
+                {gone && rules.revealRole && <Stamp agent={undercoverIds.includes(id)}>{undercoverIds.includes(id) ? 'UNDERCOVER' : 'UNSCHULDIG'}</Stamp>}
+              </div>
+            );
+          })}
+        </div>
+        <p className="t-sub t-center t-balance">Jetzt reihum ein Hinweis pro Person, ohne das Wort zu nennen.</p>
+        {weiter('Abstimmen', { type: 'startVote' })}
       </GameFrame>
     );
   }
@@ -516,18 +582,23 @@ function UndercoverGame({ state, players, me, dispatch, quit, online, isHost }: 
     return (
       <GameFrame title={undercover.name} accent={undercover.accent} subtitle="Abstimmen" onQuit={quit}>
         {lateCard}
-        <BigCard kicker="Wer ist Undercover?">Alle stimmen gleichzeitig ab.</BigCard>
         {online && !finger ? (
           <>
-            <VoteGrid
-              players={present}
-              myVote={votes[me.id]}
-              onVote={(id) => {
-                haptic('select');
-                send({ type: 'vote', target: id });
-              }}
-              disabled={!present.some((p) => p.id === me.id)}
-            />
+            <h2 className="t-headline t-center">Wer ist Undercover?</h2>
+            <div className="uc-grid">
+              {present.map((p) => (
+                <button key={p.id} className="uc-print" aria-pressed={votes[me.id] === p.id}
+                  disabled={!present.some((person) => person.id === me.id)}
+                  onClick={() => {
+                    haptic('select');
+                    send({ type: 'vote', target: p.id });
+                  }}>
+                  <Avatar {...p} />
+                  <strong>{p.name}</strong>
+                  {votes[me.id] === p.id && <span>Deine Stimme</span>}
+                </button>
+              ))}
+            </div>
             {votes[me.id] && <WaitingFor names={waiting} what="Warten auf" />}
             {isHost && (
               <button className="btn btn--glass btn--block" onClick={() => setFingerAt(voteKey)}>
@@ -537,14 +608,14 @@ function UndercoverGame({ state, players, me, dispatch, quit, online, isHost }: 
           </>
         ) : (
           <>
-            <p className="t-sub t-center t-balance">
-              Auf drei zeigen alle, die noch dabei sind, gleichzeitig auf eine Person. Trag danach
-              ein, wie viele Finger jede Person abbekommen hat.
-            </p>
+            <div className="uc-strip">
+              <BigCard kicker="WER IST UNDERCOVER?">Auf drei zeigen alle auf eine Person.</BigCard>
+            </div>
             <FingerTally
               players={present}
               voters={present.length}
               requireVote
+              limitVotes
               onSubmit={(counts) => {
                 haptic('success');
                 send({ type: 'countVotes', counts });
@@ -559,51 +630,36 @@ function UndercoverGame({ state, players, me, dispatch, quit, online, isHost }: 
     );
   }
 
-  const counts: Record<string, number> = {};
-  for (const t of Object.values(state.votes)) counts[t] = (counts[t] ?? 0) + 1;
-  const out = byId(state.lastOut);
-  const outName = out?.name ?? (state.lastOut ? state.names?.[state.lastOut] : undefined) ?? 'Die rausgewählte Person';
-  const wasUndercover = state.lastOut !== null && undercoverIds.includes(state.lastOut);
-
+  const hidden = !rules.revealRole;
+  const directResult = state.lastOut && !state.guessed && !state.guessSkipped;
   return (
     <GameFrame
       title={undercover.name}
       accent={undercover.accent}
-      subtitle={state.phase === 'over' ? 'Entschieden' : 'Aufgedeckt'}
+      subtitle={state.phase === 'over' ? 'Entschieden' : hidden ? 'Abstimmung' : 'Aufgedeckt'}
       onQuit={quit}
     >
       {lateCard}
-      <BigCard
-        tone={wasUndercover ? 'default' : 'danger'}
-        kicker={wasUndercover ? 'Erwischt' : 'Daneben'}
-      >
-        {state.lastOut
-          ? `${outName} war ${wasUndercover ? 'Undercover' : 'unschuldig'}.`
-          : 'Die Abstimmung endet ohne Wertung.'}
-        {state.guessSkipped && ' Der letzte Rateversuch entfällt.'}
-        {state.guessed && (
-          <>
-            {' '}
-            {state.guessed === state.word
-              ? `Und hat das Wort erraten: „${state.guessed}". Runde gedreht.`
-              : `Geraten wurde „${state.guessed}" – daneben.`}
-          </>
-        )}
-        {state.phase === 'result' && <> {remainingText}</>}
-        {state.phase === 'over' && state.winner && (
-          <>
-            {' '}
-            {state.winner === 'undercover' ? 'Das Undercover-Team gewinnt.' : 'Die Gruppe gewinnt.'}{' '}
-            Das Wort war „{state.word}", der Hinweis „{state.hint}".
-          </>
-        )}
-      </BigCard>
-      {state.tie && (
-        <div className="notice notice--neutral">
-          Stimmengleichstand – das Los hat entschieden.
-        </div>
+      {directResult && (
+        <Exposure key={voteKey} player={out} name={outName} role={hidden ? 'RAUS' : 'UNSCHULDIG'} />
       )}
-      <VoteResult players={players} counts={counts} highlight={state.lastOut} />
+      {state.phase === 'result' ? (
+        showRemaining && <p className="t-sub t-center">{remainingText}</p>
+      ) : state.winner ? (
+        <div className="uc-end">
+          <Winner winner={state.winner} />
+          <div className="uc-words">
+            <BigCard kicker="Wort">{state.word}</BigCard>
+            {state.hint && <BigCard kicker="Hilfswort">{state.hint}</BigCard>}
+          </div>
+          <p>{undercoverIds.map(nameOf).join(', ')} {undercoverIds.length === 1 ? 'war' : 'waren'} Undercover
+            {state.guessed && ` · ${undercoverIds.length > 1 ? outName + ' hat ' : ''}geraten: ${state.guessed} – ${state.guessed === state.word ? 'richtig' : 'daneben'}`}
+            {state.guessSkipped && ' · Der letzte Rateversuch entfällt.'}
+          </p>
+          <strong>Gruppe {state.groupWins} : {state.agentWins} Undercover</strong>
+        </div>
+      ) : <BigCard>Die Abstimmung endet ohne Wertung.</BigCard>}
+      {state.phase === 'result' && tally}
 
       {state.winner === 'gruppe' && out && !state.guessSkipped && (
         <DrinkCall
@@ -645,10 +701,10 @@ function UndercoverGame({ state, players, me, dispatch, quit, online, isHost }: 
   );
 }
 
-function UndercoverPeek({ state, player, undercoverIds, online, dispatch }: {
+function UndercoverPeek({ state, player, players, online, dispatch }: {
   state: State;
   player: GamePlayer;
-  undercoverIds: string[];
+  players: GamePlayer[];
   online: boolean;
   dispatch: (action: GameActionInput) => void;
 }) {
@@ -657,37 +713,24 @@ function UndercoverPeek({ state, player, undercoverIds, online, dispatch }: {
   return (
     <>
       <PeekCard
+        className="uc-card"
         label={online ? 'Karte hochschieben' : `${player.name} · hochschieben`}
+        cover={<>
+          <Stamp>STRENG GEHEIM</Stamp>
+          <span className="abzug__stempel" aria-hidden>{formatStamp()}</span>
+          <span className="peekcard__label"><Icon name="chevronUp" size={26} />Zum Lesen hochschieben</span>
+        </>}
+        onOpen={playPaper}
         onRevealed={() => setRevealed(true)}
       >
-        {/* Die Rolle steht unter dem Wort, weil der Deckel nur unten Platz freigibt. */}
-        {undercoverIds.includes(player.id) ? (
-          <span className="stack-2 t-center peekcard__low">
-            <span className="peekcard__word">{state.hint}</span>
-            <span className="t-upper">
-              Du bist Undercover
-              {undercoverIds.length === 2 && ' – ihr seid zu zweit'}
-              {undercoverIds.length === 3 && ' – ihr seid zu dritt'}
-            </span>
-            <span className="t-caption">Das ist nur dein Hinweis. Das Wort kennen die anderen.</span>
-          </span>
-        ) : (
-          <span className="stack-2 t-center peekcard__low">
-            <span className="peekcard__word">{state.word}</span>
-            <span className="t-upper">Dein Wort</span>
-          </span>
-        )}
+        <Secret state={state} player={player} players={players} />
       </PeekCard>
-      <p className="t-sub t-center t-balance">
-        {online
-          ? 'Schieb die Karte hoch und halt sie fest, damit niemand mitliest.'
-          : `Handy an ${player.name}. Karte hochschieben, merken, loslassen.`}
-      </p>
       <button
         className="btn btn--brand btn--block btn--lg"
         disabled={!revealed}
         onClick={() => {
           haptic('success');
+          sound('click');
           setRevealed(false);
           dispatch({ type: 'seen', who: player.id, ...(online && { round: state.round }) });
         }}
@@ -695,5 +738,136 @@ function UndercoverPeek({ state, player, undercoverIds, online, dispatch }: {
         {online ? 'Gemerkt' : 'Gemerkt – weitergeben'}
       </button>
     </>
+  );
+}
+
+function playPaper() {
+  sound('paper');
+}
+
+function Stamp({ children, agent = false }: { children: ReactNode; agent?: boolean }) {
+  return <span className="uc-stamp" data-agent={agent}>{children}</span>;
+}
+
+function Winner({ winner }: Pick<State, 'winner'>) {
+  return (
+    <Stamp agent={winner === 'undercover'}>
+      {winner === 'gruppe' ? 'DIE GRUPPE GEWINNT' : winner ? 'UNDERCOVER GEWINNT' : 'UNENTSCHIEDEN'}
+    </Stamp>
+  );
+}
+
+function FinalScore({ groupWins, agentWins, round }: Pick<State, 'groupWins' | 'agentWins' | 'round'>) {
+  const reduced = useReducedMotion();
+  const winner = groupWins === agentWins ? null : groupWins > agentWins ? 'gruppe' : 'undercover';
+  return (
+    <span className="uc-final">
+      <Winner winner={winner} />
+      <span className="uc-score">
+        {reduced ? groupWins : <CountUp value={groupWins} />} :{' '}
+        <span className="uc-orange">{reduced ? agentWins : <CountUp value={agentWins} />}</span>
+      </span>
+      <span>Gruppe · Undercover</span>
+      <span>{round - 1} {round === 2 ? 'Runde' : 'Runden'}</span>
+    </span>
+  );
+}
+
+type SecretProps = Pick<GameRuntime<State>, 'state' | 'players'> & { player: GamePlayer };
+
+function Secret({ state, players, player }: SecretProps) {
+  const ids = roundUndercoverIds(state);
+  const agent = ids.includes(player.id);
+  const teammates = agent && state.rules?.knowEachOther
+    ? ids.filter((id) => id !== player.id)
+      .map((id) => players.find((p) => p.id === id)?.name ?? state.names?.[id]).filter(Boolean)
+    : [];
+  return (
+    <span className="peekcard__low uc-secret">
+      <Stamp agent={agent}>
+        {agent ? <><Icon name="eyeOff" size={18} />DU BIST UNDERCOVER</> : 'DU KENNST DAS WORT'}
+      </Stamp>
+      {agent && !state.hint ? (
+        <>
+          <strong>Dein Auftrag</strong>
+          <span className="uc-instruction">Du kennst das Wort nicht. Hör zu und täusch die anderen.</span>
+        </>
+      ) : (
+        <>
+          <span className="peekcard__word">{agent ? state.hint : state.word}</span>
+          <span>{agent ? 'Hilfswort' : 'Beschreib es, ohne es zu nennen.'}</span>
+        </>
+      )}
+      {teammates.length > 0 && <span>Mit dir: {teammates.join(', ')}</span>}
+    </span>
+  );
+}
+
+function Reminder(props: SecretProps) {
+  const [held, setHeld] = useState(false);
+  const close = () => setHeld(false);
+  useEffect(() => {
+    window.addEventListener('blur', close);
+    document.addEventListener('visibilitychange', close);
+    return () => {
+      window.removeEventListener('blur', close);
+      document.removeEventListener('visibilitychange', close);
+    };
+  }, []);
+  return (
+    <button className="btn btn--glass uc-hold" aria-pressed={held}
+      onContextMenu={(e) => e.preventDefault()}
+      onPointerDown={(e) => {
+        e.currentTarget.setPointerCapture(e.pointerId);
+        setHeld(true);
+      }}
+      onPointerUp={close} onLostPointerCapture={close} onPointerCancel={close} onBlur={close}
+      onKeyDown={(e) => {
+        if (e.key === ' ' || e.key === 'Enter') {
+          e.preventDefault();
+          setHeld(true);
+        }
+      }}
+      onKeyUp={close}>
+      Eigene Karte gedrückt halten
+      {held && createPortal(
+        <div className="uc-overlay"><div className="abzug"><div className="abzug__foto">
+          <Secret {...props} />
+        </div></div></div>, document.body)}
+    </button>
+  );
+}
+
+function Exposure({ player, name, role }: {
+  player: GamePlayer | null;
+  name: string;
+  role: 'UNDERCOVER' | 'UNSCHULDIG' | 'RAUS';
+}) {
+  const reduced = useReducedMotion();
+  const started = useRef(false);
+  const stamped = useRef(false);
+  function stamp() {
+    if (stamped.current) return;
+    stamped.current = true;
+    sound('stamp');
+    haptic('heavy');
+  }
+  useEffect(() => {
+    if (reduced) stamp();
+    else if (!started.current) {
+      started.current = true;
+      sound('develop');
+    }
+  }, [reduced]);
+  return (
+    <div className="abzug uc-exposure" data-develop={!reduced}
+      onAnimationStart={(e) => { if (e.animationName === 'uc-impact') stamp(); }}>
+      <div className="abzug__foto">
+        {player && <Avatar {...player} size="lg" />}
+        <strong className="uc-name">{name}</strong>
+        <Stamp agent={role === 'UNDERCOVER'}>{role}</Stamp>
+      </div>
+      <span className="abzug__stempel" aria-hidden>{formatStamp()}</span>
+    </div>
   );
 }

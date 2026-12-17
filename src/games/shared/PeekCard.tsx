@@ -41,13 +41,15 @@ interface Props {
   children: ReactNode;
   /** Beschriftung auf dem geschlossenen Deckel. */
   label?: string;
+  cover?: ReactNode;
+  onOpen?: () => void;
   /** Läuft einmal, sobald zum ersten Mal lesbar war, was darunter steht. */
   onRevealed?: () => void;
   /** Zusätzliche Klasse für die Hülle. */
   className?: string;
 }
 
-export function PeekCard({ children, label = 'Karte aufdecken', onRevealed, className }: Props) {
+export function PeekCard({ children, label = 'Karte aufdecken', onRevealed, className, cover, onOpen }: Props) {
   const boxRef = useRef<HTMLDivElement>(null);
   const lidRef = useRef<HTMLDivElement>(null);
   const drag = useRef<{
@@ -89,14 +91,17 @@ export function PeekCard({ children, label = 'Karte aufdecken', onRevealed, clas
       // Bewusst NICHT im `setReadable`-Updater: den ruft React im StrictMode
       // absichtlich zweimal mit demselben Wert auf, und die Haptik tickte
       // dann in der Entwicklung doppelt.
-      if (next) haptic('select');
+      if (next) {
+        haptic('select');
+        onOpen?.();
+      }
       setReadable(next);
       if (next && !revealed.current) {
         revealed.current = true;
         onRevealed?.();
       }
     },
-    [onRevealed],
+    [onRevealed, onOpen],
   );
 
   /**
@@ -143,7 +148,9 @@ export function PeekCard({ children, label = 'Karte aufdecken', onRevealed, clas
     const d = drag.current;
     if (!d || d.pointerId !== e.pointerId) return;
     drag.current = null;
-    if (!d.dragging) {
+    if (e.type === 'pointercancel') {
+      setLatched(false);
+    } else if (!d.dragging) {
       // Kein Ziehen, also ein Tipp: rasten statt federn.
       toggleLatch();
       return;
@@ -201,10 +208,12 @@ export function PeekCard({ children, label = 'Karte aufdecken', onRevealed, clas
           toggleLatch();
         }}
       >
-        <span className="peekcard__label">
-          <Icon name="chevronUp" size={26} strokeWidth={2.2} />
-          {label}
-        </span>
+        {cover ?? (
+          <span className="peekcard__label">
+            <Icon name="chevronUp" size={26} strokeWidth={2.2} />
+            {label}
+          </span>
+        )}
       </div>
     </div>
   );

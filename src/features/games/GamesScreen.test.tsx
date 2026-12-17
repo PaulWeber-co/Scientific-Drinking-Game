@@ -38,7 +38,7 @@ function mount(
 
 beforeEach(() => {
   usePlayer.setState({ profile: { ...defaultProfile(), name: 'Paul' }, log: [] });
-  useApp.setState({ recentGames: [], gameLength: 'mittel', undercoverCount: 1 });
+  useApp.setState({ recentGames: [], gameLength: 'mittel', undercoverCount: 1, undercoverRules: useApp.getInitialState().undercoverRules });
 });
 
 describe('Spielergrenzen in der Spieleauswahl', () => {
@@ -133,7 +133,7 @@ describe('Spielseite', () => {
   it('stellt Undercover im Sheet auf eins bis drei und zeigt die Wahl im Chip', () => {
     mount(4, '/spiele/undercover');
     fireEvent.click(screen.getByRole('button', { name: '1 Undercover' }));
-    expect(screen.getByRole('dialog', { name: 'Anzahl Undercover' })).toBeInTheDocument();
+    expect(screen.getByRole('dialog', { name: 'Undercover' })).toBeInTheDocument();
     const stepper = screen.getByRole('spinbutton', { name: 'Anzahl Undercover' });
     expect(stepper).toHaveAttribute('aria-valuemin', '1');
     expect(stepper).toHaveAttribute('aria-valuemax', '3');
@@ -143,7 +143,7 @@ describe('Spielseite', () => {
     }
     expect(stepper).toHaveAttribute('aria-valuenow', '3');
     fireEvent.click(screen.getByRole('button', { name: 'Fertig' }));
-    expect(screen.getByRole('button', { name: '3 Undercover' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: '1 Undercover' })).toBeInTheDocument();
     expect(useApp.getState().undercoverCount).toBe(3);
   });
 
@@ -203,4 +203,43 @@ describe('Spielseite', () => {
     await waitFor(() => expect(screen.getByText('Spiel gestartet')).toBeInTheDocument());
     expect(startGame).toHaveBeenCalledTimes(2);
   });
+});
+
+it('speichert fünf Schalter und sperrt die Restzahl bei verdeckter Anzahl oder Rolle', () => {
+  useApp.setState({ undercoverCount: 3 });
+  mount(6, '/spiele/undercover');
+  fireEvent.click(screen.getByRole('button', { name: /Undercover$/ }));
+  const toggle = (name: string) => screen.getByRole('switch', { name });
+  const remaining = toggle('Restzahl zeigen');
+  for (const name of ['Anzahl bekannt', 'Rolle beim Rauswurf']) {
+    fireEvent.click(toggle(name));
+    expect(remaining).toBeDisabled();
+    expect(remaining).toHaveAttribute('aria-checked', 'false');
+    fireEvent.click(toggle(name));
+    expect(remaining).toBeEnabled();
+    expect(remaining).toHaveAttribute('aria-checked', 'true');
+  }
+  for (const name of ['Hilfswort', 'Restzahl zeigen', 'Undercover kennen sich', 'Anzahl bekannt', 'Rolle beim Rauswurf']) {
+    fireEvent.click(toggle(name));
+  }
+  expect(JSON.parse(localStorage.getItem('sdg.app')!).state.undercoverRules).toEqual({
+    hint: false, countKnown: false, showRemaining: false, revealRole: false, knowEachOther: true,
+  });
+  fireEvent.click(screen.getByRole('button', { name: 'Fertig' }));
+  expect(screen.getByRole('button', { name: 'bis zu 2' })).toHaveTextContent('•');
+});
+
+it('begrenzt den Chip auf die aktive Gruppe', () => {
+  useApp.setState({ undercoverCount: 3 });
+  mount(4, '/spiele/undercover');
+  expect(screen.getByRole('button', { name: '1 Undercover' })).toBeInTheDocument();
+});
+
+it('zeigt bei geheimer Anzahl die wirksame Obergrenze im Chip', () => {
+  useApp.setState({
+    undercoverCount: 3,
+    undercoverRules: { ...useApp.getState().undercoverRules, countKnown: false },
+  });
+  mount(6, '/spiele/undercover');
+  expect(screen.getByRole('button', { name: 'bis zu 2' })).toHaveTextContent('•');
 });

@@ -9,6 +9,16 @@ type Theme = 'system' | 'dark' | 'light';
 /** Wie lang eine Partie laufen soll. 'endlos' = kein Abschluss. */
 export type GameLength = 'kurz' | 'mittel' | 'lang' | 'endlos';
 
+export const defaultUndercoverRules = {
+  hint: true,
+  countKnown: true,
+  showRemaining: true,
+  revealRole: true,
+  knowEachOther: false,
+};
+
+export type UndercoverRules = typeof defaultUndercoverRules;
+
 export interface AppState {
   theme: Theme;
   haptics: boolean;
@@ -28,6 +38,8 @@ export interface AppState {
   /** Blankokarten je Spiel: leere Karten, die man beim Legen selbst beschreibt. */
   blanks: Record<string, boolean>;
   undercoverCount: number;
+  undercoverRules: UndercoverRules;
+  setUndercoverRules: (partial: Partial<UndercoverRules>) => void;
   /** Wie lang eine Partie laufen soll. Gilt für alle Spiele. */
   gameLength: GameLength;
   /** Wie oft es beim Aussetzen eine Aufgabe gibt. */
@@ -63,6 +75,9 @@ export const useApp = create<AppState>()(
       spicy: {},
       blanks: {},
       undercoverCount: 1,
+      undercoverRules: defaultUndercoverRules,
+      setUndercoverRules: (partial) =>
+        set((s) => ({ undercoverRules: { ...s.undercoverRules, ...partial } })),
       gameLength: 'mittel',
       taskOnSkip: 'manchmal',
 
@@ -94,7 +109,7 @@ export const useApp = create<AppState>()(
     }),
     {
       name: 'sdg.app',
-      version: 7,
+      version: 8,
       migrate: migrateApp,
       onRehydrateStorage: () => rehydrateApp,
     },
@@ -142,6 +157,7 @@ export function migrateApp(persisted: unknown, version: number): AppState {
   if (version < 5) state.sound = true;
   if (version < 6) state.calmMotion = false;
   if (version < 7) state.undercoverCount = 1;
+  if (version < 8) state.undercoverRules = defaultUndercoverRules;
   return state as AppState;
 }
 
@@ -156,6 +172,10 @@ export function isSpicyOn(gameId: string): boolean {
 /** Ob ein Spiel mit Blankokarten startet. Wie `isSpicyOn` auch für den Reducer. */
 export function isBlanksOn(gameId: string): boolean {
   return useApp.getState().blanks[gameId] === true;
+}
+
+export function getUndercoverRules(): UndercoverRules {
+  return useApp.getState().undercoverRules;
 }
 
 export function getUndercoverCount(): number {

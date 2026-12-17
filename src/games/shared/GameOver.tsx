@@ -44,7 +44,8 @@ interface Props {
   /** Wer am Schluss trinkt, falls das Spiel das vorsieht. */
   finalCall?: { players: GamePlayer[]; baseSips: number; label?: string; source: string };
   /** Noch eine Partie mit denselben Leuten. */
-  onAgain: () => void;
+  againLabel?: string;
+  onAgain?: () => void;
   onQuit: () => void;
 }
 
@@ -59,6 +60,7 @@ export function GameOver({
   rankingTitle,
   rankHighIsBad,
   finalCall,
+  againLabel = 'Noch eine Runde',
   onAgain,
   onQuit,
 }: Props) {
@@ -125,15 +127,17 @@ export function GameOver({
           )
         ))}
 
-      <button
-        className="btn btn--brand btn--block btn--lg"
-        onClick={() => {
-          haptic('success');
-          onAgain();
-        }}
-      >
-        Noch eine Runde
-      </button>
+      {onAgain && (
+        <button
+          className="btn btn--brand btn--block btn--lg"
+          onClick={() => {
+            haptic('success');
+            onAgain();
+          }}
+        >
+          {againLabel}
+        </button>
+      )}
       <button className="btn btn--glass btn--block" onClick={() => setReviewOpen(true)}>
         <Icon name="chart" size={18} /> Dein Abend in Zahlen
       </button>

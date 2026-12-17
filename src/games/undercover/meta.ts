@@ -6,7 +6,7 @@ import image from '../../assets/games/undercover.webp';
 export const meta: GameMeta = {
   id: 'undercover',
   name: 'Undercover',
-  tagline: 'Eine oder mehrere Personen kennen nur einen Hinweis. Der Rest kennt das Wort.',
+  tagline: 'Alle kennen das Wort. Fast alle.',
   icon: 'eyeOff',
   accent: 'var(--indigo)',
   image,
@@ -19,9 +19,15 @@ export const meta: GameMeta = {
   tags: ['geheim', 'reden', 'handy-weg'],
   requiresOwnDevice: false,
   howTo: [
-    'Schiebt eure Karte hoch. Online schaut ihr auf dem eigenen Handy, am Tisch reihum. Eine oder mehrere Personen sind Undercover und sehen denselben Hinweis. Sie erfahren die Anzahl und halten ihre Rollen geheim. Alle anderen sehen das Wort.',
+    'Schiebt eure Karte hoch. Online schaut ihr auf dem eigenen Handy, am Tisch reihum. Die Gruppe sieht das Wort. Wer Undercover ist, sieht je nach Einstellung ein Hilfswort und die Namen der anderen Undercover.',
+    'Die Anzahl der Undercover steht fest oder wird geheim ausgelost. Bei bekannter Anzahl und offener Rolle könnt ihr die Restzahl anzeigen lassen.',
     'Reihum sagt jede Person einen Satz zum Wort, ohne es zu nennen. Wer Undercover ist, redet mit und blufft.',
-    'Stimmt ab, wer rausfliegt. Wer dabei als Undercover auffliegt, darf das Wort raten. Bei einem Treffer gewinnt das Undercover-Team.',
+    'Stimmt ab, wer rausfliegt. Wer als Undercover auffliegt, rät sofort aus drei Wörtern. Bleiben die Rollen geheim, raten die Ausgeschiedenen nacheinander, sobald alle Undercover raus sind. Ein Treffer reicht zum Sieg.',
     'Sobald mindestens so viele Undercover wie Gruppenmitglieder übrig sind, gewinnt das Undercover-Team und die Gruppe trinkt. Sind alle Undercover raus und hat niemand das Wort erraten, gewinnt die Gruppe.',
   ],
 };
+
+export function effectiveUndercoverCount(count: number, players: number): number {
+  const max = players < 6 ? 1 : players < 9 ? 2 : 3;
+  return Math.max(1, Math.min(Math.trunc(count) || 1, max));
+}

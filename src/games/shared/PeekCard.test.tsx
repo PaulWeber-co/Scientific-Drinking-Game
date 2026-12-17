@@ -136,3 +136,11 @@ describe('Aufdeck-Karte', () => {
     expect(gesehen).toHaveBeenCalledTimes(1);
   });
 });
+
+it('bleibt bei pointercancel ohne Ziehen geschlossen', () => {
+  render(<PeekCard>SEEHUND</PeekCard>);
+  fireEvent.pointerDown(deckel(), { pointerId: 1, clientY: 300 });
+  fireEvent.pointerCancel(deckel(), { pointerId: 1 });
+  expect(geheim()).toHaveAttribute('aria-hidden', 'true');
+  expect(hub()).toBe(0);
+});
