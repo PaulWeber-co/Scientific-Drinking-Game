@@ -1477,27 +1477,38 @@
   letter-spacing: -0.8px;
 }
 
-/* ---------- Kompakte Trinkansage (Listen) ---------- */
+/* ---------- Kompakte Trinkansage (Listen) ----------
+   Name und Grund haben die ganze obere Zeile, Zahl und Knopf teilen sich die
+   untere. Alles in einer Zeile ließ auf 375 px keine 70 px für Name und
+   Grund – beide wurden abgeschnitten, auf 320 px bis auf den ersten
+   Buchstaben. */
 .callrow {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas:
+    'av who who'
+    'av num btn';
   align-items: center;
-  gap: var(--s-3);
+  column-gap: var(--s-3);
+  row-gap: var(--s-1);
   padding: var(--s-2) var(--s-3);
   border-radius: var(--r-md);
   border: 1px solid color-mix(in srgb, var(--accent, var(--green)) 28%, transparent);
   background: color-mix(in srgb, var(--accent, var(--green)) 9%, transparent);
   animation: rise var(--dur) var(--ease-emph) both;
 }
+.callrow > .avatar {
+  grid-area: av;
+}
 .callrow__name {
+  grid-area: who;
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: break-word;
   font-size: var(--t-subhead);
   font-weight: 650;
 }
 .callrow__num {
-  flex-shrink: 0;
+  grid-area: num;
   display: flex;
   align-items: baseline;
   gap: 4px;
@@ -1512,7 +1523,7 @@
   letter-spacing: 0;
 }
 .callrow .btn--sm {
-  flex-shrink: 0;
+  grid-area: btn;
   white-space: nowrap;
   min-width: 112px;
   padding: 0 var(--s-2);
