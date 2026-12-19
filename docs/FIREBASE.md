@@ -198,15 +198,68 @@ Wenn das später härter werden soll: anonyme Firebase-Auth einschalten (`signIn
 in den Rules `auth != null` verlangen und `players/$playerId` an `auth.uid` binden. Der
 Client bräuchte dann zusätzlich den Web-API-Key in `src/lib/firebase.ts`.
 
+## Update auf Profilbilder und gemeinsames Album
+
+Die Regeln in `database.rules.json` kommen nur dazu, keine fällt weg. Die gerade
+veröffentlichte App läuft also auch mit den neuen Regeln weiter – deshalb zuerst die
+Regeln, dann den Aufräum-Job, dann die App.
+
+```bash
+firebase deploy --only database       # Regeln + Indizes (avatars.seen, albumMeta.expiresAt)
+(cd functions && npm install)
+firebase deploy --only functions      # cleanupLobbies: Lobbys, Profilbilder, Alben
+```
+
+Ohne CLI gehen nur die Regeln: Konsole → Realtime Database → Regeln → Inhalt von
+`database.rules.json` einfügen → Veröffentlichen. Der Aufräum-Job braucht die CLI und den
+Blaze-Tarif; ohne ihn würden Alben nie gelöscht und die Datenschutzerklärung stimmte nicht.
+
+Neu in den Regeln:
+
+| Pfad | Wofür | Wer darf was |
+|:--|:--|:--|
+| `lobbies/<code>/meta/album` | Kennung des Albums | einmal setzen, nie ändern |
+| `lobbies/<code>/players/<id>/avatar`, `…/pub` | Profilbild-Kennung, öffentlicher Geräteschlüssel | wie die übrigen Spielerfelder |
+| `lobbies/<code>/keys/<id>` | Album-Schlüssel, für ein Gerät verpackt | feste Felder `p`, `r`, `w` |
+| `avatars/<id>` | Profilbilder | lesen nur `img`; ändern nur mit Schlüsselnachweis |
+| `albumMeta/<id>` | Ablaufdatum, Prüfmuster | einmal anlegen, höchstens 8 Tage gültig |
+| `albums/<id>/i,t,f` | verschlüsselte Bilder | neu nur, solange das Album läuft; löschen nur mit Löschmarke |
+| `albums/<id>/o,x` | Löschmarke | `o` liest niemand |
+
+Kontrolle danach: In der Konsole unter Realtime Database → Nutzung stehen Speicher und
+Download; unter Functions steht `cleanupLobbies` mit stündlichem Zeitplan. Im
+Google-Cloud-Abrechnungskonto lohnt eine Budgetwarnung (z. B. 5 €).
+
 ## Kosten
 
 Spark (kostenlos) deckt 100 gleichzeitige Verbindungen, 1 GB Speicher und 10 GB Download
 pro Monat ab. Eine Lobby mit 16 Spielern belegt 16 Verbindungen — es können also rund sechs
 Partys gleichzeitig laufen. Der Spielzustand liegt im Bereich weniger Kilobyte pro Lobby.
 
-Das gemeinsame Album ist der große Posten: 10–25 MB je Abend, eine Woche lang. Liest jedes
-von acht Geräten alle Vorschauen und sichert alles, sind das grob 100–200 MB Download je
-Party. Weil der Aufräum-Job ohnehin Blaze braucht, wird nach Verbrauch abgerechnet; die
-Realtime Database ist dabei pro GB Speicher deutlich teurer als Cloud Storage. Wächst die
-Nutzung stark, lohnt der Umzug der Bilddaten (`t`, `f`) nach Cloud Storage – Verschlüsselung
-und Schlüsselverteilung bleiben gleich.
+Das gemeinsame Album ist der große Posten. Je Bild liegen rund 350 KB in der Datenbank
+(Bild und Vorschau, Base64), je Abend also 10–20 MB, eine Woche lang. Wer das Album
+ansieht, lädt alle Vorschauen (1–2 MB) und die großen Bilder, die er öffnet oder sichert –
+bei acht Leuten grob 40–80 MB je Party, wenn alle alles sichern bis 150 MB.
+
+Preise (Stand Dezember 2026, firebase.google.com/pricing):
+
+| | Realtime Database | Cloud Storage for Firebase (europe-west1) |
+|:--|:--|:--|
+| frei | 1 GB Speicher, 10 GB Download/Monat – auch im Blaze-Tarif | in EU-Regionen kein Freikontingent |
+| Speicher | 5 $ je GB und Monat | rund 0,02–0,026 $ je GB und Monat |
+| Download | 1 $ je GB | rund 0,12 $ je GB |
+
+Grob gerechnet:
+
+| Partys im Monat | Realtime Database | Cloud Storage |
+|:--|:--|:--|
+| 50 | 0 $ (im Freikontingent) | ~ 0,40 $ |
+| 500 | ~ 25 $ | ~ 4 $ |
+| 5.000 | ~ 370 $ | ~ 40 $ |
+
+Bis rund 150 Partys im Monat bleibt die Realtime Database kostenlos und ist die einfachste
+Lösung. Darüber lohnt der Umzug der Bilddaten (`t`, `f`) nach Cloud Storage in
+`europe-west1`: Index, Schlüssel und Verschlüsselung bleiben, wie sie sind, und eine
+Lebenszyklus-Regel („nach 8 Tagen löschen") ersetzt das Aufräumen der Bilder. Cloudflare R2
+wäre noch günstiger (kein Download-Preis), braucht aber einen zweiten Anbieter mit eigener
+Zugriffsprüfung und einen Eintrag in der Datenschutzerklärung.
