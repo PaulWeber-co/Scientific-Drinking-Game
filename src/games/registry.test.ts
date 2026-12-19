@@ -36,7 +36,7 @@ describe('Registry: Farbraum und Lebenszeichen', () => {
   // unlesbar. Lebenszeichen liegen als Anteil im Bild, sonst sitzt die Lampe
   // neben dem Foto.
   it('gibt jedem Spiel einen dunklen Farbraum und ein Lebenszeichen im Bild', () => {
-    expect(GAMES.length).toBeGreaterThanOrEqual(20);
+    expect(GAMES.length).toBeGreaterThanOrEqual(16);
     for (const g of GAMES) {
       expect(g.world, g.id).toMatch(/^#[0-9a-f]{6}$/i);
       const [r, gr, b] = [1, 3, 5].map((i) => parseInt(g.world.slice(i, i + 2), 16));
@@ -69,5 +69,22 @@ describe('Ausgeblendete Spiele', () => {
       expect(getGame(id)?.id).toBe(id);
       expect((await loadGame(id)).id).toBe(id);
     }
+  });
+});
+
+describe('Ausgemusterte Spiele', () => {
+  it('behalten im Rückblick ihren Namen, sind aber nicht mehr startbar', async () => {
+    const { gameName, getGame } = await import('./registry');
+    for (const [id, name] of [
+      ['duell', 'Reaktions-Duell'],
+      ['erste-zeile', 'Erste Zeile'],
+      ['kategorien', 'Kategorien'],
+      ['zwei-wahrheiten', 'Zwei Wahrheiten, eine Lüge'],
+    ]) {
+      expect(getGame(id), id).toBeNull();
+      expect(gameName(id)).toBe(name);
+    }
+    expect(gameName('wortbombe')).toBe('Wortbombe');
+    expect(gameName('gibtsnicht')).toBeNull();
   });
 });

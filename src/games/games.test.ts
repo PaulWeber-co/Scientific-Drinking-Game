@@ -1,7 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
 import { GAMES, gamesForGroup, getGame, getLoadedGame, loadGame } from './registry';
-import { pairFor } from './duell/index';
 import { useApp } from '../store/app';
 import { encodeState, decodeState } from '../features/party/PartyContext';
 import type { GameAction, GamePlayer } from './types';
@@ -456,9 +455,6 @@ describe('Registry', () => {
       [
         'busfahrer',
         'chaos-roulette',
-        'duell',
-        'erste-zeile',
-        'kategorien',
         'kings-cup',
         'maexchen',
         'most-likely',
@@ -467,7 +463,6 @@ describe('Registry', () => {
         'truth-or-dare',
         'wer-bin-ich',
         'wortbombe',
-        'zwei-wahrheiten',
       ]
         // Ausgeblendete Spiele tragen die Mechanik weiter, stehen aber in
         // keiner Auswahl.
@@ -600,7 +595,7 @@ describe('Wahrheit oder Pflicht', () => {
     roster[3].online = false;
     const choose: CardGameState = {
       order: ['p0', 'p1', 'p2', 'p3'], turnIndex: 0, round: 1, heat: 2, deck: [],
-      drawn: null, mode: null, phase: 'choose', outcome: null, winner: null, goal: null,
+      drawn: null, mode: null, phase: 'choose', outcome: null, goal: null,
     };
     const card: CardGameState = {
       ...choose, phase: 'card', mode: 'wahrheit', drawn: { text: 'Erste Karte' }, deck: [{ text: 'Zweite Karte' }],
@@ -964,47 +959,6 @@ describe('Schätzfrage', () => {
   });
 });
 
-describe('Zwei Wahrheiten, eine Lüge', () => {
-  const game = getLoadedGame('zwei-wahrheiten')!;
-
-  it('geht nach den Aussagen erst ins Verhör, nicht sofort ins Raten', () => {
-    // Die Luege wird nicht mehr beim Schreiben markiert, sondern erst nach dem
-    // Raten vom Autor aufgedeckt. Dadurch muss die App nie ein Geheimnis vor
-    // der Runde verbergen – und das Spiel laeuft auf einem Handy.
-    const roster = players(3);
-    let s = game.createState(roster);
-    const author = s.order[0];
-    s = game.reduce(s, act('submit', author, { statements: ['wahr A', 'LUEGE', 'wahr B'] }), roster);
-    // Zuerst legt sich der Autor unter vier Augen fest – erst danach das
-    // Verhoer. Ohne diese Festlegung koennte er die Luege spaeter an die
-    // Tipps anpassen und nie verlieren.
-    expect(s.phase).toBe('commit');
-    s = game.reduce(s, act('markLie', author, { index: 1 }), roster);
-    expect(s.phase).toBe('interrogate');
-    expect(s.statements).toHaveLength(3);
-    for (let i = 0; i < roster.length - 1; i++) {
-      s = game.reduce(s, act('nextQuestion', roster[i].id), roster);
-    }
-    expect(s.phase).toBe('guess');
-  });
-
-  it('nimmt keine unvollständigen Aussagen an', () => {
-    const roster = players(3);
-    const s = game.createState(roster);
-    const out = game.reduce(s, act('submit', s.order[0], { statements: ['a', '', 'c'], lie: 0 }), roster);
-    expect(out.phase).toBe('write');
-  });
-
-  it('lässt den Autor nicht mitraten', () => {
-    const roster = players(3);
-    let s = game.createState(roster);
-    const author = s.order[0];
-    s = game.reduce(s, act('submit', author, { statements: ['a', 'b', 'c'], lie: 0 }), roster);
-    s = game.reduce(s, act('guess', author, { index: 1 }), roster);
-    expect(s.guesses[author]).toBeUndefined();
-  });
-});
-
 describe('Mäxchen', () => {
   const game = getLoadedGame('maexchen')!;
 
@@ -1029,33 +983,6 @@ describe('Mäxchen', () => {
   });
 });
 
-describe('Reaktions-Duell', () => {
-  const game = getLoadedGame('duell')!;
-
-  it('wertet einen Fehlstart sofort als Niederlage', () => {
-    const roster = players(4);
-    let s = game.createState(roster);
-    s = game.reduce(s, act('arm'), roster);
-    s = game.reduce(s, act('tap', 'p0', { side: 0 }), roster);
-    expect(s.falseStart).toBe(true);
-    expect(s.loser).toBe(s.order[0]);
-  });
-
-  it('kürt beim ersten Tippen nach dem Signal einen Sieger', () => {
-    const roster = players(4);
-    let s = game.createState(roster);
-    s = game.reduce(s, act('arm'), roster);
-    s = game.reduce(s, act('go'), roster);
-    // Wer antritt, sagt der Spielplan – frueher waren es immer die Nachbarn
-    // in `order`, weshalb bei 8 Personen jemand nie drankam.
-    const [links, rechts] = pairFor(s.order, s.pairIndex);
-    s = game.reduce(s, act('tap', 'p1', { side: 1 }), roster);
-    expect(s.phase).toBe('result');
-    expect(s.winner).toBe(rechts);
-    expect(s.loser).toBe(links);
-  });
-});
-
 describe('Kartenspiele mit eigenen Karten', () => {
   it('legen den Stapel als Inhalt ab, nicht als Index', () => {
     const game = getLoadedGame('truth-or-dare')!;
@@ -1065,7 +992,7 @@ describe('Kartenspiele mit eigenen Karten', () => {
   });
 
   it('erlauben eigene Karten dort, wo es Sinn ergibt', () => {
-    for (const id of ['truth-or-dare', 'never-have-i-ever', 'chaos-roulette', 'kategorien']) {
+    for (const id of ['truth-or-dare', 'never-have-i-ever', 'chaos-roulette', 'wortbombe']) {
       expect(getGame(id)?.allowCustomCards, id).toBe(true);
     }
   });
@@ -1074,7 +1001,7 @@ describe('Kartenspiele mit eigenen Karten', () => {
 
 describe('Kartenspiele ohne Zugreihenfolge', () => {
   it('legen die erste Karte sofort auf den Tisch', () => {
-    for (const id of ['never-have-i-ever', 'kategorien']) {
+    for (const id of ['never-have-i-ever']) {
       const s = getLoadedGame(id)!.createState(players(4));
       expect(s.phase, id).toBe('card');
       expect(s.drawn, id).not.toBeNull();
@@ -1101,7 +1028,7 @@ describe('Kartenspiele ohne Zugreihenfolge', () => {
 });
 
 describe('Spicy-Modus', () => {
-  const SPICY_GAMES = ['truth-or-dare', 'never-have-i-ever', 'chaos-roulette', 'kategorien'];
+  const SPICY_GAMES = ['truth-or-dare', 'never-have-i-ever', 'chaos-roulette'];
 
   afterEach(() => {
     useApp.setState({ spicy: {} });
@@ -1109,7 +1036,7 @@ describe('Spicy-Modus', () => {
 
   it('ist genau bei den Spielen verfügbar, die dafür Inhalte haben', () => {
     for (const id of SPICY_GAMES) expect(getGame(id)?.allowSpicy, id).toBe(true);
-    for (const id of ['kings-cup', 'busfahrer', 'duell', 'maexchen', 'tabu']) {
+    for (const id of ['kings-cup', 'busfahrer', 'maexchen', 'tabu']) {
       expect(getGame(id)?.allowSpicy, id).toBeFalsy();
     }
   });
@@ -1140,7 +1067,7 @@ describe('Spicy-Modus', () => {
   });
 
   it('gilt auch für Spiele mit eigenen Prompt-Listen', () => {
-    for (const id of ['most-likely', 'meme-battle', 'top-ten']) {
+    for (const id of ['most-likely', 'meme-battle', 'top-ten', 'wortbombe']) {
       expect(getGame(id)?.allowSpicy, id).toBe(true);
       const game = getLoadedGame(id)!;
       // Das Meme-Duell mischt Vorlagen UND Themen – spicy sind nur die Themen.

@@ -4,7 +4,7 @@ import { useApp, type GameLength } from '../../store/app';
  * Wie viele Runden ein Spiel laufen soll.
  *
  * Jedes Spiel nennt seine eigene Basis – das ist die Rundenzahl, bei der es
- * sich bei „mittel" rund anfühlt. Ein Reaktionsduell braucht mehr Durchgänge
+ * sich bei „mittel" rund anfühlt. Mäxchen braucht mehr Durchgänge
  * als Tabu. Die Einstellung skaliert diese Basis, statt allen Spielen dieselbe
  * Zahl aufzuzwingen.
  *
@@ -33,12 +33,8 @@ export const ROUND_BASES: Record<string, number> = {
   'truth-or-dare': 4,
   'never-have-i-ever': 4,
   'chaos-roulette': 4,
-  kategorien: 4,
-  'erste-zeile': 4,
-  'zwei-wahrheiten': 5,
   lueckenfueller: 6,
   'meme-battle': 5,
-  duell: 6,
   'most-likely': 6,
   schaetzfrage: 6,
   'top-ten': 6,

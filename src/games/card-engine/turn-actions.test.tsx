@@ -1,7 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
-import { ersteZeile } from '../erste-zeile';
 import { neverHaveIEver } from '../never-have-i-ever';
 import { truthOrDare } from '../truth-or-dare';
 import { meta as truthOrDareMeta } from '../truth-or-dare/meta';
@@ -336,19 +335,5 @@ describe('Wahrheit oder Pflicht: fragende Person', () => {
     const localPlayers = [players[0], ...players.slice(1).map((p) => ({ ...p, isHost: undefined }))];
     const state = { ...truthOrDare.createState(localPlayers), phase: 'card' as const, order: ['p1', 'p0', 'p2'] };
     expect(truthOrDare.reduce(state, { type: 'resolve', by: 'p0' }, localPlayers).phase).toBe('resolved');
-  });
-
-  it('belässt bei Erste Zeile den Zugchip und die Bedienung ohne Fragechip', () => {
-    const Game = ersteZeile.Component;
-    render(
-      <MemoryRouter>
-        <PartyCtx.Provider value={{ me: players[1], players } as unknown as PartyValue}>
-          <Game state={ersteZeile.createState(players)} players={players} me={players[1]} isHost={false} online dispatch={vi.fn()} quit={vi.fn()} />
-        </PartyCtx.Provider>
-      </MemoryRouter>,
-    );
-    expect(screen.getByText('ist dran')).toBeInTheDocument();
-    expect(screen.queryByText(/fragt/i)).not.toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Erraten/ })).toBeEnabled();
   });
 });

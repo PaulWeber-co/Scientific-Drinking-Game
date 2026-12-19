@@ -12,13 +12,13 @@ Alles, was auf „Karte zeigen → jemand macht etwas → jemand trinkt" hinausl
 Trinkansage und Rundenzähler.
 
 ```ts
-// src/games/kategorien/meta.ts – Stammdaten, bleiben im Haupt-Bundle
+// src/games/kneipenquiz/meta.ts – Stammdaten, bleiben im Haupt-Bundle
 import type { GameMeta } from '../types';
 
 export const meta: GameMeta = {
-  id: 'kategorien',
-  name: 'Kategorien',
-  tagline: 'Reihum ein Beispiel. Wer hängt, trinkt.',
+  id: 'kneipenquiz',
+  name: 'Kneipenquiz',
+  tagline: 'Frage vorlesen. Wer passt, trinkt.',
   icon: 'cards',
   accent: 'var(--mint)',
   minPlayers: 3,
@@ -27,16 +27,16 @@ export const meta: GameMeta = {
   intensity: 1,
   tags: ['handy-weg', 'schnell'],
   requiresOwnDevice: false,
-  howTo: ['Ein Handy reicht.', 'Kategorie vorlesen, reihum nennen.', 'Wer hängt, trinkt.'],
+  howTo: ['Ein Handy reicht.', 'Frage vorlesen, die Person am Zug antwortet.', 'Wer passt, trinkt.'],
 };
 ```
 
 ```ts
-// src/games/kategorien/index.ts – das Spiel selbst, lädt die App erst beim Start
+// src/games/kneipenquiz/index.ts – das Spiel selbst, lädt die App erst beim Start
 import { createCardGame } from '../card-engine/createCardGame';
 import { meta } from './meta';
 
-export const kategorien = createCardGame({
+export const kneipenquiz = createCardGame({
   ...meta,
   actor: 'turn',        // 'turn' = eine Person am Zug, 'none' = Karte gilt für alle
   baseSips: 3,          // 3 = normal, 1 = mild, 6 = Strafe
@@ -45,9 +45,9 @@ export const kategorien = createCardGame({
   heatSelectable: true, // blendet den Härtegrad-Regler ein
 
   cards: [
-    { text: 'Biersorten', heat: 1 },
-    { text: 'Dinge, die man bereut', heat: 2 },
-    { text: 'Alle trinken: Serien', target: 'all', heat: 1, sips: 2 },
+    { text: 'Nenne drei Biersorten', heat: 1 },
+    { text: 'Was bereust du von letztem Wochenende?', heat: 2 },
+    { text: 'Alle: Wer zuletzt eine Serie nennt, trinkt', target: 'all', heat: 1, sips: 2 },
   ],
 });
 ```
@@ -59,9 +59,9 @@ eigener Chunk nachgeladen. Danach in `src/games/registry.ts` die `meta`
 importieren, in `GAMES` eintragen und den Lader in `LOADERS` ergänzen:
 
 ```ts
-import { meta as kategorien } from './kategorien/meta';
-// … in GAMES: kategorien,
-// … in LOADERS: 'kategorien': () => import('./kategorien').then((m) => m.kategorien),
+import { meta as kneipenquiz } from './kneipenquiz/meta';
+// … in GAMES: kneipenquiz,
+// … in LOADERS: kneipenquiz: () => import('./kneipenquiz').then((m) => m.kneipenquiz),
 ```
 
 Fertig — Spieleliste, Filter, Detailseite, Lobby-Vorschläge und

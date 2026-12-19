@@ -191,3 +191,48 @@ describe('Wortbombe: der Zünder', () => {
     expect(ticks()).toBeGreaterThan(0);
   });
 });
+
+describe('Wortbombe: Kategorien-Stapel', () => {
+  afterEach(async () => {
+    const { useApp } = await import('../../store/app');
+    const { useCustomCards } = await import('../../store/cards');
+    useApp.setState({ spicy: {} });
+    useCustomCards.setState({ byGame: {} });
+  });
+
+  it('zieht beim Scharfmachen die nächste Kategorie vom Stapel', () => {
+    const start = wortbombe.createState(spieler);
+    const scharf = wortbombe.reduce(start, { type: 'start', by: 'p0' }, spieler);
+    expect(scharf.category).toBe(start.deck![0]);
+    expect(scharf.deck).toHaveLength(start.deck!.length - 1);
+  });
+
+  it('enthält die Kategorien aus dem alten Kategorien-Spiel', async () => {
+    const { CATEGORIES } = await import('./categories');
+    const texte = CATEGORIES.map((c) => c.text);
+    expect(texte).toContain('Eissorten');
+    expect(new Set(texte).size).toBe(texte.length);
+  });
+
+  it('mischt eigene Kategorien ein und Spicy nur mit Schalter', async () => {
+    const { useApp } = await import('../../store/app');
+    const { useCustomCards } = await import('../../store/cards');
+    const { CATEGORIES } = await import('./categories');
+    useCustomCards.setState({ byGame: { wortbombe: [{ id: 'c_1', text: 'Biersorten', heat: 1 }] } });
+    const ohne = wortbombe.createState(spieler);
+    const alle = [ohne.category, ...ohne.deck!];
+    expect(alle).toContain('Biersorten');
+    const spicy = CATEGORIES.filter((c) => c.spicy).map((c) => c.text);
+    expect(alle.some((t) => spicy.includes(t))).toBe(false);
+    useApp.setState({ spicy: { wortbombe: true } });
+    const mit = wortbombe.createState(spieler);
+    expect([mit.category, ...mit.deck!].some((t) => spicy.includes(t))).toBe(true);
+  });
+
+  it('kommt mit Spielständen ohne Stapel aus älteren Versionen zurecht', () => {
+    const alt = { ...wortbombe.createState(spieler), deck: undefined };
+    const scharf = wortbombe.reduce(alt, { type: 'start', by: 'p0' }, spieler);
+    expect(typeof scharf.category).toBe('string');
+    expect(scharf.deck!.length).toBeGreaterThan(10);
+  });
+});

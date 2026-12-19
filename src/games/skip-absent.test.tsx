@@ -12,7 +12,6 @@ import { topTen } from './top-ten';
 import { truthOrDare } from './truth-or-dare';
 import { undercover } from './undercover';
 import { werBinIch } from './wer-bin-ich';
-import { zweiWahrheiten } from './zwei-wahrheiten';
 import type { GameActionInput, GameDefinition, GamePlayer } from './types';
 
 const host: GamePlayer = { id: 'host', name: 'Anna', color: 'blue', online: true, isHost: true };
@@ -331,52 +330,6 @@ it('Top Ten bewahrt in älteren fertigen Runden den eingetragenen Kapitän', () 
     sortedBy: undefined, revealed: [ben.id],
   };
   expect(topTen.reduce(state, { type: 'next', by: host.id }, roster).perfect).toEqual({ ben: 1 });
-});
-
-for (const phase of ['write', 'commit'] as const) {
-  checkSkip(zweiWahrheiten, phase, () => ({
-    ...zweiWahrheiten.createState(roster), order, phase, authorIndex: 1,
-    statements: phase === 'commit' ? ['A', 'B', 'C'] : [],
-  }), (next, before, players) => {
-    expect(next).toMatchObject({ phase: 'write', authorIndex: 2, statements: [], lie: null, round: before.round });
-    const submit = { type: 'submit', statements: ['D', 'E', 'F'] };
-    expect(zweiWahrheiten.reduce(next, { ...submit, by: guest.id }, players).phase).toBe('commit');
-  }, false, 'Warten auf');
-}
-
-checkSkip(zweiWahrheiten, 'Erzähler beim Aufdecken', () => ({
-  ...zweiWahrheiten.createState(roster), order, phase: 'guess' as const, authorIndex: 1,
-  statements: ['A', 'B', 'C'], lie: 1, guesses: { host: 1, guest: 2, fourth: 0 },
-}), (next, before) => {
-  expect(next).toMatchObject({ phase: 'result', lie: before.lie, hits: { host: 1 }, authorIndex: 1 });
-}, false, 'Warten auf');
-
-checkSkip(zweiWahrheiten, 'Letzter Tipp', () => ({
-  ...zweiWahrheiten.createState(roster), order, phase: 'guess' as const, authorIndex: 0,
-  statements: ['A', 'B', 'C'], lie: 1, guesses: { guest: 1, fourth: 2 },
-}), (next) => {
-  expect(next).toMatchObject({ phase: 'result', lie: 1, hits: { guest: 1 } });
-}, true, 'Warten auf');
-
-it('Zwei Wahrheiten zeigt einem beim Aufdecken übersprungenen Erzähler nach Rückkehr keine Trinkansage', () => {
-  const state = {
-    ...zweiWahrheiten.createState(roster), order, phase: 'guess' as const, authorIndex: 1,
-    statements: ['A', 'B', 'C'], lie: 1, guesses: { host: 1, guest: 1, fourth: 1 },
-  };
-  const results = zweiWahrheiten.reduce(state, { ...skipBen, by: host.id }, absences[0].players);
-  render(renderGame(zweiWahrheiten, results, roster, host));
-  expect(screen.getByRole('button', { name: 'Nächste Person' })).toBeEnabled();
-  expect(screen.queryByText('sieht die Menge auf dem eigenen Handy')).not.toBeInTheDocument();
-});
-
-it('Zwei Wahrheiten deckt ganz ohne Mitrater ohne Punkte auf', () => {
-  const state = {
-    ...zweiWahrheiten.createState([host, ben]), order: [host.id, ben.id],
-    phase: 'guess' as const, statements: ['A', 'B', 'C'], lie: 1,
-  };
-  expect(zweiWahrheiten.reduce(state, { ...skipBen, by: host.id }, [host])).toMatchObject({
-    phase: 'result', lie: 1, hits: {},
-  });
 });
 
 checkSkip(mostLikely, 'Letzte Stimme', () => ({
