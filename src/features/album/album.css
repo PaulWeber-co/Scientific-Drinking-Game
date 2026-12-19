@@ -1,0 +1,989 @@
+/* ==========================================================================
+   Gemeinsames Album – als Film
+   Die Einwegkamera belichtet, das Labor entwickelt, der Leuchttisch zeigt.
+   Drei Lichter tragen die Seite: Rotlicht (noch im Labor), Leuchttisch
+   (entwickelt) und das warme Papier der Abzüge.
+   ========================================================================== */
+
+.salbum {
+  --film: #0e0b0a;
+  --film-negativ: #a9582a;
+  --kante: #ff9b3d;
+  --loch-licht: #fff1d6;
+  --fettstift: #e3342b;
+  padding-bottom: calc(var(--safe-bottom) + 110px);
+}
+
+/* ---------- Kopf ---------- */
+.salbum__kopf {
+  text-align: center;
+  padding-top: var(--s-2);
+}
+.salbum__datum {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--t-footnote);
+  font-weight: 650;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--label-2);
+}
+.salbum__stand {
+  padding: 3px 9px 2px;
+  border-radius: var(--r-full);
+  font: 700 10px/1.4 ui-monospace, 'SF Mono', Menlo, monospace;
+  letter-spacing: 2px;
+  color: var(--brand-ink);
+  background: var(--brand);
+}
+.salbum__stand--labor {
+  color: #ffd9d2;
+  background: #8f140b;
+  box-shadow: 0 0 12px rgba(255, 50, 30, 0.45);
+}
+.salbum__titel {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 54px;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 8px 0 8px;
+}
+.salbum__zahlen {
+  color: var(--label-2);
+  font-size: var(--t-subhead);
+}
+.salbum__demo {
+  margin-top: 6px;
+  font-size: var(--t-caption);
+  color: var(--label-3);
+}
+.salbum__alle {
+  padding-top: var(--s-2);
+}
+.salbum__alle .btn {
+  gap: 6px;
+}
+.salbum__ablauf {
+  text-align: center;
+  padding-top: var(--s-4);
+}
+.salbum__zu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-top: var(--s-2);
+}
+.salbum__zu .labor {
+  margin-bottom: var(--s-2);
+}
+.salbum__leer-dose {
+  width: 210px;
+  margin: var(--s-4) 0 var(--s-2);
+  rotate: -4deg;
+}
+.salbum__nachzuegler {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.salbum__punkt {
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff3b22;
+  box-shadow: 0 0 8px rgba(255, 50, 30, 0.9);
+  animation: glimmen 2.4s ease-in-out infinite;
+}
+
+/* ---------- Der Abzug im Album ---------- */
+.aprint {
+  margin: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  padding: 5px 5px 18px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+}
+.aprint__bild {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  background: #201b1d;
+}
+.aprint__bild img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+/* Die Bilder reisen ohne Korn (das spart bis zu 60 % Daten). Auf dem
+   Bildschirm liegt es als feines Rauschen wieder darüber; wer speichert,
+   bekommt es fest ins Bild gerechnet. */
+.aprint__bild::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: var(--grain);
+  background-size: 120px 120px;
+  opacity: 0.2;
+  mix-blend-mode: overlay;
+}
+.aprint__wait {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, #201b1d 30%, #312a2c 50%, #201b1d 70%);
+  background-size: 300% 100%;
+  animation: aprint-wait 1.4s linear infinite;
+}
+@keyframes aprint-wait {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+.aprint__retry {
+  border: 0;
+  background: none;
+  color: rgba(255, 255, 255, 0.7);
+  font: inherit;
+  font-family: var(--font);
+  font-size: var(--t-caption);
+  padding: 8px;
+}
+.aprint__text {
+  font-family: var(--font-marker);
+  font-size: 13px;
+  line-height: 1.2;
+  color: var(--paper-ink);
+  padding-top: 5px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.aprint--nackt {
+  padding: 0;
+  background: none;
+  box-shadow: none;
+}
+/* Jedes Bild entwickelt sich, sobald es geladen ist: erst blass, dann kommt es. */
+.aprint__bild img {
+  animation: entwickeln 1.2s ease-out both;
+}
+@keyframes entwickeln {
+  from {
+    filter: brightness(2.2) saturate(0) contrast(0.45);
+  }
+  55% {
+    filter: brightness(1.3) saturate(0.5) contrast(0.8);
+  }
+  to {
+    filter: none;
+  }
+}
+
+/* ---------- Die Filmdose ---------- */
+.dose {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 14px 16px rgba(0, 0, 0, 0.5));
+}
+.dose__marke {
+  font-family: var(--font-display);
+  font-size: 56px;
+  letter-spacing: 1px;
+}
+.dose__zahl {
+  font-family: var(--font-display);
+  font-size: 40px;
+}
+.dose__klein {
+  font: 700 10.5px ui-monospace, 'SF Mono', Menlo, monospace;
+  letter-spacing: 1.6px;
+}
+.dose--dreht .dose__dreh {
+  animation: dose-dreh 0.2s linear infinite;
+}
+@keyframes dose-dreh {
+  to {
+    transform: translateY(7px);
+  }
+}
+
+/* ---------- Im Labor: Rotlicht, Entwicklerbad, Laboruhr ---------- */
+.labor {
+  position: relative;
+  width: 100%;
+  height: 372px;
+  border-radius: 26px;
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(120% 75% at 50% 0%, #8a130a 0%, #3a0603 48%, #110101 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 120, 100, 0.14),
+    0 24px 60px rgba(0, 0, 0, 0.45);
+}
+.labor__licht {
+  position: absolute;
+  inset: -30% -20% 25%;
+  z-index: 0;
+  background: radial-gradient(closest-side at 50% 32%, rgba(255, 40, 18, 0.55), transparent 75%);
+  animation: glimmen 4.6s ease-in-out infinite;
+}
+/* Eine Dunkelkammerlampe atmet nicht gleichmäßig – ab und zu zuckt sie. */
+@keyframes glimmen {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  46% {
+    opacity: 0.74;
+  }
+  48% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 0.82;
+  }
+}
+.labor__lampe {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  translate: -50% 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.labor__kabel {
+  width: 2px;
+  height: 26px;
+  background: #2b0c08;
+}
+.labor__gehaeuse {
+  width: 96px;
+  height: 34px;
+  border-radius: 48px 48px 5px 5px / 34px 34px 5px 5px;
+  background: linear-gradient(180deg, #3a2722, #150c0a 70%);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.08);
+}
+.labor__glas {
+  width: 80px;
+  height: 9px;
+  margin-top: -1px;
+  border-radius: 0 0 6px 6px;
+  background: #ff3b22;
+  box-shadow:
+    0 0 20px 5px rgba(255, 55, 30, 0.85),
+    0 0 80px 26px rgba(255, 30, 10, 0.4);
+  animation: glimmen 4.6s ease-in-out infinite;
+}
+.labor__bad {
+  position: absolute;
+  left: 50%;
+  bottom: 86px;
+  translate: -50% 0;
+  z-index: 1;
+  width: min(84%, 330px);
+  height: 186px;
+  overflow: hidden;
+  border: 2px solid rgba(255, 190, 175, 0.2);
+  border-top: 0;
+  border-radius: 4px 4px 30px 30px / 4px 4px 24px 24px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.05), transparent 24%, transparent 72%, rgba(255, 255, 255, 0.07));
+}
+/* Der Rand oben: eine schmale Ellipse aus Glas. */
+.labor__bad::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -5px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 200, 190, 0.22);
+}
+.labor__dose {
+  position: absolute;
+  left: 9%;
+  width: 82%;
+  top: 34px;
+  animation: schaukeln 3.8s ease-in-out infinite;
+}
+@keyframes schaukeln {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1.8deg);
+  }
+  50% {
+    transform: translateY(7px) rotate(1.4deg);
+  }
+}
+.labor__fluessig {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 60%;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(190, 30, 14, 0.42), rgba(70, 6, 3, 0.88));
+  -webkit-backdrop-filter: blur(0.8px) saturate(1.25);
+  backdrop-filter: blur(0.8px) saturate(1.25);
+}
+.labor__welle {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% - 1px);
+  width: 200%;
+  height: 12px;
+  fill: rgba(190, 30, 14, 0.42);
+  animation: welle 3.4s linear infinite;
+}
+@keyframes welle {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.labor__blase {
+  position: absolute;
+  z-index: 2;
+  left: var(--x);
+  bottom: 10px;
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 214, 200, 0.75);
+  background: radial-gradient(circle at 34% 30%, rgba(255, 255, 255, 0.7), transparent 50%);
+  box-shadow: 0 0 6px rgba(255, 120, 100, 0.35);
+  opacity: 0;
+  animation: blubb var(--d) ease-in var(--t) infinite;
+}
+@keyframes blubb {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.6);
+  }
+  14% {
+    opacity: 0.9;
+  }
+  60% {
+    transform: translate(5px, -64px) scale(1);
+  }
+  86% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-3px, -102px) scale(1.15);
+  }
+}
+.labor__spiegel {
+  position: absolute;
+  z-index: 3;
+  top: 10px;
+  bottom: 16px;
+  left: 6%;
+  width: 6%;
+  border-radius: 40px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.02));
+  pointer-events: none;
+}
+.labor__uhr {
+  position: absolute;
+  left: 50%;
+  bottom: 20px;
+  translate: -50% 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 8px 20px 9px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #1d1210, #0a0505);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 90, 70, 0.2),
+    0 10px 22px rgba(0, 0, 0, 0.5);
+}
+.labor__uhrtitel {
+  font: 700 9px ui-monospace, 'SF Mono', Menlo, monospace;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(255, 125, 105, 0.65);
+}
+.labor__ziffern {
+  font: 700 28px/1 ui-monospace, 'SF Mono', Menlo, monospace;
+  letter-spacing: 2px;
+  font-variant-numeric: tabular-nums;
+  color: #ff3b2a;
+  text-shadow: 0 0 10px rgba(255, 50, 30, 0.85);
+}
+
+/* ---------- Abrollen: das Album geht auf ---------- */
+.fintro {
+  --lichtan: 3.2s;
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  overflow: hidden;
+  cursor: pointer;
+  color: #fff;
+  background: radial-gradient(ellipse 120% 70% at 50% 0%, #4c0b06, #160404 58%, #070202);
+  animation: fintro-weg 0.55s ease-in 5.05s both;
+}
+@keyframes fintro-weg {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+/* Erst wenn die Bilder da sind, läuft der Film los. */
+.fintro:not(.is-ready),
+.fintro:not(.is-ready) *:not(.fintro__warten),
+.fintro:not(.is-ready) *::before,
+.fintro:not(.is-ready) *::after {
+  animation-play-state: paused !important;
+}
+.fintro__warten {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 46%;
+  text-align: center;
+  font: 600 12px ui-monospace, 'SF Mono', Menlo, monospace;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(255, 140, 120, 0.8);
+  animation: glimmen 1.6s ease-in-out infinite;
+}
+
+/* Der Leuchttisch, der beim Lichtan aufgeht. */
+.fintro__tisch {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0;
+  background:
+    radial-gradient(ellipse 62% 46% at 50% 56%, rgba(255, 243, 220, 0.95) 0%, rgba(255, 222, 176, 0.5) 42%, transparent 72%),
+    radial-gradient(ellipse 120% 80% at 50% 50%, #2a1d14, #0f0a07 75%);
+  animation: einblenden 0.6s ease-out var(--lichtan) both;
+}
+@keyframes einblenden {
+  to {
+    opacity: 1;
+  }
+}
+.fintro__kopf {
+  position: absolute;
+  z-index: 4;
+  top: calc(var(--safe-top) + 22px);
+  left: 0;
+  right: 0;
+  text-align: center;
+  font: 600 11px ui-monospace, 'SF Mono', Menlo, monospace;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(255, 236, 214, 0.7);
+  opacity: 0;
+  animation: einblenden 0.5s ease-out calc(var(--lichtan) + 0.2s) both;
+}
+.fintro__kopf span {
+  color: var(--kante, #ff9b3d);
+}
+
+.fintro__rolle {
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--safe-top) + 11vh);
+  left: 50%;
+  width: min(80vw, 330px);
+  translate: -50% 0;
+  animation: dose-rein 0.62s cubic-bezier(0.2, 1.25, 0.35, 1) both;
+}
+@keyframes dose-rein {
+  from {
+    transform: translateY(-75vh) rotate(-10deg);
+  }
+}
+.fintro__dose {
+  position: relative;
+  z-index: 2;
+}
+/* Gedreht wird nur, solange der Film herauskommt. */
+.fintro .dose--dreht .dose__dreh {
+  animation: dose-dreh 0.2s linear 0.8s 11 both;
+}
+.fintro__fenster {
+  position: absolute;
+  z-index: 1;
+  top: 87%;
+  left: 50%;
+  width: 54%;
+  height: 100vh;
+  translate: -50% 0;
+  overflow: hidden;
+}
+.fintro__streifen {
+  animation:
+    abrollen 2.3s cubic-bezier(0.55, 0.05, 0.2, 1) 0.8s both,
+    film-hell 0.45s ease-out var(--lichtan) both;
+}
+@keyframes abrollen {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes film-hell {
+  to {
+    background-color: var(--film, #0e0b0a);
+  }
+}
+
+/* Das Rotlicht liegt über allem, bis das Licht angeht. */
+.fintro__rot {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(ellipse 130% 80% at 50% 0%, #ff5a3c 0%, #c4190b 46%, #4d0502 100%);
+  mix-blend-mode: multiply;
+  animation: ausblenden 0.35s ease-out var(--lichtan) both;
+}
+@keyframes ausblenden {
+  to {
+    opacity: 0;
+  }
+}
+.fintro__blitz {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: #fff8ec;
+  opacity: 0;
+  animation: blitz 0.6s ease-out var(--lichtan) both;
+}
+@keyframes blitz {
+  0% {
+    opacity: 0;
+  }
+  16% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.fintro__text {
+  position: absolute;
+  z-index: 4;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 90px 20px calc(var(--safe-bottom) + 76px);
+  text-align: center;
+  background: linear-gradient(180deg, transparent, rgba(16, 11, 8, 0.9) 48%);
+  opacity: 0;
+  animation: hochkommen 0.6s var(--ease-out) calc(var(--lichtan) + 0.4s) both;
+}
+@keyframes hochkommen {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.fintro__gross {
+  font-family: var(--font-display);
+  font-size: 50px;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--paper);
+}
+.fintro__klein {
+  margin-top: 8px;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.72);
+}
+.fintro__skip {
+  position: absolute;
+  z-index: 6;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--safe-bottom) + 28px);
+  text-align: center;
+  font-size: var(--t-footnote);
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* Der Streifen: Negative auf orangem Träger, Perforation an beiden Kanten. */
+.fstreifen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 12px 15% 14px;
+  background-color: var(--film-negativ, #a9582a);
+}
+.fstreifen::before,
+.fstreifen::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 6.5%;
+  background-color: #2a0603;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='22'%3E%3Crect x='0' y='6' width='10' height='11' rx='2.4'/%3E%3C/svg%3E") 0 0 / 100% 22px repeat-y;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='22'%3E%3Crect x='0' y='6' width='10' height='11' rx='2.4'/%3E%3C/svg%3E") 0 0 / 100% 22px repeat-y;
+  animation: loch-licht 0.5s ease-out var(--lichtan, 0s) both;
+}
+.fstreifen::before {
+  left: 4%;
+}
+.fstreifen::after {
+  right: 4%;
+}
+@keyframes loch-licht {
+  to {
+    background-color: var(--loch-licht, #fff1d6);
+  }
+}
+/* Der Anfang des Films: schmal zugeschnitten, hängt als Erstes heraus. */
+.fstreifen__lasche {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 78px;
+  background-color: inherit;
+  clip-path: polygon(0 0, 100% 0, 100% 18%, 64% 34%, 58% 100%, 4% 100%, 0 92%);
+}
+.fbild {
+  position: relative;
+}
+.fbild__bild {
+  position: relative;
+  display: block;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  background: #3a1d0f;
+}
+.fbild__bild img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: invert(1) contrast(0.85) brightness(1.05);
+  animation: positiv 0.55s ease-out calc(var(--lichtan) + var(--k) * 0.09s) both;
+}
+/* Die orange Maske eines Farbnegativs. */
+.fbild__bild::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #d77b30;
+  mix-blend-mode: multiply;
+  opacity: 0.78;
+  animation: ausblenden 0.55s ease-out calc(var(--lichtan) + var(--k) * 0.09s) both;
+}
+@keyframes positiv {
+  to {
+    filter: invert(0) contrast(1) brightness(1);
+  }
+}
+.fbild__nr,
+.fbild__rand {
+  position: absolute;
+  top: calc(100% + 2px);
+  font: 700 8.5px/1 ui-monospace, 'SF Mono', Menlo, monospace;
+  letter-spacing: 1.2px;
+  color: var(--kante, #ff9b3d);
+}
+.fbild__nr {
+  left: 0;
+}
+.fbild__nr::before {
+  content: '▸ ';
+}
+.fbild__rand {
+  right: 0;
+}
+
+/* ---------- Leuchttisch: das Beste vom Abend ---------- */
+.leucht__kopf {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-3);
+}
+.leucht__titel {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1.05;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.leucht__unter {
+  margin-top: 4px;
+  color: var(--label-2);
+  font-size: var(--t-footnote);
+}
+.leucht__nochmal {
+  flex: 0 0 auto;
+  min-height: 0;
+  padding: 0;
+  font-size: var(--t-footnote);
+}
+.vergroesserung {
+  display: block;
+  width: min(84%, 360px);
+  margin: 20px auto 26px;
+  border: 0;
+  padding: 0;
+  background: none;
+  rotate: -1.2deg;
+}
+.vergroesserung .aprint {
+  padding: 10px 10px 40px;
+  box-shadow:
+    0 24px 46px rgba(0, 0, 0, 0.5),
+    0 2px 6px rgba(0, 0, 0, 0.25);
+}
+.vergroesserung .aprint__text {
+  font-size: 19px;
+  padding-top: 10px;
+}
+.vergroesserung .aprint__bild img {
+  animation-duration: 1.6s;
+}
+
+/* Der Streifen liegt auf Licht: Perforation leuchtet, Rand ist schwarz. */
+.kstreifen {
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  margin: 0 calc(-1 * var(--s-4));
+  padding: 24px var(--s-4) 26px;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 6px, var(--loch-licht) 6px 14px, transparent 14px 21px) left 0 top 6px / 100% 8px no-repeat local,
+    repeating-linear-gradient(90deg, transparent 0 6px, var(--loch-licht) 6px 14px, transparent 14px 21px) left 0 bottom 6px / 100% 8px no-repeat local,
+    var(--film);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.04),
+    0 0 50px rgba(255, 232, 196, 0.16);
+}
+.kstreifen::-webkit-scrollbar {
+  display: none;
+}
+.kstreifen__feld {
+  position: relative;
+  flex: 0 0 86px;
+  border: 0;
+  padding: 0;
+  background: none;
+  scroll-snap-align: center;
+}
+.kstreifen__feld .aprint {
+  transition: opacity var(--dur) var(--ease-out);
+}
+.kstreifen__nr {
+  position: absolute;
+  top: -11px;
+  left: 1px;
+  font: 700 8.5px/1 ui-monospace, 'SF Mono', Menlo, monospace;
+  letter-spacing: 1px;
+  color: var(--kante);
+}
+
+/* Roter Fettstift: angestrichen ist, was gut ist – oder was du sicherst. */
+.fettstift {
+  position: absolute;
+  z-index: 2;
+  left: -7px;
+  top: -8px;
+  width: calc(100% + 14px);
+  height: calc(100% + 16px);
+  overflow: visible;
+  pointer-events: none;
+}
+.fettstift path {
+  fill: none;
+  stroke: var(--fettstift);
+  stroke-width: 3.4px;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  /* Mit gleichbleibender Strichstärke zählt die Strichlänge in Bildschirmpunkten:
+     1400 reicht um jede Vergrößerung herum. */
+  stroke-dasharray: 1400;
+  stroke-dashoffset: 1400;
+  opacity: 0.94;
+  filter: drop-shadow(0 0 1px rgba(227, 52, 43, 0.5));
+  animation: anstreichen 0.42s ease-out both;
+}
+@keyframes anstreichen {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ---------- Kontaktbogen je Person ---------- */
+.aperson__kopf {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+.aperson__name {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+.kontakt {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  row-gap: 12px;
+}
+.kontakt__feld {
+  position: relative;
+  display: block;
+  border: 0;
+  padding: 17px 4px 23px;
+  background: var(--film);
+  text-align: inherit;
+  color: inherit;
+}
+.kontakt__feld::before,
+.kontakt__feld::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 7px;
+  background: repeating-linear-gradient(90deg, transparent 0 5px, var(--loch-licht) 5px 11px, transparent 11px 16px);
+  opacity: 0.92;
+}
+.kontakt__feld::before {
+  top: 5px;
+}
+.kontakt__feld::after {
+  bottom: 5px;
+}
+.kontakt__feld:first-child,
+.kontakt__feld:nth-child(3n + 1) {
+  border-radius: 3px 0 0 3px;
+}
+.kontakt__feld:nth-child(3n) {
+  border-radius: 0 3px 3px 0;
+}
+.kontakt__feld .aprint {
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.kontakt__feld.is-on .aprint {
+  transform: scale(0.93);
+}
+.kontakt__nr {
+  position: absolute;
+  left: 6px;
+  bottom: 13px;
+  font: 700 8.5px/1 ui-monospace, 'SF Mono', Menlo, monospace;
+  letter-spacing: 1px;
+  color: var(--kante);
+}
+.kontakt__feld .fettstift {
+  left: -1px;
+  right: -1px;
+  top: 8px;
+  width: calc(100% + 2px);
+  height: calc(100% - 14px);
+}
+.kontakt__haken {
+  position: absolute;
+  z-index: 3;
+  top: 23px;
+  right: 9px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  background: rgba(0, 0, 0, 0.35);
+  display: grid;
+  place-items: center;
+  color: var(--brand-ink);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+.is-on .kontakt__haken {
+  background: var(--brand);
+  border-color: var(--brand);
+}
+
+/* ---------- Leiste zum Speichern ---------- */
+.asave {
+  position: fixed;
+  left: 50%;
+  translate: -50% 0;
+  bottom: calc(var(--safe-bottom) + 14px);
+  width: min(calc(100% - 24px), 496px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  min-height: 56px;
+  padding: 8px 8px 8px 20px;
+  border-radius: var(--r-full);
+  background: rgba(29, 22, 17, 0.94);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--hairline-strong);
+  box-shadow: var(--shadow-lg);
+  z-index: 70;
+  overflow: hidden;
+  font-size: var(--t-subhead);
+  color: #fff;
+  animation: asave-rein var(--dur) var(--ease-spring) both;
+}
+.asave .btn {
+  gap: 6px;
+}
+.asave__balken {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: calc(var(--p) * 100%);
+  background: var(--brand);
+  transition: width 0.2s;
+}
+@keyframes asave-rein {
+  from {
+    opacity: 0;
+    translate: -50% 24px;
+  }
+}
+
+.salbum__voll .photofull {
+  max-height: 58vh;
+}

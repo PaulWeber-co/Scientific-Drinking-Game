@@ -13,7 +13,7 @@ export type IconName =
   | 'more' | 'home' | 'games' | 'people' | 'chart' | 'person' | 'settings'
   // Aktionen
   | 'plus' | 'minus' | 'close' | 'check' | 'chevronRight' | 'chevronLeft' | 'chevronUp' | 'chevronDown'
-  | 'share' | 'undo' | 'trash' | 'refresh' | 'phone' | 'qr' | 'search'
+  | 'share' | 'download' | 'undo' | 'trash' | 'refresh' | 'phone' | 'qr' | 'search'
   // Zustände & Hinweise
   | 'flame' | 'droplet' | 'car' | 'clock' | 'timer' | 'alert' | 'info' | 'lock' | 'sparkles'
   | 'camera' | 'album'
@@ -51,6 +51,7 @@ const P: Record<IconName, ReactNode> = {
   chevronUp: <path d="M5.6 14.6 12 8.2l6.4 6.4" />,
   chevronDown: <path d="M5.6 9.4 12 15.8l6.4-6.4" />,
   share: <><path d="M12 15.4V3.6" /><path d="M8.4 7.2 12 3.6l3.6 3.6" /><path d="M6.4 11.4H5.2a1.6 1.6 0 0 0-1.6 1.6v6.2a1.6 1.6 0 0 0 1.6 1.6h13.6a1.6 1.6 0 0 0 1.6-1.6V13a1.6 1.6 0 0 0-1.6-1.6h-1.2" /></>,
+  download: <><path d="M12 3.6v11.8" /><path d="M8.4 11.8 12 15.4l3.6-3.6" /><path d="M4.4 15.8v2.8a1.6 1.6 0 0 0 1.6 1.6h12a1.6 1.6 0 0 0 1.6-1.6v-2.8" /></>,
   undo: <><path d="M4 9.6h8.8a5.6 5.6 0 0 1 0 11.2H8" /><path d="M7.6 5.2 3.6 9.6l4 4.4" /></>,
   trash: <><path d="M4.6 6.8h14.8" /><path d="M9.4 6.8V4.6h5.2v2.2" /><path d="M6.6 6.8 7.6 20a1 1 0 0 0 1 .9h6.8a1 1 0 0 0 1-.9l1-13.2" /><path d="M10.4 10.6v6.2M13.6 10.6v6.2" /></>,
   refresh: <><path d="M20.2 12a8.2 8.2 0 1 1-2.5-5.9" /><path d="M20.4 3.8v4.9h-4.9" /></>,

@@ -59,10 +59,8 @@ export function ProfileScreen() {
             name={profile.name}
             color={profile.color}
             photo={profile.photo}
-            shared={profile.sharePhoto === true}
             onColor={(color: AvatarColor) => patch({ color })}
             onPhoto={(photo) => patch({ photo })}
-            onShared={(sharePhoto) => patch({ sharePhoto })}
           />
           <label className="list-header t-upper" htmlFor="profile-name">Spitzname</label>
           <input
@@ -287,9 +285,12 @@ export function ProfileScreen() {
             <strong>Wo liegen deine Daten?</strong> Name, Alter, Gewicht, Getränk und dein Trink-Log
             liegen ausschließlich im Speicher dieses Browsers. Sie werden nie hochgeladen. In einer
             Online-Lobby werden nur Spitzname, Avatarfarbe, Getränke-Symbol, grobe Pegel-Zone und
-            „fährt heute" geteilt, dein Profilbild nur mit „Für Mitspieler sichtbar" – über eine
-            Firebase Realtime Database ({new URL(DATABASE_URL).host}, Region Europa). Eine Lobby
-            ist spätestens 9 Stunden, nachdem alle sie verlassen haben, gelöscht.
+            „fährt heute" geteilt, dazu eine kleine Kopie deines Profilbilds, falls du eines
+            hast – über eine Firebase Realtime Database ({new URL(DATABASE_URL).host}, Region
+            Europa). Eine Lobby ist spätestens 9 Stunden, nachdem alle sie verlassen haben,
+            gelöscht. Dein Profilbild bleibt dort, bis du es entfernst oder es 90 Tage in keiner
+            Runde mehr war. Fotos mit der Einwegkamera landen nur dann im gemeinsamen Album, wenn
+            du in einer Online-Lobby bist – Ende-zu-Ende verschlüsselt und nach 7 Tagen gelöscht.
           </div>
           <div className="notice notice--neutral">
             <strong>Disclaimer.</strong> Alle Werte sind Schätzungen nach der Widmark-Formel mit

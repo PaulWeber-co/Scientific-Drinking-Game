@@ -41,6 +41,42 @@ export interface Photo {
   developAt: number;
   /** Dateiname im Foto-Verzeichnis. */
   file: string;
+  /** Kopie im gemeinsamen Album der Runde – fehlt bei Bildern ohne Online-Runde. */
+  share?: PhotoShare;
+}
+
+/**
+ * Die Kopie eines Bildes im gemeinsamen Album.
+ *
+ * Bis sie hochgeladen ist, liegen zwei Hilfsdateien neben dem Bild: die
+ * Fassung ohne Korn und das Vorschaubild (siehe `shareFiles`). Korn kostet
+ * beim JPEG bis zu sechzig Prozent mehr Daten und wird auf dem Gerät des
+ * Betrachters wieder aufgetragen.
+ */
+export interface PhotoShare {
+  /** Kennung des Albums: `al_` und 16 Zeichen. */
+  album: string;
+  /** Kennung im Album: `ph_` und 16 Zeichen. */
+  ph: string;
+  /** Beweis, dass DIESES Gerät das Bild hochgeladen hat – zum Zurücknehmen. */
+  token: string;
+  /** `queued`: wartet aufs Netz oder den Schlüssel. `removed`: zurückgenommen oder verfallen. */
+  state: 'queued' | 'up' | 'removed';
+  /** Qualitätswert fürs Best-of, 0 bis 1. */
+  q: number;
+}
+
+/** Hilfsdateien eines Bildes fürs gemeinsame Album: volle Fassung ohne Korn, Vorschau. */
+export function shareFiles(file: string): { full: string; thumb: string } {
+  const base = file.replace(/\.jpg$/, '');
+  return { full: `${base}.s.jpg`, thumb: `${base}.t.jpg` };
+}
+
+/** Hilfsdateien, die noch auf der Platte liegen, solange die Kopie nicht oben ist. */
+function pendingShareFiles(photos: readonly Photo[]): string[] {
+  return photos
+    .filter((p) => p.share?.state === 'queued')
+    .flatMap((p) => Object.values(shareFiles(p.file)));
 }
 
 interface FilmState {
@@ -73,7 +109,9 @@ interface FilmState {
 
   /** Zählt ein Spielende und gibt die neue Nummer zurück. */
   countEnding: () => number;
-  addPhoto: (file: string, developAt: number) => void;
+  addPhoto: (file: string, developAt: number, share?: PhotoShare) => void;
+  /** Ändert den Stand der Album-Kopie eines Bildes. */
+  setShareState: (photoId: string, state: PhotoShare['state']) => void;
   /** Legt einen neuen Film ein – nur nach ausdrücklicher Ansage. */
   loadRoll: () => void;
   setDevelopAfterH: (h: number) => void;
@@ -108,13 +146,20 @@ export const useFilm = create<FilmState>()(
         return next;
       },
 
-      addPhoto: (file, developAt) =>
+      addPhoto: (file, developAt, share) =>
         set((s) => ({
           mine: s.mine + 1,
           photos: [
-            { id: uid('p_'), nightId: null, at: Date.now(), developAt, file },
+            { id: uid('p_'), nightId: null, at: Date.now(), developAt, file, ...(share ? { share } : {}) },
             ...s.photos,
           ],
+        })),
+
+      setShareState: (photoId, state) =>
+        set((s) => ({
+          photos: s.photos.map((p) =>
+            p.id === photoId && p.share ? { ...p, share: { ...p.share, state } } : p,
+          ),
         })),
 
       loadRoll: () => set((s) => ({ rolls: s.rolls + 1 })),
@@ -129,7 +174,8 @@ export const useFilm = create<FilmState>()(
       resetRoll: () => set({ mine: 0, rolls: 1, usedHigh: 0 }),
 
       removeNight: (nightId) => {
-        const gone = get().photos.filter((p) => p.nightId === nightId).map((p) => p.file);
+        const night = get().photos.filter((p) => p.nightId === nightId);
+        const gone = [...night.map((p) => p.file), ...pendingShareFiles(night)];
         set((s) => ({
           photos: s.photos.filter((p) => p.nightId !== nightId),
           pendingDeletes: [...s.pendingDeletes, ...gone],
@@ -141,7 +187,7 @@ export const useFilm = create<FilmState>()(
         set((s) => ({ pendingDeletes: s.pendingDeletes.filter((f) => !files.includes(f)) })),
 
       clearAll: () => {
-        const gone = get().photos.map((p) => p.file);
+        const gone = [...get().photos.map((p) => p.file), ...pendingShareFiles(get().photos)];
         set({
           mine: 0,
           rolls: 1,

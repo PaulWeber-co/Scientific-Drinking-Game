@@ -33,7 +33,9 @@ import { colorFor, isAvatarColor, type AvatarColor } from '../../components/ui/A
 import { bacZone, estimateBac } from '../../engine/bac';
 import { findDrink } from '../../engine/drinks';
 import { makeDrinkEvent } from '../../engine/sips';
-import { makeShareCopy } from '../profile/portrait';
+import { knownAvatarId, retireIfReplaced, syncOwnAvatar, useAvatarImages } from './avatars';
+import { useAlbumKeys } from '../album/useAlbumKeys';
+import type { WrappedKey } from '../album/crypto';
 import type { BacZone, DrinkEvent, Profile } from '../../engine/types';
 import type { GameAction, GameActionInput, GamePlayer } from '../../games/types';
 import { getLoadedGame, loadGame } from '../../games/registry';
@@ -62,6 +64,10 @@ interface RemotePlayer {
   zone?: BacZone;
   /** Verbrauchte Bilder des gemeinsamen Films – eine Zahl, nie ein Bild. */
   shots?: number;
+  /** Kennung des Profilbilds unter `avatars/` – das Bild selbst liegt nicht in der Lobby. */
+  avatar?: string;
+  /** Öffentlicher Schlüssel des Geräts – für die Weitergabe des Album-Schlüssels. */
+  pub?: string;
 }
 
 interface LobbySnapshot {
@@ -75,17 +81,21 @@ interface LobbySnapshot {
     startedAt?: number;
     /** Einstellungen des gemeinsamen Films – nur Zahlen, nie ein Bild. */
     film?: { rolls: number; developAfterH: number };
+    /** Kennung des gemeinsamen Albums – siehe `features/album`. */
+    album?: string;
     createdAt: number;
     updatedAt?: number;
     expiresAt: number;
   };
   players: Record<string, RemotePlayer>;
   /**
-   * Profilbilder als kleine JPEG-Data-URL, nur von Geräten mit „Für
-   * Mitspieler sichtbar". Firebase löscht jedes per onDisconnect, sobald
-   * das Gerät die Verbindung verliert.
+   * Profilbilder älterer App-Stände: kleine JPEG-Data-URL je Gerät, direkt in
+   * der Lobby. Neue Stände schreiben hier nichts mehr, lesen es aber weiter,
+   * damit gemischte Runden niemanden verlieren.
    */
   avatars?: Record<string, string>;
+  /** Verpackte Album-Schlüssel je Gerät – nur der Empfänger kann sie öffnen. */
+  keys?: Record<string, WrappedKey>;
   /** Der Spielstand liegt als JSON-String in der Datenbank – siehe encodeState(). */
   /** `build`: Fingerabdruck der Spiellogik des Hosts. Fehlt bei älteren Ständen. */
   game?: { id: string; startedAt: number; state: string; build?: string };
@@ -105,6 +115,7 @@ interface InboxMsg {
 }
 
 const KICK_WINDOW_MS = 120_000;
+const NO_PLAYERS: Record<string, RemotePlayer> = {};
 
 export interface PartyValue {
   mode: PartyMode;
@@ -124,6 +135,11 @@ export interface PartyValue {
   startedAt: number;
   /** Film-Einstellungen der Runde; `null`, solange niemand etwas gesetzt hat. */
   film: { rolls: number; developAfterH: number } | null;
+  /**
+   * Das gemeinsame Album dieser Runde – nur online und erst, wenn es angelegt
+   * ist. Fotos, die jetzt entstehen, gehen verschlüsselt dorthin.
+   */
+  albumId: string | null;
   /**
    * Der Host spielt mit anderer Spiellogik als dieses Handy. Dann kann der
    * Spielstand Felder haben, die dieser Stand nicht kennt – die Runde zeigt
@@ -250,8 +266,8 @@ export function PartyProvider({ children }: { children: ReactNode }) {
       id: myId,
       name: profile?.name || 'Du',
       color: profile?.color ?? 'indigo',
-      // Das Original bleibt lokal. Mit „Für Mitspieler sichtbar" geht nur eine
-      // kleine Kopie nach `avatars/` – siehe den Effekt weiter unten.
+      // Auf dem eigenen Gerät immer das Original; die anderen bekommen eine
+      // kleine Kopie über `avatars/` – siehe `./avatars.ts`.
       photo: profile?.photo,
       drinkIcon: myDrink.icon,
       driver: profile?.designatedDriver ?? false,
@@ -272,9 +288,21 @@ export function PartyProvider({ children }: { children: ReactNode }) {
 
   const isHost = mode === 'local' ? true : snapshot?.meta?.host === myId;
 
+  // Bilder der anderen: nur Kennungen in der Lobby, jedes Bild wird einmal
+  // geladen und auf dem Gerät aufgehoben.
+  const avatarIds = useMemo(
+    () => Object.values(snapshot?.players ?? {})
+      .filter((p) => p.id !== myId && typeof p.avatar === 'string')
+      .map((p) => p.avatar as string),
+    [snapshot?.players, myId],
+  );
+  const avatarImages = useAvatarImages(avatarIds, connection);
+
   const players = useMemo(
-    () => mode === 'local' ? [me, ...localPlayers] : onlinePlayers(snapshot, myId, profile?.photo),
-    [mode, me, localPlayers, snapshot, myId, profile?.photo],
+    () => mode === 'local'
+      ? [me, ...localPlayers]
+      : onlinePlayers(snapshot, myId, profile?.photo, avatarImages),
+    [mode, me, localPlayers, snapshot, myId, profile?.photo, avatarImages],
   );
 
   const gamePlayers = useMemo(
@@ -316,7 +344,6 @@ export function PartyProvider({ children }: { children: ReactNode }) {
     // Sonst meldet der Server beim nächsten Verbindungsabbruch noch
     // die alte Anwesenheit ab, obwohl das Gerät die Lobby verlassen hat.
     onDisconnect(lobbyRef(c, `/players/${myId}`)).cancel().catch(() => {});
-    onDisconnect(lobbyRef(c, `/avatars/${myId}`)).cancel().catch(() => {});
   }, [lobbyRef, myId]);
 
   const startLocal = useCallback(() => {
@@ -362,10 +389,12 @@ export function PartyProvider({ children }: { children: ReactNode }) {
         driver: profile?.designatedDriver ?? false,
         lastSeen,
         online: true,
+        // Liegt das Bild schon in der Datenbank, steht es sofort in der Runde.
+        avatar: knownAvatarId(profile?.photo),
         ...(joinedAt === undefined ? {} : { joinedAt }),
       });
     },
-    [lobbyRef, myId, profile?.name, profile?.color, profile?.designatedDriver, myDrink.icon],
+    [lobbyRef, myId, profile?.name, profile?.color, profile?.designatedDriver, profile?.photo, myDrink.icon],
   );
 
   const createOnline = useCallback(async (): Promise<string> => {
@@ -404,6 +433,7 @@ export function PartyProvider({ children }: { children: ReactNode }) {
             joinedAt: now,
             lastSeen: now,
             online: true,
+            ...(knownAvatarId(profile?.photo) ? { avatar: knownAvatarId(profile?.photo) } : {}),
           },
         },
       }), OFFLINE_MSG);
@@ -420,6 +450,7 @@ export function PartyProvider({ children }: { children: ReactNode }) {
     profile?.name,
     profile?.color,
     profile?.designatedDriver,
+    profile?.photo,
     myDrink.icon,
     enterOnline,
   ]);
@@ -514,36 +545,39 @@ export function PartyProvider({ children }: { children: ReactNode }) {
     onDisconnect(lobbyRef(code, `/players/${myId}`)).update({ online: false }).catch(() => {});
   }, [mode, code, connection, myId, lobbyRef]);
 
-  // Profilbild für Mitspieler: nur mit Zustimmung und nur, solange dieses
-  // Gerät verbunden ist. Die Löschung bei Abbruch wird VOR dem Schreiben
-  // angemeldet; nach dem Wiederverbinden fehlt das Bild im Abbild, und der
-  // Effekt schreibt es neu.
-  const sharePhoto = profile?.sharePhoto === true ? profile.photo : undefined;
-  const [shareCopy, setShareCopy] = useState<string | null>(null);
+  // Profilbild für Mitspieler: einmal hochladen, danach steht in jeder Runde
+  // nur noch die Kennung. Wer sein Bild ersetzt oder entfernt, dessen alte
+  // Kopie verschwindet sofort aus der Datenbank – auch ohne Lobby.
+  const myPhoto = profile?.photo;
+  useEffect(() => retireIfReplaced(myPhoto), [myPhoto]);
+
+  const listedAvatar = snapshot?.players[myId]?.avatar ?? null;
+  const listed = !!snapshot?.players[myId];
   useEffect(() => {
-    if (!sharePhoto) return setShareCopy(null);
+    if (mode !== 'online' || !code || connection !== 'online' || !listed) return;
     let aktiv = true;
-    makeShareCopy(sharePhoto).then((url) => aktiv && setShareCopy(url));
+    syncOwnAvatar(myPhoto)
+      .then((id) => {
+        if (!aktiv || presenceRef.current?.code !== code || id === listedAvatar) return;
+        return update(lobbyRef(code, `/players/${myId}`), { avatar: id });
+      })
+      .catch(() => {});
     return () => {
       aktiv = false;
     };
-  }, [sharePhoto]);
+  }, [mode, code, connection, listed, myId, lobbyRef, myPhoto, listedAvatar]);
 
-  const sharedAvatar = snapshot?.avatars?.[myId] ?? null;
-  const listed = !!snapshot?.players[myId];
-  useEffect(() => {
-    if (mode !== 'online' || !code || connection !== 'online') return;
-    const avatarRef = lobbyRef(code, `/avatars/${myId}`);
-    if (!shareCopy) {
-      onDisconnect(avatarRef).cancel().catch(() => {});
-      if (sharedAvatar) remove(avatarRef).catch(() => {});
-      return;
-    }
-    // Die Regeln nehmen ein Bild nur für einen Spieler der Lobby an.
-    if (!listed || sharedAvatar === shareCopy) return;
-    onDisconnect(avatarRef).remove().catch(() => {});
-    set(avatarRef, shareCopy).catch(() => {});
-  }, [mode, code, connection, myId, lobbyRef, shareCopy, sharedAvatar, listed]);
+  // Gemeinsames Album: Kennung in der Lobby, Schlüssel nur auf den Geräten.
+  useAlbumKeys({
+    active: mode === 'online' && !!code && connection === 'online' && listed,
+    code,
+    myId,
+    isHost,
+    albumId: snapshot?.meta?.album,
+    players: snapshot?.players ?? NO_PLAYERS,
+    keys: snapshot?.keys,
+  });
+  const albumId = mode === 'online' ? (snapshot?.meta?.album ?? null) : null;
 
   // Wer die Runde verlässt, bekommt die Einladung dazu nur noch als Leiste.
   const roundTag = gameId ? `${gameId}-${startedAt}` : null;
@@ -648,6 +682,8 @@ export function PartyProvider({ children }: { children: ReactNode }) {
 
   const playersRef = useRef<GamePlayer[]>(players);
   playersRef.current = players;
+  const avatarImagesRef = useRef(avatarImages);
+  avatarImagesRef.current = avatarImages;
 
   // Der Host schreibt den Spielstand exklusiv – und nacheinander (Queue).
   // Zwischen Einreihen und Ausführen kann eine neue Runde starten; deshalb
@@ -678,7 +714,7 @@ export function PartyProvider({ children }: { children: ReactNode }) {
       const allowed = actions.filter((action) => isLobbySender(action.by, cur));
       if (!allowed.length) return true;
       const roster = gamePlayersForRound(
-        onlinePlayers(cur, myId, liveRef.current.profile?.photo), cur.players,
+        onlinePlayers(cur, myId, liveRef.current.profile?.photo, avatarImagesRef.current), cur.players,
       );
       // Immer frisch aus dem Snapshot: die Queue garantiert, dass der vorige
       // Lauf fertig geschrieben hat, und Firebase meldet eigene Schreibungen
@@ -1044,6 +1080,7 @@ export function PartyProvider({ children }: { children: ReactNode }) {
     startedBy,
     startedAt,
     film,
+    albumId,
     otherBuild,
     createOnline,
     joinOnline,
@@ -1075,17 +1112,23 @@ function isCompleteRemotePlayer(player: unknown): player is RemotePlayer {
     && 'name' in player && typeof player.name === 'string';
 }
 
-function onlinePlayers(snapshot: LobbySnapshot | null, myId: string, myPhoto?: string): GamePlayer[] {
+function onlinePlayers(
+  snapshot: LobbySnapshot | null,
+  myId: string,
+  myPhoto?: string,
+  images: Record<string, string> = {},
+): GamePlayer[] {
   return Object.values(snapshot?.players ?? {})
     .sort((a, b) => a.joinedAt - b.joinedAt)
     .map((p) => ({
       id: p.id,
       name: p.name,
       color: isAvatarColor(p.color) ? p.color : colorFor(p.id),
-      // Bilder der anderen nur, wenn sie es freigegeben haben. Die EIGENE
-      // Zeile zeigt immer das lokale Original – auch ohne Freigabe wäre
-      // man sonst auf dem eigenen Gerät der Einzige ohne Gesicht.
-      photo: p.id === myId ? myPhoto : snapshot?.avatars?.[p.id],
+      // Die EIGENE Zeile zeigt immer das lokale Original, alle anderen die
+      // geladene Kopie – oder, bei älteren App-Ständen, das Bild aus der Lobby.
+      photo: p.id === myId
+        ? myPhoto
+        : (p.avatar ? images[p.avatar] : undefined) ?? snapshot?.avatars?.[p.id],
       drinkIcon: p.drinkIcon,
       driver: p.driver === true,
       zone: p.zone,

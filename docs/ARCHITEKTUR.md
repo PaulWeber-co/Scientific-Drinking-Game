@@ -54,7 +54,9 @@ src/
     party/           Der einzige Ort, an dem Multiplayer stattfindet
       PartyContext   Lokale Runde und Online-Lobby hinter einer Schnittstelle
       sips.ts        Hooks für die persönliche Schluckzahl
-    profile/         Profilbild: Auswahl, Zuschnitt, Film-Look (nur lokal)
+    profile/         Profilbild: Auswahl, Zuschnitt, Film-Look, kleine Kopie für die Runde
+    album/           Gemeinsames Album: Schlüssel (crypto, useAlbumKeys), Upload/Lesen
+                     (server), Best-of, Film-Ansicht: Labor, Abrollen, Leuchttisch (film, SharedAlbumScreen)
     onboarding/ home/ lobby/ bac/ camera/ drinks/ games/ settings/
   games/
     types.ts         GameMeta (Stammdaten) + GameDefinition — das Plugin-Interface

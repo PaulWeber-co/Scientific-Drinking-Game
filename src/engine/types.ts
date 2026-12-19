@@ -30,14 +30,12 @@ export interface Profile {
   /**
    * Eigenes Profilbild als Data-URL (kleines JPEG, ~20 KB).
    *
-   * Liegt bewusst IM Profil und damit im localStorage dieses Geräts – wie
-   * Gewicht und Trink-Log. In eine Lobby geht nur mit `sharePhoto` eine
-   * kleine Kopie, und nur solange das Gerät verbunden ist. Siehe
-   * `features/profile/portrait.ts`.
+   * Das Original liegt IM Profil und damit im localStorage dieses Geräts.
+   * Die Mitspieler sehen eine kleine Kopie, die einmal in die Datenbank geht
+   * (siehe `features/party/avatars.ts`). Wer ein Bild hat, wählt keine
+   * Farbe mehr aus – die bleibt nur als Ring stehen.
    */
   photo?: string;
-  /** „Für Mitspieler sichtbar" – ausdrückliche Zustimmung, Default aus. */
-  sharePhoto?: boolean;
   age: number;
   weightKg: number;
   /** Optional – schaltet die präzisere Watson-Schätzung frei. */

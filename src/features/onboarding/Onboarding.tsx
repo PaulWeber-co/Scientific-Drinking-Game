@@ -103,7 +103,7 @@ export function Onboarding() {
       <div ref={bodyRef} key={current} className={`onboarding__body onboarding__body--${richtung}`}>
         {current === 'start' && <StepStart />}
         {current === 'name' && (
-          <StepShell title="Wie heißt du?" sub="Mitspieler sehen deinen Spitznamen, nie Alter oder Gewicht. Dein Bild nur, wenn du es freigibst.">
+          <StepShell title="Wie heißt du?" sub="Mitspieler sehen deinen Spitznamen und dein Bild – nie Alter oder Gewicht.">
             <label htmlFor="onboarding-name" className="field__label">Spitzname</label>
             <input
               id="onboarding-name"
@@ -117,10 +117,8 @@ export function Onboarding() {
               name={p.name}
               color={p.color}
               photo={p.photo}
-              shared={p.sharePhoto === true}
               onColor={(color: AvatarColor) => patch({ color })}
               onPhoto={(photo) => patch({ photo })}
-              onShared={(sharePhoto) => patch({ sharePhoto })}
             />
           </StepShell>
         )}
