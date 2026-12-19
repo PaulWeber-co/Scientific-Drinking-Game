@@ -49,13 +49,6 @@
       "sha256": "02d4ef4bd6779657a163d12adf2f31594d5c28a37782fbc02c2e4a644c0bb97e"
     },
     {
-      "game": "duell",
-      "name": "Reaktions-Duell",
-      "variant": "B",
-      "asset": "src/assets/games/duell.webp",
-      "sha256": "f562b211504c800aae315677ae107d47f3fb2192f5429e1d4dd553378fd0c44f"
-    },
-    {
       "game": "tabu",
       "name": "Tabu Rush",
       "variant": "A",
@@ -84,13 +77,6 @@
       "sha256": "ab65b92191ee227d752ff7e94c162dfb762ba43d1de7bfe1a0c1e7c045cdd175"
     },
     {
-      "game": "zwei-wahrheiten",
-      "name": "Zwei Wahrheiten, eine Lüge",
-      "variant": "B",
-      "asset": "src/assets/games/zwei-wahrheiten.webp",
-      "sha256": "91466308ac66d7ba6650f3bfb43ac8539cbff649867340259fe4719143fd18bd"
-    },
-    {
       "game": "top-ten",
       "name": "Top Ten",
       "variant": "B",
@@ -110,20 +96,6 @@
       "variant": "B",
       "asset": "src/assets/games/busfahrer.webp",
       "sha256": "04a48372a85b23265da860fcf16703061f9e574f29fbae8cba841a5828fd0c87"
-    },
-    {
-      "game": "kategorien",
-      "name": "Kategorien",
-      "variant": "B",
-      "asset": "src/assets/games/kategorien.webp",
-      "sha256": "c1d68bb5cae13d6cb66dc7f00992b727f235e59cf856f7e5220345d36d7415c5"
-    },
-    {
-      "game": "erste-zeile",
-      "name": "Erste Zeile",
-      "variant": "B",
-      "asset": "src/assets/games/erste-zeile.webp",
-      "sha256": "886d088f9a88305ef7a2a8caebddc3c971df5f9c943a091f72ad27836431b8dd"
     },
     {
       "game": "stichmagie",

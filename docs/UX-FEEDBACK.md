@@ -94,6 +94,8 @@ Ursprünglicher Review: 19. Oktober 2026. Die folgenden Beschreibungen halten de
 
 ### 9. Zwei Wahrheiten fragt nach derselben Festlegung zweimal
 
+> Erledigt durch Ausmisten (2026-12): „Zwei Wahrheiten, eine Lüge" ist nicht mehr in der App.
+
 **Priorität: mittel.** Der Autor markiert seine Lüge bereits vor dem Verhör unter vier Augen. Sobald alle geraten haben, fragt die Ansicht erneut „Welche deiner drei Aussagen war die Lüge?“ und zeigt drei auswählbare Aussagen. Der Reducer ignoriert diese zweite Auswahl und deckt immer die zuvor festgelegte Lüge auf.
 
 **Nutzersituation:** Ich glaube, dass ich meine erste Markierung noch korrigieren oder die Lüge jetzt erst benennen soll. Tippe ich eine andere Aussage an, wirkt die anschließende Auflösung falsch, obwohl die zuvor gespeicherte Festlegung korrekt erhalten bleibt.

@@ -22,7 +22,7 @@ Handy oder mit einer Lobby, in der jede Person ihr eigenes Gerät benutzt.
 | Verlaufs- und Prognosegrafik des Pegels | fertig |
 | Lobby über 4-stelligen Code (Firebase Realtime Database) | fertig |
 | Pass-&-Play auf einem Handy, inkl. Körperdaten der Mitspieler | fertig |
-| 19 Spiele, davon 10 mit „Handy weglegen" | fertig |
+| 16 Spiele, davon 7 mit „Handy weglegen" | fertig |
 | Plugin-System für neue Spiele | fertig |
 | Alkoholfreier Modus, Altersprüfung, Wasser-Erinnerung | fertig |
 | Dark & Light Mode, installierbar als PWA-Shortcut | fertig |
@@ -49,19 +49,16 @@ Handy oder mit einer Lobby, in der jede Person ihr eigenes Gerät benutzt.
 | Undercover | Alle kennen dasselbe Wort – eine Person nicht | 1 reicht |
 | Ring of Fire | Kings Cup mit virtuellem Kartendeck | 1 reicht |
 | Chaos-Roulette | Gruppenaufgaben, Duelle, Bewegung | 1 reicht |
-| Wortbombe | Kategorie nennen und weitergeben, bevor es knallt | 1 reicht |
-| Reaktions-Duell | Handy in die Mitte, wer langsamer tippt, trinkt | 1 reicht |
+| Wortbombe | Zur Kategorie ein Wort nennen und weitergeben, bevor es knallt – 60 Kategorien, eigene dazu | 1 reicht |
 | Tabu Rush | Zwei Teams, 60 Sekunden, verbotene Wörter | 1 reicht |
 | Meme-Duell | Vorlage ziehen, Text ins Bild, Meme für Meme abstimmen – 320 Vorlagen, vier Modi, Vorlagenwechsel pro Runde oder Partie | eigene nötig |
 | Lückenfüller | Lückentext, Karte legen, der Richter kürt die beste | eigene nötig |
 | Schätzfrage | Alle tippen eine Zahl, am weitesten daneben trinkt | eigene nötig |
-| Zwei Wahrheiten, eine Lüge | Drei Aussagen, eine stimmt nicht | 1 reicht |
 | Top Ten | Geheime Zahl 1–10, Antworten sortieren | 1 reicht |
 | Mäxchen | Würfeln, ansagen, lügen – oder aufdecken | 1 reicht |
 | Busfahrer | Vier Fragen, dann die lange Fahrt | 1 reicht |
-| Kategorien | Reihum ein Beispiel, wer hängt trinkt | 1 reicht |
-| Erste Zeile | Singen statt streamen, die Runde rät | 1 reicht |
 | Stichmagie | Stiche ansagen und treffen – mit Magier, Narr, Drache, Fee, Bombe & Co. | eigene nötig |
+| Wer bin ich | Alle kennen deinen Begriff, nur du nicht – Ja-/Nein-Fragen bis zur Lösung | eigene nötig |
 
 ---
 
@@ -134,7 +131,7 @@ Pegel *inklusive* dessen, was noch im Magen liegt.
 
 ## Spicy-Modus
 
-Acht Spiele haben zusätzliche, deutlich freizügigere Inhalte. Sie liegen bewusst
+Neun Spiele haben zusätzliche, deutlich freizügigere Inhalte. Sie liegen bewusst
 hinter einem eigenen Schalter im Spieldetail und nicht hinter einem vierten Härtegrad:
 das ist eine Frage des Inhalts, nicht der Menge. Der Schalter ist erst ab 18 sichtbar,
 gilt pro Spiel und bleibt aus, bis ihn jemand umlegt. Kneifen bleibt in jedem Fall möglich.

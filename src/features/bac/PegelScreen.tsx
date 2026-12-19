@@ -21,7 +21,7 @@ import { useParty } from '../party/PartyContext';
 import { NightReview } from './NightReview';
 import { NightsList } from './NightsList';
 import { Stat } from './Stat';
-import { GAMES } from '../../games/registry';
+import { gameName } from '../../games/registry';
 import { useBacEvents, useCurrentDrink, usePlayer } from '../../store/player';
 
 const HOUR = 3_600_000;
@@ -402,7 +402,7 @@ function sourceLabel(source?: string): string | null {
   if (source === 'manuell') return 'Selbst eingetragen';
   if (source === 'glas') return 'Glas ausgetrunken';
   if (source === 'vorher') return 'Vor dem Start';
-  return GAMES.find((g) => g.id === source)?.name ?? null;
+  return gameName(source);
 }
 
 function BacChart({

@@ -2,7 +2,11 @@ import { Icon } from '../../components/icons';
 import { useEffect, useRef } from 'react';
 import { haptic, hapticRamp } from '../../lib/haptics';
 import { sound, stopSounds } from '../../lib/sound';
-import { pick, shuffle } from '../../lib/format';
+import { shuffle } from '../../lib/format';
+import { isSpicyOn } from '../../store/app';
+import { customCardsFor } from '../../store/cards';
+import { markTextsSeen, orderByFreshness } from '../../store/seen';
+import { fitsGroup } from '../shared/prompts';
 import { GameFrame } from '../shared/GameFrame';
 import { GameOver } from '../shared/GameOver';
 import { baseFor, isOver, roundGoal } from '../shared/rounds';
@@ -12,37 +16,24 @@ import { Bomb } from '../shared/Bomb';
 import { Explosion } from '../shared/Explosion';
 import type { GameActionInput, GameDefinition, GameRuntime } from '../types';
 import { meta } from './meta';
+import { CATEGORIES } from './categories';
 
-const CATEGORIES = [
-  'Dinge, die im Kühlschrank stehen',
-  'Automarken',
-  'Serien, die alle kennen',
-  'Dinge, die man auf einem Festival braucht',
-  'Hauptstädte',
-  'Cocktails',
-  'Ausreden fürs Zuspätkommen',
-  'Dinge, die weh tun',
-  'Berühmte Paare',
-  'Sportarten ohne Ball',
-  'Dinge in einer Handtasche',
-  'Flüsse und Seen',
-  'Tiere mit mehr als vier Beinen',
-  'Gründe, ein Date abzusagen',
-  'Deutsche Städte mit mehr als 200.000 Einwohnern',
-  'Dinge, die man nicht googeln sollte',
-  'Pizzabeläge',
-  'Superkräfte',
-  'Dinge, die im Büro nerven',
-  'Songs, die jeder mitsingen kann',
-  'Marken, die es seit deiner Kindheit gibt',
-  'Dinge im Weltall',
-  'Berufe ohne Büro',
-  'Was man auf einer Insel braucht',
-  'Ausreden, um früher zu gehen',
-  'Filme mit einem Wort im Titel',
-  'Dinge, die man teilt',
-  'Etwas, das man nie zurückbekommt',
-];
+/** Stapel aus Kategorien – eingebaute und eigene, Ungesehenes zuerst. */
+function deckFor(playerCount: number): string[] {
+  const spicy = isSpicyOn(meta.id);
+  const fits = (c: { spicy?: boolean }) => spicy || !c.spicy;
+  const texts = [
+    ...CATEGORIES.filter((c) => fits(c) && fitsGroup(c, playerCount)).map((c) => c.text),
+    ...customCardsFor(meta.id).filter(fits).map((c) => c.text),
+  ];
+  return orderByFreshness(shuffle([...new Set(texts)]), (t) => t);
+}
+
+/** Zieht die nächste Kategorie; ein leerer Stapel wird neu gemischt. */
+function draw(deck: readonly string[] | undefined, playerCount: number): { category: string; deck: string[] } {
+  const pile = deck?.length ? deck : deckFor(playerCount);
+  return { category: pile[0] ?? CATEGORIES[0].text, deck: pile.slice(1) };
+}
 
 /** Acht Explosionen sind bei „mittel" eine Partie – jede Runde dauert unter einer Minute. */
 const ROUND_BASE = baseFor('wortbombe');
@@ -52,6 +43,12 @@ interface State {
   holderIndex: number;
   phase: 'ready' | 'running' | 'boom' | 'over';
   category: string;
+  /**
+   * Was noch im Stapel liegt, als Text: eigene Kategorien gibt es nur auf
+   * dem Gerät des Hosts, ein Index wäre auf den anderen Geräten leer.
+   * Fehlt in Spielständen älterer App-Versionen.
+   */
+  deck?: string[];
   /** Wann die Bombe scharf gemacht wurde. Ohne diesen Zeitpunkt kennt ein
    *  Gerät, das später dazukommt, die Gesamtdauer nicht – und die Zündschnur
    *  liefe dort von vorn los. */
@@ -79,7 +76,7 @@ export const wortbombe: GameDefinition<State> = {
     order: shuffle(players.map((p) => p.id)),
     holderIndex: 0,
     phase: 'ready',
-    category: pick(CATEGORIES),
+    ...draw(undefined, players.length),
     armedAt: 0,
     explodesAt: 0,
     round: 1,
@@ -98,7 +95,7 @@ export const wortbombe: GameDefinition<State> = {
         return {
           ...state,
           phase: 'running',
-          category: pick(CATEGORIES),
+          ...draw(state.deck, players.length),
           armedAt: jetzt,
           // Zwischen 22 und 75 Sekunden – niemand kann mitzählen.
           explodesAt: jetzt + 22_000 + Math.random() * 53_000,
@@ -239,6 +236,11 @@ function WortbombeGame({ state, players, me, isHost, dispatch, quit, online }: G
     haptic('boom');
     if (!online || holderRef.current) sound('boom');
   }, [state.phase, online]);
+
+  // Gemerkt, damit die nächste Partie am selben Abend andere Kategorien zieht.
+  useEffect(() => {
+    if (state.phase === 'running') markTextsSeen([state.category]);
+  }, [state.phase, state.category]);
 
   // Ein Knall klingt eine halbe Sekunde nach und hängt am Klang-Kontext, nicht
   // an React. Ohne das hier knallt es noch, wenn längst die Spieleliste steht.

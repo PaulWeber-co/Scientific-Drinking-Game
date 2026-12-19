@@ -6,17 +6,13 @@ import { meta as undercover } from './undercover/meta';
 import { meta as kingsCup } from './kings-cup/meta';
 import { meta as chaosRoulette } from './chaos-roulette/meta';
 import { meta as wortbombe } from './wortbombe/meta';
-import { meta as duell } from './duell/meta';
 import { meta as tabu } from './tabu/meta';
 import { meta as lueckenfueller } from './lueckenfueller/meta';
 import { meta as memeBattle } from './meme-battle/meta';
 import { meta as schaetzfrage } from './schaetzfrage/meta';
-import { meta as zweiWahrheiten } from './zwei-wahrheiten/meta';
 import { meta as topTen } from './top-ten/meta';
 import { meta as maexchen } from './maexchen/meta';
 import { meta as busfahrer } from './busfahrer/meta';
-import { meta as kategorien } from './kategorien/meta';
-import { meta as ersteZeile } from './erste-zeile/meta';
 import { meta as stichmagie } from './stichmagie/meta';
 import { meta as werBinIch } from './wer-bin-ich/meta';
 
@@ -46,17 +42,13 @@ export const GAMES: GameMeta[] = [
   kingsCup,
   chaosRoulette,
   wortbombe,
-  duell,
   tabu,
   memeBattle,
   lueckenfueller,
   schaetzfrage,
-  zweiWahrheiten,
   topTen,
   maexchen,
   busfahrer,
-  kategorien,
-  ersteZeile,
   stichmagie,
   werBinIch,
 ];
@@ -70,17 +62,13 @@ const LOADERS: Record<string, () => Promise<GameDefinition>> = {
   'kings-cup': () => import('./kings-cup').then((m) => m.kingsCup),
   'chaos-roulette': () => import('./chaos-roulette').then((m) => m.chaosRoulette),
   'wortbombe': () => import('./wortbombe').then((m) => m.wortbombe),
-  'duell': () => import('./duell').then((m) => m.duell),
   'tabu': () => import('./tabu').then((m) => m.tabu),
   lueckenfueller: () => import('./lueckenfueller').then((m) => m.lueckenfueller),
   'meme-battle': () => import('./meme-battle').then((m) => m.memeBattle),
   'schaetzfrage': () => import('./schaetzfrage').then((m) => m.schaetzfrage),
-  'zwei-wahrheiten': () => import('./zwei-wahrheiten').then((m) => m.zweiWahrheiten),
   'top-ten': () => import('./top-ten').then((m) => m.topTen),
   'maexchen': () => import('./maexchen').then((m) => m.maexchen),
   'busfahrer': () => import('./busfahrer').then((m) => m.busfahrer),
-  'kategorien': () => import('./kategorien').then((m) => m.kategorien),
-  'erste-zeile': () => import('./erste-zeile').then((m) => m.ersteZeile),
   stichmagie: () => import('./stichmagie').then((m) => m.stichmagie),
   'wer-bin-ich': () => import('./wer-bin-ich').then((m) => m.werBinIch),
 };
@@ -119,6 +107,23 @@ export function loadGame(id: string): Promise<GameDefinition> {
     .finally(() => pending.delete(id));
   pending.set(id, promise);
   return promise;
+}
+
+/**
+ * Spiele, die es nicht mehr gibt. Alte Abende und Trink-Logs tragen ihre ID
+ * noch als Quelle – der Rückblick soll trotzdem den Namen zeigen.
+ */
+const RETIRED: Record<string, string> = {
+  duell: 'Reaktions-Duell',
+  'erste-zeile': 'Erste Zeile',
+  kategorien: 'Kategorien',
+  'zwei-wahrheiten': 'Zwei Wahrheiten, eine Lüge',
+};
+
+/** Lesbarer Name zu einer Spiel-ID, auch für ausgemusterte Spiele. */
+export function gameName(id: string | null | undefined): string | null {
+  if (!id) return null;
+  return INDEX.get(id)?.name ?? RETIRED[id] ?? null;
 }
 
 /** Spiele, die Übersicht und Auswahl zeigen. */

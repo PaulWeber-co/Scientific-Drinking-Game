@@ -201,10 +201,10 @@ describe('Karten wiederholen sich nicht', () => {
     }
     // Untergrenze: ohne sie meldete der Test auch dann gruen, wenn kein
     // einziges Spiel einen Stapel hat und die Schleife leer durchlaeuft.
-    // Heute nutzen fuenf Spiele die Kartenfabrik (chaos-roulette, kategorien,
-    // never-have-i-ever, truth-or-dare, erste-zeile). Sinkt die Zahl, ist
-    // entweder ein Spiel umgebaut worden oder dieser Test greift ins Leere.
-    expect(geprueft, 'zu wenige Kartenspiele geprüft').toBeGreaterThanOrEqual(5);
+    // Heute nutzen drei Spiele die Kartenfabrik (chaos-roulette,
+    // never-have-i-ever, truth-or-dare). Sinkt die Zahl, ist entweder ein
+    // Spiel umgebaut worden oder dieser Test greift ins Leere.
+    expect(geprueft, 'zu wenige Kartenspiele geprüft').toBeGreaterThanOrEqual(3);
   });
 
   it('ordnet auch den Indexstapel der Spiele mit eigenem Stapel', () => {

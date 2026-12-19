@@ -1,7 +1,7 @@
 import { nightPeak, soberAt } from '../../engine/bac';
 import type { DrinkEvent, Profile } from '../../engine/types';
 import type { Night } from '../../store/nights';
-import { GAMES } from '../../games/registry';
+import { gameName } from '../../games/registry';
 
 export interface NightSummary {
   from: number;
@@ -47,7 +47,7 @@ function logFigures(log: DrinkEvent[], water: number, now: number) {
     standardDrinks: totalGrams / STANDARD_DRINK_G,
     calls: log.length,
     water,
-    topGame: GAMES.find((g) => g.id === topSource)?.name ?? null,
+    topGame: gameName(topSource),
     topDrink: count((e) => e.drinkName),
   };
 }

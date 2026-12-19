@@ -243,3 +243,17 @@ it('zeigt bei geheimer Anzahl die wirksame Obergrenze im Chip', () => {
   mount(6, '/spiele/undercover');
   expect(screen.getByRole('button', { name: 'bis zu 2' })).toHaveTextContent('•');
 });
+
+describe('Abschnitte der Spielewand', () => {
+  it('zeigt keinen Abschnitt mit nur einem Spiel', () => {
+    mount(4, '/spiele');
+    const teile = Array.from(document.querySelectorAll('.wandteil'));
+    expect(teile.length).toBeGreaterThan(2);
+    for (const teil of teile) {
+      const titel = teil.querySelector('.wandteil__titel')?.textContent;
+      expect(teil.querySelectorAll('.gametile').length, titel ?? '').toBeGreaterThan(1);
+    }
+    // Jedes sichtbare Spiel steht trotzdem irgendwo.
+    for (const g of visibleGames()) expect(screen.getByRole('button', { name: new RegExp(g.name) })).toBeInTheDocument();
+  });
+});

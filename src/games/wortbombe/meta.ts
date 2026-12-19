@@ -16,11 +16,14 @@ export const meta: GameMeta = {
   maxPlayers: 16,
   duration: '5-20 Min',
   intensity: 2,
-  tags: ['handy-weg', 'schnell', 'bewegung'],
+  tags: ['handy-weg', 'schnell', 'bewegung', 'reden'],
   requiresOwnDevice: false,
+  allowSpicy: true,
+  allowCustomCards: true,
   howTo: [
     'Auf einem Handy: die Bombe wird herumgereicht. Mit eigenen Handys: sie springt von selbst weiter.',
     'Wer die Bombe hat, nennt ein passendes Wort und gibt sofort weiter.',
     'Wer sie in der Hand hält, wenn sie hochgeht, trinkt.',
+    'Eigene Kategorien kommen mit in den Stapel. Spicy mischt Dating-Kategorien dazu.',
   ],
 };

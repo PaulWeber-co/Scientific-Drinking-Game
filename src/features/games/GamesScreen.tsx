@@ -65,6 +65,9 @@ export function GamesScreen() {
     const proTag = new Map<GameTag, typeof SICHTBAR>();
     for (const tag of ZUORDNUNG) {
       const spiele = SICHTBAR.filter((g) => g.tags.includes(tag) && !vergeben.has(g.id));
+      // Ein Abschnitt mit einer einzigen Kachel wirkt wie ein Rest. Das
+      // Spiel wandert dann in die nächste Gruppe, zu der es passt.
+      if (spiele.length < 2) continue;
       spiele.forEach((g) => vergeben.add(g.id));
       if (spiele.length) proTag.set(tag, spiele);
     }

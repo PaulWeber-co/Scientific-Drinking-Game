@@ -17,10 +17,10 @@ Priorisiert nach Verhältnis von Aufwand zu Wirkung. „1 Datei" heißt: geht ü
 | **Undercover** ✔ umgesetzt | Alle bekommen dasselbe Wort – eine Person ein leicht anderes. Reihum beschreibt jede Person ihr Wort mit einem Satz, dann wird abgestimmt. Wer rausfliegt, trinkt; wird der Undercover nicht gefunden, trinken alle. Braucht eigene Handys und ist genau die Sorte Spiel, bei der man sich anschaut statt aufs Display. | mittel, eigene Komponente |
 | **Wer aus der Runde …** ✔ umgesetzt | „Wer würde am ehesten den Flug verpassen?" Alle tippen gleichzeitig auf einen Namen, dann Auflösung. Wer die meisten Stimmen hat, trinkt pro Stimme. Extrem schnell, extrem lustig, funktioniert ab 4 Leuten. | klein, eigene Komponente (Abstimmung gibt es schon im Meme-Duell) |
 | **Schätzfrage** ✔ umgesetzt | „Wie viele Liter Bier trinkt Deutschland pro Kopf und Jahr?" Alle tippen eine Zahl, die am weitesten daneben liegende Person trinkt. Trainiert nebenbei das Gefühl für Zahlen – passt thematisch. | klein, eigene Komponente |
-| **Zwei Wahrheiten, eine Lüge** ✔ umgesetzt | Jede Person schreibt drei Aussagen, die Runde rät die Lüge. Wer falsch rät, trinkt; wird die Lüge von allen erkannt, trinkt der Autor. | klein, Bausteine aus dem Meme-Duell wiederverwendbar |
-| **Kategorien-Kette** ✔ umgesetzt | „Automarken", reihum, wer hängt trinkt. Klassiker, funktioniert auf einem Handy. | **1 Datei** |
+| **Zwei Wahrheiten, eine Lüge** ✔ umgesetzt, 2026-12 wieder ausgemustert (langsam, ohne App genauso gut) | Jede Person schreibt drei Aussagen, die Runde rät die Lüge. Wer falsch rät, trinkt; wird die Lüge von allen erkannt, trinkt der Autor. | klein, Bausteine aus dem Meme-Duell wiederverwendbar |
+| **Kategorien-Kette** ✔ umgesetzt, 2026-12 in der Wortbombe aufgegangen | „Automarken", reihum, wer hängt trinkt. Klassiker, funktioniert auf einem Handy. | **1 Datei** |
 | **Mäxchen** ✔ umgesetzt | Würfel-Bluffspiel. Zwei Würfel verdeckt, ansagen oder höher lügen, aufdecken lassen. Der Verlierer trinkt. | mittel, eigene Komponente |
-| **Reaktions-Duell** ✔ umgesetzt | Handy liegt in der Mitte, zwei Namen erscheinen, nach zufälliger Wartezeit wird der Bildschirm grün. Wer zuletzt tippt, trinkt. Bringt Bewegung in eine müde Runde. | klein, eigene Komponente |
+| **Reaktions-Duell** ✔ umgesetzt, 2026-12 wieder ausgemustert (immer nur zwei spielen) | Handy liegt in der Mitte, zwei Namen erscheinen, nach zufälliger Wartezeit wird der Bildschirm grün. Wer zuletzt tippt, trinkt. Bringt Bewegung in eine müde Runde. | klein, eigene Komponente |
 
 ### Weitere Kandidaten
 
@@ -32,7 +32,7 @@ Priorisiert nach Verhältnis von Aufwand zu Wirkung. „1 Datei" heißt: geht ü
 | **Der heiße Stuhl** | 60 Sekunden Schnellfeuerfragen an eine Person, jede nicht beantwortete Frage kostet einen Schluck. Timer und Kartenstapel sind vorhanden. | klein |
 | **Party-Bingo** | Jede Person bekommt eine Karte mit Ereignissen („jemand verschüttet etwas", „jemand redet über die Arbeit"). Läuft den ganzen Abend nebenher. | mittel |
 | **Stille Post zum Zeichnen** | Gartic-Phone-Prinzip: Satz schreiben, zeichnen, raten, abwechselnd. Braucht eine Zeichenfläche und mehr Zustand als alles bisherige – aber es ist der Spieleabend-Selbstläufer schlechthin. | groß |
-| **Musikquiz „Erste Zeile"** ✔ umgesetzt | Eine Person singt die erste Zeile eines Songs, die Runde rät. Kein Streaming nötig, keine Lizenzfragen. | **1 Datei** |
+| **Musikquiz „Erste Zeile"** ✔ umgesetzt, 2026-12 wieder ausgemustert (zu wenig Spiel in der App) | Eine Person singt die erste Zeile eines Songs, die Runde rät. Kein Streaming nötig, keine Lizenzfragen. | **1 Datei** |
 
 ---
 

@@ -128,7 +128,6 @@ export function createCardGame(config: CardGameConfig): GameDefinition<CardGameS
       mode: null,
       phase: startsWithChoice ? 'choose' : 'card',
       outcome: null,
-      winner: null,
       declared: {},
     };
   };
@@ -168,7 +167,7 @@ export function createCardGame(config: CardGameConfig): GameDefinition<CardGameS
         return {
           ...state, order, turnIndex, round, names: { ...state.names, ...playerNames(players) },
           mode: null, drawn: null, phase: isOver(round, state.goal) ? 'over' : 'choose',
-          outcome: null, winner: null, declared: {}, cardRevision: 0,
+          outcome: null, declared: {}, cardRevision: 0,
         };
       }
       case 'pickMode': {
@@ -195,7 +194,6 @@ export function createCardGame(config: CardGameConfig): GameDefinition<CardGameS
           drawn: deck[0] ?? null,
           deck: deck.slice(1),
           outcome: null,
-          winner: null,
           declared: {},
           ...(config.asker && { cardRevision: (state.cardRevision ?? 0) + 1 }),
         };
@@ -211,10 +209,7 @@ export function createCardGame(config: CardGameConfig): GameDefinition<CardGameS
           ...state,
           phase: 'resolved',
           outcome: action.outcome === 'refused' ? 'refused' : 'done',
-          winner: null,
         };
-      case 'pickWinner':
-        return { ...state, winner: String(action.winner) };
       case 'declare': {
         // Jedes Gerät antwortet für seine Person – `by` ist hier richtig,
         // denn den Weg gibt es nur online.
@@ -250,7 +245,6 @@ export function createCardGame(config: CardGameConfig): GameDefinition<CardGameS
           round,
           mode: null,
           outcome: null,
-          winner: null,
           drawn: startsWithChoice ? null : (deck[0] ?? null),
           deck: startsWithChoice ? deck : deck.slice(1),
           phase: startsWithChoice ? 'choose' : 'card',
@@ -552,43 +546,6 @@ export function createCardGame(config: CardGameConfig): GameDefinition<CardGameS
                   resetKey={callKey}
                 />
               )
-            ) : config.pickWinner ? (
-              // Wer die Runde geholt hat, ist raus – alle anderen trinken.
-              // Ohne diese Auswahl bliebe das Versprechen aus der Anleitung
-              // („wer zuerst errät, ist raus") ohne Wirkung im Spiel.
-              state.winner === null ? (
-                <div className="stack-3">
-                  <div className="t-upper t-center">{config.pickWinner.prompt}</div>
-                  <div className="row wrap" style={{ justifyContent: 'center', gap: 8 }}>
-                    {players
-                      .filter((p) => p.id !== actor?.id && p.online !== false)
-                      .map((p) => (
-                        <button
-                          key={p.id}
-                          className="pchip pchip--pick pressable"
-                          onClick={() => send({ type: 'pickWinner', winner: p.id })}
-                        >
-                          <Avatar name={p.name} color={p.color} photo={p.photo} size="sm" />
-                          <span className="pchip__name">{p.name}</span>
-                        </button>
-                      ))}
-                  </div>
-                  <button
-                    className="btn btn--glass btn--block"
-                    onClick={() => send({ type: 'pickWinner', winner: '' })}
-                  >
-                    Niemand von uns
-                  </button>
-                </div>
-              ) : (
-                <DrinkCallList
-                  players={players.filter((p) => p.id !== state.winner)}
-                  baseSips={config.pickWinner.sips}
-                  label={config.pickWinner.label}
-                  source={config.id}
-                  resetKey={`${callKey}-${state.winner}`}
-                />
-              )
             ) : config.drink === 'none' ? (
               <div className="t-center t-sub">Sauber. Weiter geht's.</div>
             ) : config.drink === 'self-declare' ? (
@@ -612,12 +569,6 @@ export function createCardGame(config: CardGameConfig): GameDefinition<CardGameS
             )}
             <button
               className="btn btn--brand btn--block btn--lg"
-              // Nach dem Kneifen gibt es keine Gewinnerwahl – dort darf der
-              // Knopf nicht auf sie warten, sonst hängt die Runde (Erste
-              // Zeile nach „Keiner wusste es").
-              disabled={
-                Boolean(config.pickWinner) && state.outcome !== 'refused' && state.winner === null
-              }
               onClick={() => send({ type: 'next' })}
             >
               {isOver(state.round + 1, state.goal) ? 'Endstand' : 'Nächster'}

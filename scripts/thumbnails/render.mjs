@@ -36,17 +36,13 @@ const IDS = [
   'undercover',
   'chaos-roulette',
   'wortbombe',
-  'duell',
   'tabu',
   'meme-battle',
   'lueckenfueller',
   'schaetzfrage',
-  'zwei-wahrheiten',
   'top-ten',
   'maexchen',
   'busfahrer',
-  'kategorien',
-  'erste-zeile',
   'wer-bin-ich',
 ];
 const wanted = process.argv.slice(2);
