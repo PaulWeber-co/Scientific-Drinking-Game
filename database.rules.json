@@ -45,6 +45,7 @@
             "driver": { ".validate": "newData.isBoolean()" },
             "zone": { ".validate": "newData.isString() && newData.val().length <= 12" },
             "shots": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 2000" },
+            "avatar": { ".validate": "newData.isString() && newData.val().matches(/^a_[a-z0-9]{16,32}$/)" },
             "$other": { ".validate": false }
           }
         },
@@ -75,6 +76,25 @@
           }
         },
 
+        "$other": { ".validate": false }
+      }
+    },
+
+    "avatars": {
+      ".indexOn": ["seen"],
+
+      "$avatarId": {
+        ".write": "$avatarId.matches(/^a_[a-z0-9]{16,32}$/) && ((!data.exists() && newData.child('key').isString() && newData.child('img').exists()) || (data.exists() && newData.exists() && newData.child('p').isString() && newData.child('p').val().beginsWith(data.child('key').val() + '.') && newData.child('p').val() !== data.child('p').val()))",
+        ".validate": "newData.hasChildren(['key', 'at', 'seen'])",
+
+        "img": {
+          ".read": "$avatarId.matches(/^a_[a-z0-9]{16,32}$/)",
+          ".validate": "newData.isString() && newData.val().beginsWith('data:image/jpeg;base64,') && newData.val().length <= 16000"
+        },
+        "key": { ".validate": "newData.isString() && newData.val().length >= 20 && newData.val().length <= 64 && (!data.exists() || newData.val() === data.val())" },
+        "at": { ".validate": "newData.isNumber() && newData.val() <= now && (!data.exists() || newData.val() === data.val())" },
+        "seen": { ".validate": "newData.isNumber() && newData.val() <= now" },
+        "p": { ".validate": "newData.isString() && newData.val().length <= 100" },
         "$other": { ".validate": false }
       }
     }

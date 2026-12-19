@@ -76,7 +76,7 @@ export const LEGAL: LegalConfig = {
   /** Öffentliche Adresse der App. */
   url: 'https://paulweber-co.github.io/Scientific-Drinking-Game/',
   /** Datum der letzten inhaltlichen Änderung an Impressum/Datenschutz. */
-  lastUpdated: '2026-09-09',
+  lastUpdated: '2026-12-19',
 
   /**
    * false = private, unentgeltliche Seite ohne Werbung, ohne Verkauf.
@@ -115,14 +115,14 @@ export const LEGAL: LegalConfig = {
     {
       label: 'Online-Lobby (nur wenn du eine startest oder beitrittst)',
       provider: 'Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland',
-      data: 'Spitzname, Avatarfarbe, Getränke-Symbol, Rolle „fährt heute", grobe Pegel-Zone (nüchtern/aufwärmen/sweet spot/grenzbereich), Zeitstempel, zufälliger Gerätecode, Lobby-Code, Spielstand des laufenden Spiels sowie die IP-Adresse der Verbindung. Nur wenn du „Für Mitspieler sichtbar" einschaltest: eine verkleinerte Kopie deines Profilbilds',
+      data: 'Spitzname, Avatarfarbe, Getränke-Symbol, Rolle „fährt heute", grobe Pegel-Zone (nüchtern/aufwärmen/sweet spot/grenzbereich), Zeitstempel, zufälliger Gerätecode, Lobby-Code, Spielstand des laufenden Spiels sowie die IP-Adresse der Verbindung. Wenn du ein Profilbild hinterlegt hast: eine verkleinerte Kopie davon (128 × 128 Pixel) mit einer zufälligen Kennung',
       purpose:
-        'Damit mehrere Geräte dieselbe Runde sehen. Ohne Lobby wird zu Google keine Verbindung aufgebaut.',
+        'Damit mehrere Geräte dieselbe Runde sehen und deine Mitspieler dich an deinem Bild erkennen. Das Profilbild liegt einmal in der Datenbank statt in jeder Lobby neu, damit es nicht bei jeder Runde erneut hochgeladen werden muss. Ohne Lobby wird zu Google keine Verbindung aufgebaut – mit einer Ausnahme: Entfernst oder ersetzt du ein schon geteiltes Profilbild, verbindet sich die App sofort, um die alte Kopie zu löschen.',
       legalBasis:
-        'Art. 6 Abs. 1 lit. b DSGVO – Durchführung der von dir angeforderten Funktion. Für das Profilbild Art. 6 Abs. 1 lit. a DSGVO – deine Einwilligung, die du mit dem Schalter jederzeit widerrufst',
+        'Art. 6 Abs. 1 lit. b DSGVO – Durchführung der von dir angeforderten Funktion. Ein Profilbild ist freiwillig: Ohne Bild sehen die anderen deine Initialen.',
       region: 'Firebase Realtime Database, Region europe-west1 (Belgien)',
       retention:
-        'Eine Lobby läuft 8 Stunden ab, nachdem das letzte Gerät sie verlassen hat, und wird danach innerhalb einer Stunde gelöscht. Beim Verlassen wird der eigene Eintrag sofort entfernt. Ein geteiltes Profilbild löscht die Datenbank zusätzlich, sobald dein Gerät die Verbindung verliert.',
+        'Eine Lobby läuft 8 Stunden ab, nachdem das letzte Gerät sie verlassen hat, und wird danach innerhalb einer Stunde gelöscht. Beim Verlassen wird der eigene Eintrag sofort entfernt. Die Kopie deines Profilbilds löscht die App, sobald du das Bild entfernst oder ersetzt (ohne Netz beim nächsten Verbindungsaufbau); taucht sie 90 Tage in keiner Runde auf, wird sie automatisch gelöscht. Lesen kann sie nur, wer ihre zufällige Kennung aus einer gemeinsamen Runde kennt.',
       privacyUrl: 'https://firebase.google.com/support/privacy',
       thirdCountry:
         'Die Daten liegen in der EU. Ein Zugriff durch Google LLC (USA) im Rahmen von Support und Wartung ist nicht ausgeschlossen; Google ist nach dem EU-U.S. Data Privacy Framework zertifiziert, ergänzend gelten die Standardvertragsklauseln.',
@@ -137,6 +137,20 @@ export const LEGAL: LegalConfig = {
       content:
         'Spitzname, Avatarfarbe, ein selbst gewähltes Profilbild, Alter, Geschlecht, Gewicht, optional Körpergröße, Magenfüllung, Zielpegel, gewähltes Getränk, eigene Getränke und die Liste der eingetragenen Schlucke',
       retention: 'Bleibt bis du „Alles zurücksetzen" drückst oder die Browserdaten löschst.',
+    },
+    {
+      key: 'sdg.avatar',
+      label: 'Dein geteiltes Profilbild',
+      content:
+        'Kennung und Schlüssel der Kopie deines Profilbilds in der Datenbank. Nur mit dem Schlüssel kann die Kopie geändert oder gelöscht werden – er verlässt das Gerät ausschließlich zu diesem Zweck.',
+      retention: 'Bleibt, solange du ein Profilbild hast, oder bis du die Browserdaten löschst.',
+    },
+    {
+      key: 'sdg.avatar-cache',
+      label: 'Profilbilder deiner Mitspieler',
+      content:
+        'Die kleinen Kopien der Profilbilder, die dir in einer Runde angezeigt wurden, damit sie nicht jedes Mal neu geladen werden.',
+      retention: 'Höchstens 30 Bilder; was 30 Tage nicht angezeigt wurde, fliegt raus.',
     },
     {
       key: 'sdg.app',

@@ -29,7 +29,7 @@ Handy oder mit einer Lobby, in der jede Person ihr eigenes Gerät benutzt.
 | Bedienung wie iOS: Wisch zurück, Sheets nach unten wegziehen, schwebende Tab-Leiste aus Glas | fertig |
 | Pegel als Glas des eigenen Getränks, das beim Kippen echt schwappt und überläuft | fertig |
 | Eigenes SVG-Icon-Set statt Emojis, Monogramm-Avatare | fertig |
-| Eigenes Profilbild im Einwegkamera-Look (bleibt lokal) | fertig |
+| Eigenes Profilbild im Einwegkamera-Look, für die ganze Runde sichtbar | fertig |
 | Haptik über die Taptic Engine, wenn die App nativ läuft | fertig |
 | QR-Code zum Beitreten, Abend-Rückblick als teilbares Bild | fertig |
 | Einwegkamera: 27 Bilder je Abend, sichtbar erst am nächsten Morgen | fertig |
@@ -176,11 +176,12 @@ Für Spiele mit eigener Mechanik siehe [`docs/SPIEL-HINZUFUEGEN.md`](docs/SPIEL-
 
 ## Datenschutz in einem Satz
 
-Name, Alter, Gewicht, Größe, ein hinterlegtes Profilbild und das komplette Trink-Log liegen
-ausschließlich im `localStorage` des Geräts; die Fotos des Abends liegen daneben im
+Name, Alter, Gewicht, Größe, das Original des Profilbilds und das komplette Trink-Log
+liegen ausschließlich im `localStorage` des Geräts; die Fotos des Abends liegen daneben im
 Dateisystem der App. In eine Lobby gehen nur Spitzname, Avatarfarbe, das Symbol des
-Getränks, die Rolle „fährt heute" und die grobe Pegel-**Zone** — nie ein Promillewert und
-nie ein Bild. Gesundheitsdaten verlassen das Gerät nie; deshalb rechnet jedes Gerät seine
+Getränks, die Rolle „fährt heute", die grobe Pegel-**Zone** und — wer eines hat — die
+Kennung einer 128-Pixel-Kopie des Profilbilds, die einmal unter `avatars/` liegt. Nie ein
+Promillewert. Gesundheitsdaten verlassen das Gerät nie; deshalb rechnet jedes Gerät seine
 eigene Schluckzahl selbst aus.
 
 ## Disclaimer

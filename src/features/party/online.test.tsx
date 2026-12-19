@@ -9,6 +9,8 @@ import { findDrink } from '../../engine/drinks';
 import { makeDrinkEvent } from '../../engine/sips';
 import { useApp } from '../../store/app';
 import { loadGame } from '../../games/registry';
+import { photoHash, useAvatar } from '../../store/avatar';
+import { fetchAvatar, resetAvatarMemory } from './avatars';
 
 /**
  * Die Online-Lobby gegen eine Datenbank im Arbeitsspeicher.
@@ -27,7 +29,9 @@ const cancelDisconnect = vi.fn(() => Promise.resolve());
 /** onDisconnect-Anweisungen und `set`-Aufrufe in Reihenfolge: „remove <pfad>", „set <pfad>". */
 const disconnectOps: string[] = [];
 const writes: string[] = [];
+const reads: string[] = [];
 let connected = true;
+let offlineAvatars = false;
 let rejectHeartbeat = false;
 let rejectRemoval = false;
 let beforeSubscribe: ((path: string) => void) | undefined;
@@ -79,7 +83,11 @@ vi.mock('firebase/database', () => ({
     }
     return { path };
   },
-  get: async (r: { path: string }) => snap(r.path),
+  get: async (r: { path: string }) => {
+    reads.push(r.path);
+    return snap(r.path);
+  },
+  serverTimestamp: () => Date.now(),
   set: async (r: { path: string }, value: unknown) => {
     writes.push(r.path);
     disconnectOps.push(`set ${r.path}`);
@@ -88,6 +96,11 @@ vi.mock('firebase/database', () => ({
   },
   update: async (r: { path: string }, patch: Record<string, unknown>) => {
     writes.push(r.path);
+    if (r.path.startsWith('avatars/')) {
+      if (offlineAvatars) throw new Error('network unavailable');
+      // Wie die Rules: ändern darf man nur, was es gibt.
+      if (getAt(r.path) === null) throw new Error('PERMISSION_DENIED: Permission denied');
+    }
     if (rejectHeartbeat && 'zone' in patch) throw new Error('Verbindung unterbrochen');
     if (rejectRemoval && Object.keys(patch).some((key) => key.startsWith('players/'))) {
       throw new Error('network unavailable');
@@ -193,6 +206,11 @@ beforeEach(() => {
   cancelDisconnect.mockClear();
   disconnectOps.length = 0;
   writes.length = 0;
+  reads.length = 0;
+  offlineAvatars = false;
+  useAvatar.setState({ current: null, pendingClear: [] });
+  resetAvatarMemory();
+  localStorage.removeItem('sdg.avatar-cache');
   connected = true;
   rejectHeartbeat = false;
   rejectRemoval = false;
@@ -349,12 +367,10 @@ describe('Online-Lobby: unvollständige Spielereinträge', () => {
 describe('Online-Lobby: nach längerer Funkstille', () => {
   it('zeigt den Hinweis nach längerer Abwesenheit und tritt erst nach einem Tipp auf den gemerkten Code wieder bei', async () => {
     lobby({ h1: spieler('h1', 'Host', START - 120_000, START) }, 'h1');
-    usePlayer.setState({ profile: { ...defaultProfile(), name: 'Ich', sharePhoto: true, photo: 'FOTO' } });
+    usePlayer.setState({ profile: { ...defaultProfile(), name: 'Ich', photo: 'FOTO' } });
     const player = `lobbies/ABCDEF/players/${ICH}`;
-    const avatar = `lobbies/ABCDEF/avatars/${ICH}`;
     await beitreten('ABCDEF', lobbyScreen);
     expect(disconnectOps).toContain(`update ${player}`);
-    expect(disconnectOps).toContain(`remove ${avatar}`);
     writes.length = 0;
     disconnectOps.length = 0;
 
@@ -363,7 +379,6 @@ describe('Online-Lobby: nach längerer Funkstille', () => {
     await act(async () => {
       setAt('lobbies/ABCDEF/players/h1/lastSeen', Date.now());
       setAt(player, null);
-      setAt(avatar, null);
       notify();
       document.dispatchEvent(new Event('visibilitychange'));
     });
@@ -374,7 +389,7 @@ describe('Online-Lobby: nach längerer Funkstille', () => {
     expect(notice).toHaveTextContent('Du warst eine Weile weg und bist nicht mehr in der Runde.');
     expect(notice).toHaveClass('notice', 'notice--neutral');
     expect(screen.queryByRole('alert')).toBeNull();
-    expect(disconnectOps).toEqual([`cancel ${player}`, `cancel ${avatar}`]);
+    expect(disconnectOps).toEqual([`cancel ${player}`]);
 
     await act(async () => vi.advanceTimersByTime(60_000));
     expect(writes).toEqual([]);
@@ -455,13 +470,12 @@ describe('Online-Lobby: Spieler entfernen', () => {
   it('zeigt den Rauswurf-Hinweis auch bei offenem Trink-Sheet und bleibt ohne Lobby-Code draußen', async () => {
     lobby({ h1: spieler('h1', 'Host', START - 120_000, START) }, 'h1');
     usePlayer.setState({
-      profile: { ...defaultProfile(), name: 'Ich', sharePhoto: true, photo: 'FOTO' },
+      profile: { ...defaultProfile(), name: 'Ich', photo: 'FOTO' },
       preloadAskedAt: null,
     });
     await beitreten('ABCDEF', lobbyScreen);
     expect(screen.getByRole('dialog', { name: 'Schon was getrunken?' })).toBeInTheDocument();
     expect(disconnectOps).toContain(`update ${playerPath(ICH)}`);
-    expect(disconnectOps).toContain(`remove ${avatarPath(ICH)}`);
     vi.setSystemTime(START + 130_000);
     await act(async () => {
       setAt('lobbies/ABCDEF/players/h1/lastSeen', Date.now());
@@ -489,7 +503,7 @@ describe('Online-Lobby: Spieler entfernen', () => {
     expect(screen.queryByRole('dialog', { name: 'Schon was getrunken?' })).toBeNull();
     expect(useApp.getState().lastLobbyCode).toBeNull();
     expect(screen.queryByRole('button', { name: 'Zurück in Lobby ABCDEF' })).toBeNull();
-    expect(disconnectOps).toEqual([`cancel ${playerPath(ICH)}`, `cancel ${avatarPath(ICH)}`]);
+    expect(disconnectOps).toEqual([`cancel ${playerPath(ICH)}`]);
     for (let i = 0; i < 3; i++) {
       await act(async () => vi.advanceTimersByTime(20_000));
       expect(getAt(playerPath(ICH))).toBeNull();
@@ -823,83 +837,186 @@ describe('Online-Lobby: Codes', () => {
 
 const FOTO = 'data:image/jpeg;base64,ORIGINAL';
 const KOPIE = `${FOTO}-KOPIE`;
-const mitFoto = (sharePhoto: boolean) =>
-  usePlayer.setState({ profile: { ...defaultProfile(), name: 'Ich', photo: FOTO, sharePhoto } });
+const mitFoto = (photo: string = FOTO) =>
+  usePlayer.setState({ profile: { ...defaultProfile(), name: 'Ich', photo } });
+const ohneFoto = () => usePlayer.setState({ profile: { ...defaultProfile(), name: 'Ich' } });
+const avatarNodes = () => Object.entries((getAt('avatars') ?? {}) as Record<string, Record<string, unknown>>);
 
-describe('Online-Lobby: Profilbilder', () => {
-  it('zeigt das freigegebene Bild eines Mitspielers', async () => {
-    lobby({ h1: spieler('h1', 'Host', START - 120_000, START) }, 'h1');
-    setAt('lobbies/ABCDEF/avatars/h1', 'data:image/jpeg;base64,H1');
+describe('Online-Lobby: Profilbilder der anderen', () => {
+  it('zeigt das Bild eines Mitspielers über seine Kennung', async () => {
+    lobby({ h1: { ...spieler('h1', 'Host', START - 120_000, START), avatar: 'a_hosthosthosthost' } }, 'h1');
+    setAt('avatars/a_hosthosthosthost', { img: 'data:image/jpeg;base64,H1', key: 'geheim', at: 1, seen: 1 });
     await beitreten();
+    await act(async () => {});
     expect(api.players.find((p) => p.id === 'h1')?.photo).toBe('data:image/jpeg;base64,H1');
+    expect(reads.filter((r) => r.startsWith('avatars/'))).toEqual(['avatars/a_hosthosthosthost/img']);
   });
 
-  it('teilt ohne Zustimmung nichts', async () => {
-    mitFoto(false);
+  it('lädt jedes fremde Bild nur einmal und hebt es auf dem Gerät auf', async () => {
+    lobby({ h1: { ...spieler('h1', 'Host', START - 120_000, START), avatar: 'a_hosthosthosthost' } }, 'h1');
+    setAt('avatars/a_hosthosthosthost', { img: 'data:image/jpeg;base64,H1', key: 'geheim', at: 1, seen: 1 });
+    await beitreten();
+    await act(async () => {});
+    await act(async () => {
+      setAt('lobbies/ABCDEF/players/h1/lastSeen', START + 1);
+      notify();
+    });
+    expect(reads.filter((r) => r.startsWith('avatars/'))).toHaveLength(1);
+
+    // Ein Neustart der App vergisst den Arbeitsspeicher, nicht das Bild.
+    resetAvatarMemory();
+    await expect(fetchAvatar('a_hosthosthosthost')).resolves.toBe('data:image/jpeg;base64,H1');
+    expect(reads.filter((r) => r.startsWith('avatars/'))).toHaveLength(1);
+  });
+
+  it('zeigt nach dem Entfernen beim Besitzer wieder die Initialen', async () => {
+    lobby({ h1: { ...spieler('h1', 'Host', START - 120_000, START), avatar: 'a_hosthosthosthost' } }, 'h1');
+    setAt('avatars/a_hosthosthosthost', { key: 'geheim', at: 1, seen: 1 });
+    await beitreten();
+    await act(async () => {});
+    expect(api.players.find((p) => p.id === 'h1')?.photo).toBeUndefined();
+  });
+
+  it('zeigt Bilder älterer App-Stände weiter aus der Lobby', async () => {
+    lobby({ h1: spieler('h1', 'Host', START - 120_000, START) }, 'h1');
+    setAt('lobbies/ABCDEF/avatars/h1', 'data:image/jpeg;base64,ALT');
+    await beitreten();
+    expect(api.players.find((p) => p.id === 'h1')?.photo).toBe('data:image/jpeg;base64,ALT');
+  });
+});
+
+describe('Online-Lobby: eigenes Profilbild', () => {
+  it('lädt das Bild ohne Nachfrage einmal hoch und trägt in der Runde nur die Kennung ein', async () => {
+    mitFoto();
     lobby({ h1: spieler('h1', 'Host', START - 120_000, START) }, 'h1');
     await beitreten();
     await act(async () => {});
+    const nodes = avatarNodes();
+    expect(nodes).toHaveLength(1);
+    const [id, node] = nodes[0];
+    expect(id).toMatch(/^a_[a-z0-9]{16}$/);
+    expect(node).toMatchObject({ img: KOPIE, at: START, seen: START });
+    expect(String(node.key)).toHaveLength(32);
+    expect(getAt(`lobbies/ABCDEF/players/${ICH}/avatar`)).toBe(id);
+    // Nichts mehr direkt in der Lobby und keine Löschung beim Abbruch.
     expect(getAt(`lobbies/ABCDEF/avatars/${ICH}`)).toBeNull();
+    expect(disconnectOps.filter((o) => !o.startsWith('set ')).some((o) => o.includes('avatars'))).toBe(false);
+    // Das eigene Gerät zeigt weiter das Original.
     expect(api.players.find((p) => p.id === ICH)?.photo).toBe(FOTO);
   });
 
-  it('teilt mit Zustimmung nur die Kopie und meldet vorher die Löschung an', async () => {
-    mitFoto(true);
+  it('lädt beim nächsten Beitritt nichts neu hoch und nennt die Kennung sofort', async () => {
+    mitFoto();
     lobby({ h1: spieler('h1', 'Host', START - 120_000, START) }, 'h1');
     await beitreten();
     await act(async () => {});
-    expect(getAt(`lobbies/ABCDEF/avatars/${ICH}`)).toBe(KOPIE);
-    const loeschen = disconnectOps.indexOf(`remove lobbies/ABCDEF/avatars/${ICH}`);
-    const schreiben = disconnectOps.indexOf(`set lobbies/ABCDEF/avatars/${ICH}`);
-    expect(loeschen).toBeGreaterThanOrEqual(0);
-    expect(loeschen).toBeLessThan(schreiben);
-  });
-
-  it('nimmt das Bild beim Ausschalten sofort heraus', async () => {
-    mitFoto(true);
-    lobby({ h1: spieler('h1', 'Host', START - 120_000, START) }, 'h1');
-    await beitreten();
-    await act(async () => {});
-    await act(async () => mitFoto(false));
-    expect(getAt(`lobbies/ABCDEF/avatars/${ICH}`)).toBeNull();
-    expect(disconnectOps).toContain(`cancel lobbies/ABCDEF/avatars/${ICH}`);
-  });
-
-  it('meldet nach dem Wiederverbinden Löschung und Offline neu an und schreibt das Bild neu', async () => {
-    mitFoto(true);
-    lobby({ h1: spieler('h1', 'Host', START - 120_000, START) }, 'h1');
-    await beitreten();
-    await act(async () => {});
-    const zaehle = (op: string) => disconnectOps.filter((o) => o === op).length;
-    const offline = `update lobbies/ABCDEF/players/${ICH}`;
-    const loeschen = `remove lobbies/ABCDEF/avatars/${ICH}`;
-    expect([zaehle(offline), zaehle(loeschen)]).toEqual([1, 1]);
-
-    // Verbindung weg: der Server führt die Anweisung aus und vergisst sie.
-    await act(async () => {
-      connected = false;
-      setAt(`lobbies/ABCDEF/avatars/${ICH}`, null);
-      notify();
-    });
-    expect(api.connection).toBe('offline');
-    await act(async () => {
-      connected = true;
-      notify();
-    });
-    expect([zaehle(offline), zaehle(loeschen)]).toEqual([2, 2]);
-    expect(getAt(`lobbies/ABCDEF/avatars/${ICH}`)).toBe(KOPIE);
-  });
-
-  it('nimmt beim Verlassen Eintrag und Bild heraus', async () => {
-    mitFoto(true);
-    lobby({ h1: spieler('h1', 'Host', START - 120_000, START) }, 'h1');
-    await beitreten();
-    await act(async () => {});
+    const [id] = avatarNodes()[0];
     act(() => api.leave());
+    lobby({ h2: spieler('h2', 'Zweite', START - 120_000, START) }, 'h2', 'GHJKLM');
+    writes.length = 0;
+    await act(async () => {
+      await api.joinOnline('GHJKLM');
+    });
+    expect(getAt(`lobbies/GHJKLM/players/${ICH}/avatar`)).toBe(id);
     await act(async () => {});
-    expect(getAt(`lobbies/ABCDEF/players/${ICH}`)).toBeNull();
-    expect(getAt(`lobbies/ABCDEF/avatars/${ICH}`)).toBeNull();
-    expect(disconnectOps).toContain(`cancel lobbies/ABCDEF/avatars/${ICH}`);
+    expect(avatarNodes()).toHaveLength(1);
+    expect(writes.filter((w) => w.startsWith('avatars/'))).toEqual([]);
+  });
+
+  it('ersetzt ein geändertes Bild und leert die alte Kopie', async () => {
+    mitFoto();
+    lobby({ h1: spieler('h1', 'Host', START - 120_000, START) }, 'h1');
+    await beitreten();
+    await act(async () => {});
+    const [alt] = avatarNodes()[0];
+    await act(async () => mitFoto('data:image/jpeg;base64,NEU'));
+    await act(async () => {});
+    const neu = getAt(`lobbies/ABCDEF/players/${ICH}/avatar`) as string;
+    expect(neu).not.toBe(alt);
+    expect(getAt(`avatars/${neu}/img`)).toBe('data:image/jpeg;base64,NEU-KOPIE');
+    expect(getAt(`avatars/${alt}/img`)).toBeNull();
+    expect(String(getAt(`avatars/${alt}/p`))).toMatch(new RegExp(`^${getAt(`avatars/${alt}/key`)}\\.`));
+    expect(useAvatar.getState().pendingClear).toEqual([]);
+  });
+
+  it('nimmt ein entferntes Bild aus Runde und Datenbank', async () => {
+    mitFoto();
+    lobby({ h1: spieler('h1', 'Host', START - 120_000, START) }, 'h1');
+    await beitreten();
+    await act(async () => {});
+    const [id] = avatarNodes()[0];
+    await act(async () => ohneFoto());
+    await act(async () => {});
+    expect(getAt(`avatars/${id}/img`)).toBeNull();
+    expect(getAt(`lobbies/ABCDEF/players/${ICH}/avatar`)).toBeNull();
+    expect(useAvatar.getState().current).toBeNull();
+  });
+
+  it('löscht die Kopie sofort, auch ohne Lobby', async () => {
+    const id = 'a_meinbildmeinbild';
+    setAt(`avatars/${id}`, { img: KOPIE, key: 'k'.repeat(32), at: 1, seen: 1 });
+    useAvatar.setState({ current: { id, key: 'k'.repeat(32), hash: photoHash(FOTO), seenAt: START }, pendingClear: [] });
+    mitFoto();
+    render(<PartyProvider><Probe /></PartyProvider>);
+    await act(async () => {});
+    expect(writes).toEqual([]);
+    await act(async () => ohneFoto());
+    await act(async () => {});
+    expect(getAt(`avatars/${id}/img`)).toBeNull();
+    expect(useAvatar.getState()).toMatchObject({ current: null, pendingClear: [] });
+  });
+
+  it('merkt eine Löschung ohne Netz vor und holt sie nach', async () => {
+    const id = 'a_meinbildmeinbild';
+    setAt(`avatars/${id}`, { img: KOPIE, key: 'k'.repeat(32), at: 1, seen: 1 });
+    useAvatar.setState({ current: { id, key: 'k'.repeat(32), hash: photoHash(FOTO), seenAt: START }, pendingClear: [] });
+    mitFoto();
+    offlineAvatars = true;
+    render(<PartyProvider><Probe /></PartyProvider>);
+    await act(async () => ohneFoto());
+    await act(async () => {});
+    expect(getAt(`avatars/${id}/img`)).toBe(KOPIE);
+    expect(useAvatar.getState().pendingClear).toEqual([{ id, key: 'k'.repeat(32) }]);
+
+    offlineAvatars = false;
+    lobby({ h1: spieler('h1', 'Host', START - 120_000, START) }, 'h1');
+    await act(async () => {
+      await api.joinOnline('ABCDEF');
+    });
+    await act(async () => {});
+    expect(getAt(`avatars/${id}/img`)).toBeNull();
+    expect(useAvatar.getState().pendingClear).toEqual([]);
+  });
+
+  it('lädt ein vom Aufräumer gelöschtes Bild neu hoch', async () => {
+    const alt = 'a_abgelaufenabgel';
+    useAvatar.setState({
+      current: { id: alt, key: 'k'.repeat(32), hash: photoHash(FOTO), seenAt: START - 100 * 86_400_000 },
+      pendingClear: [],
+    });
+    mitFoto();
+    lobby({ h1: spieler('h1', 'Host', START - 120_000, START) }, 'h1');
+    await beitreten();
+    await act(async () => {});
+    const neu = getAt(`lobbies/ABCDEF/players/${ICH}/avatar`) as string;
+    expect(neu).not.toBe(alt);
+    expect(getAt(`avatars/${neu}/img`)).toBe(KOPIE);
+  });
+
+  it('meldet ein länger ungenutztes Bild als weiter benutzt', async () => {
+    const id = 'a_meinbildmeinbild';
+    setAt(`avatars/${id}`, { img: KOPIE, key: 'k'.repeat(32), at: 1, seen: 1 });
+    useAvatar.setState({
+      current: { id, key: 'k'.repeat(32), hash: photoHash(FOTO), seenAt: START - 2 * 86_400_000 },
+      pendingClear: [],
+    });
+    mitFoto();
+    lobby({ h1: spieler('h1', 'Host', START - 120_000, START) }, 'h1');
+    await beitreten();
+    await act(async () => {});
+    expect(getAt(`avatars/${id}/seen`)).toBe(START);
+    expect(getAt(`avatars/${id}/img`)).toBe(KOPIE);
+    expect(avatarNodes()).toHaveLength(1);
   });
 });
 

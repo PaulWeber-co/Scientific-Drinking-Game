@@ -15,10 +15,35 @@ lobbies/
     meta/     { code, host, status, gameId, startedBy, startedAt,
                 createdAt, updatedAt, expiresAt }
     players/  { <geräteId>: { id, name, color, drinkIcon, driver, zone,
-                              joinedAt, lastSeen, online } }
+                              joinedAt, lastSeen, online, avatar } }
     game/     { id, startedAt, state: "<JSON-String>" }
     inbox/    { <pushId>: { by, at, action: "<JSON-String>" } }
+avatars/
+  a_<16 Zeichen>/ { img: "data:image/jpeg;base64,…", key, at, seen, p }
 ```
+
+## Profilbilder
+
+Ein Profilbild liegt **einmal** unter `avatars/<id>`, nicht in jeder Lobby. In der Runde
+steht nur die Kennung (`players/<gerät>/avatar`); jedes andere Gerät lädt das Bild ein
+einziges Mal und hebt es auf (`sdg.avatar-cache`, höchstens 30 Bilder). Die Kopie ist
+128 × 128 Pixel groß, gemessen 4–10 KB je Motiv, höchstens 16.000 Zeichen.
+
+Ohne Konten gibt es keinen Besitzer. Den ersetzt ein Zufallsschlüssel `key`, den nur das
+hochladende Gerät kennt:
+
+- Lesen darf jeder nur `img` – und nur, wer die zufällige Kennung (rund 80 Bit) aus einer
+  gemeinsamen Runde kennt. `key` liest niemand.
+- Anlegen geht nur einmal. Überschreiben, Leeren oder Löschen verlangt einen Nachweis
+  `p = key + "." + …`, der sich bei jedem Schreiben ändern muss. Ein alter Nachweis reicht
+  nicht, um später unbemerkt mitzuschreiben – die Rules vergleichen gegen den gespeicherten
+  Stand, und `newData` enthält den alten Nachweis unverändert.
+- Ersetzt oder entfernt jemand sein Bild, leert das Gerät die alte Kopie sofort (`img`
+  wird gelöscht). Ganz entfernt der stündliche Aufräumer Einträge, deren `seen` 90 Tage
+  zurückliegt; das Gerät meldet `seen` höchstens einmal am Tag, wenn es in einer Runde ist.
+
+Ältere App-Stände schreiben ihr Bild noch nach `lobbies/<code>/avatars/<gerät>`. Die Rule
+dafür bleibt, und neue Stände lesen es weiter, bis keine alten mehr unterwegs sind.
 
 `startedBy` trägt die Spieleinladung: wechselt `status` auf `playing`, bekommen alle
 anderen Geräte ein „X hat gestartet – mitspielen?" statt selbst suchen zu müssen.
@@ -72,7 +97,10 @@ Die Realtime Database kennt kein TTL. Deshalb:
 - Wer eine Lobby verlässt, nimmt seinen Eintrag mit. Geht die letzte aktive Person, wird
   die ganze Lobby gelöscht.
 
-Lobbys, die niemand verlässt (App einfach zugemacht), bleiben damit dauerhaft in der
+Profilbilder räumt derselbe stündliche Job auf (`removeStaleAvatars` in
+`functions/index.js`, Index `avatars/.indexOn: seen`).
+
+Lobbys, die niemand verlässt (App einfach zugemacht), bleiben ohne den Job dauerhaft in der
 Datenbank. Wirklich leer wird sie nur mit einem [Cloud-Function-Cronjob][cf] auf
 `expiresAt` (Blaze-Tarif) oder einem geplanten Skript mit Admin-Zugang – der Admin-Zugang
 umgeht die Rules und darf auch abgelaufene Lobbys löschen. Dafür lohnt ein Index:

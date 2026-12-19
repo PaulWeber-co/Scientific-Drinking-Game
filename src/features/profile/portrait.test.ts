@@ -5,8 +5,8 @@ import { SHARE_MAX, squareCrop } from './portrait';
 describe('Kopie für Mitspieler', () => {
   it('hat dieselbe Grenze wie die Security Rules', () => {
     const rules = JSON.parse(readFileSync('database.rules.json', 'utf8'));
-    const avatar: string = rules.rules.lobbies.$code.avatars.$playerId['.validate'];
-    expect(avatar).toContain(`newData.val().length <= ${SHARE_MAX} `);
+    const avatar: string = rules.rules.avatars.$avatarId.img['.validate'];
+    expect(avatar).toMatch(new RegExp(`newData\\.val\\(\\)\\.length <= ${SHARE_MAX}($|\\s)`));
   });
 });
 
