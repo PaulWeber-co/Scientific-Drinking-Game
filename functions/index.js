@@ -39,8 +39,38 @@ async function removeStaleAvatars(db, now) {
   return Object.keys(gone).length;
 }
 
+/** So viele Alben räumt ein Lauf höchstens ab; der Rest kommt eine Stunde später. */
+const ALBUMS_PER_RUN = 50;
+
+/**
+ * Löscht gemeinsame Alben, deren `albumMeta/<id>/expiresAt` vorbei ist –
+ * also spätestens eine Woche nach dem Abend. Erst die Bilder, dann der
+ * Eintrag in `albumMeta`: Bricht der Lauf mittendrin ab, findet der
+ * nächste das Album wieder. Ohne `albumMeta` lässt sich in ein Album nichts
+ * mehr schreiben (siehe Regeln), es kann also nicht nachwachsen.
+ */
+async function removeExpiredAlbums(db, now) {
+  const snap = await db
+    .ref('albumMeta')
+    .orderByChild('expiresAt')
+    .endAt(now)
+    .limitToFirst(ALBUMS_PER_RUN)
+    .get();
+  const ids = [];
+  snap.forEach((album) => {
+    ids.push(album.key);
+  });
+  for (const id of ids) {
+    // Einzeln: ein Album kann ein paar MB groß sein.
+    await db.ref(`albums/${id}`).remove();
+    await db.ref(`albumMeta/${id}`).remove();
+  }
+  return ids.length;
+}
+
 exports.removeExpiredLobbies = removeExpiredLobbies;
 exports.removeStaleAvatars = removeStaleAvatars;
+exports.removeExpiredAlbums = removeExpiredAlbums;
 
 exports.cleanupLobbies = onSchedule(
   { schedule: 'every 60 minutes', region: 'europe-west1' },
@@ -49,5 +79,6 @@ exports.cleanupLobbies = onSchedule(
     const now = Date.now();
     await removeExpiredLobbies(db, now);
     await removeStaleAvatars(db, now);
+    await removeExpiredAlbums(db, now);
   },
 );

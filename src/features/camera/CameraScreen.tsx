@@ -3,11 +3,14 @@ import { Icon } from '../../components/icons';
 import { haptic } from '../../lib/haptics';
 import { plural } from '../../lib/format';
 import { uid } from '../../lib/id';
-import { rollDevelopAt, useFilm } from '../../store/film';
+import { rollDevelopAt, shareFiles, useFilm, type PhotoShare } from '../../store/film';
 import { usePlayer } from '../../store/player';
-import { developFrame } from './develop';
+import { developFrame, type DevelopedFrame } from './develop';
 import { photoFormat } from './filmLook';
-import { savePhoto } from './photoStore';
+import { deletePhotos, savePhoto } from './photoStore';
+import { usePartyOptional } from '../party/PartyContext';
+import { newOwnerToken, newPhotoId } from '../album/ids';
+import { flushUploads } from '../album/server';
 import { scheduleDevelopNotice } from './notify';
 import { useFilmStatus } from './useFilmStatus';
 import { useViewfinder } from './useViewfinder';
@@ -43,6 +46,8 @@ export default function CameraScreen() {
   const { mineLeft, remaining, developAfterH } = useFilmStatus();
   const beginNight = usePlayer((s) => s.beginNight);
   const addPhoto = useFilm((s) => s.addPhoto);
+  // In einer Online-Runde geht jedes Bild auch ins gemeinsame Album.
+  const albumId = usePartyOptional()?.albumId ?? null;
   const [busy, setBusy] = useState(false);
   const [blitz, setBlitz] = useState(false);
   const [captureError, setCaptureError] = useState<string | null>(null);
@@ -60,25 +65,27 @@ export default function CameraScreen() {
     setCaptureError(null);
     haptic('heavy');
     try {
-      let blob: Blob | null;
+      let shot: DevelopedFrame | null;
       try {
         await setTorch(true);
         await new Promise((r) => setTimeout(r, FLASH_LEAD_MS));
-        blob = await developFrame(video, video.videoWidth, video.videoHeight);
+        shot = await developFrame(video, video.videoWidth, video.videoHeight, Date.now(), !!albumId);
       } finally {
         // Auch ein fehlgeschlagenes Auslesen des Videobilds muss die
         // Taschenlampe wieder ausschalten.
         await setTorch(false);
       }
-      if (!blob) throw new Error('Kein Kamerabild');
+      if (!shot) throw new Error('Kein Kamerabild');
       const name = `${uid('f_')}.jpg`;
-      await savePhoto(name, blob);
+      await savePhoto(name, shot.local);
+      const share = albumId && shot.share ? await keepForAlbum(name, albumId, shot.share) : undefined;
       // Ein Foto ist Aktivität: liegt der Abend lange zurück, wird er erst
       // abgeschlossen, und dieses Bild eröffnet den neuen.
       beginNight();
       const developsAt = rollDevelopAt(useFilm.getState().photos, developAfterH);
-      addPhoto(name, developsAt);
+      addPhoto(name, developsAt, share);
       void scheduleDevelopNotice(developsAt);
+      if (share) flushUploads().catch(() => {});
       haptic('success');
     } catch {
       setCaptureError('Das Foto konnte nicht aufgenommen oder gespeichert werden. Bitte versuch es noch einmal.');
@@ -86,7 +93,7 @@ export default function CameraScreen() {
       setBlitz(false);
       setBusy(false);
     }
-  }, [videoRef, busy, mineLeft, setTorch, addPhoto, beginNight, developAfterH]);
+  }, [videoRef, busy, mineLeft, setTorch, addPhoto, beginNight, developAfterH, albumId]);
 
   return (
     <div className="viewfinder" ref={swipeRef}>
@@ -137,7 +144,7 @@ export default function CameraScreen() {
           {captureError && <div className="notice notice--red" role="alert">{captureError}</div>}
           <p className="viewfinder__hint">
             {mineLeft > 0
-              ? `Noch ${mineLeft} ${plural(mineLeft, 'Bild', 'Bilder')} für dich. Wie es geworden ist, siehst du morgen.`
+              ? `Noch ${mineLeft} ${plural(mineLeft, 'Bild', 'Bilder')} für dich. Wie es geworden ist, ${albumId ? 'seht ihr morgen im gemeinsamen Album' : 'siehst du morgen'}.`
               : 'Dein Anteil am Film ist verbraucht.'}
           </p>
           {canWide && (
@@ -191,6 +198,26 @@ export default function CameraScreen() {
       )}
     </div>
   );
+}
+
+/**
+ * Legt die Fassung fürs gemeinsame Album neben das Bild. Gelingt das nicht,
+ * bleibt das Bild eben nur auf diesem Gerät – das Foto selbst ist sicher.
+ */
+async function keepForAlbum(
+  name: string,
+  albumId: string,
+  frame: NonNullable<DevelopedFrame['share']>,
+): Promise<PhotoShare | undefined> {
+  const files = shareFiles(name);
+  try {
+    await savePhoto(files.full, frame.full);
+    await savePhoto(files.thumb, frame.thumb);
+  } catch {
+    await deletePhotos(Object.values(files));
+    return undefined;
+  }
+  return { album: albumId, ph: newPhotoId(), token: newOwnerToken(), state: 'queued', q: frame.score };
 }
 
 /**

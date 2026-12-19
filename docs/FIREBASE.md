@@ -15,11 +15,20 @@ lobbies/
     meta/     { code, host, status, gameId, startedBy, startedAt,
                 createdAt, updatedAt, expiresAt }
     players/  { <geräteId>: { id, name, color, drinkIcon, driver, zone,
-                              joinedAt, lastSeen, online, avatar } }
+                              joinedAt, lastSeen, online, avatar, pub } }
     game/     { id, startedAt, state: "<JSON-String>" }
     inbox/    { <pushId>: { by, at, action: "<JSON-String>" } }
+    keys/     { <geräteId>: { p, r, w } }      ← Album-Schlüssel, je Gerät verpackt
 avatars/
   a_<16 Zeichen>/ { img: "data:image/jpeg;base64,…", key, at, seen, p }
+albumMeta/
+  al_<16 Zeichen>/ { createdAt, expiresAt, kc }
+albums/
+  al_<16 Zeichen>/
+    i/ { ph_<16>: { at, d, m } }   ← Index: Zeiten im Klartext, m verschlüsselt
+    t/ { ph_<16>: "<verschlüsselt>" }   ← Vorschaubild
+    f/ { ph_<16>: "<verschlüsselt>" }   ← Bild
+    o/ { ph_<16>: "<Löschmarke>" }     ← nicht lesbar
 ```
 
 ## Profilbilder
@@ -44,6 +53,46 @@ hochladende Gerät kennt:
 
 Ältere App-Stände schreiben ihr Bild noch nach `lobbies/<code>/avatars/<gerät>`. Die Rule
 dafür bleibt, und neue Stände lesen es weiter, bis keine alten mehr unterwegs sind.
+
+## Gemeinsames Album
+
+Fotografiert jemand in einer Online-Lobby mit der Einwegkamera, landet eine Kopie des Bilds
+im gemeinsamen Album der Runde. Am nächsten Morgen (Entwicklungszeit, Standard 9 Uhr) sieht
+jedes Gerät alle Bilder, gebündelt nach Person, und kann einzelne oder mehrere sichern.
+
+**Ende-zu-Ende verschlüsselt.** Der Host würfelt beim ersten Verbinden einen Album-Schlüssel
+(AES-256-GCM) und die Kennung `meta/album`. Jedes Gerät legt einmal ein Schlüsselpaar
+(ECDH P-256) an und veröffentlicht nur den öffentlichen Teil als `players/<gerät>/pub`. Wer
+den Album-Schlüssel hat, verpackt ihn für jedes andere Gerät einzeln (ECDH + HKDF + AES-GCM)
+nach `keys/<gerät>`; `r` sagt, für welchen öffentlichen Schlüssel. In der Datenbank liegt
+der Album-Schlüssel also nie im Klartext – auch Google und wir sehen nur Zeichensalat.
+`albumMeta/<id>/kc` ist ein verschlüsseltes Prüfmuster: Damit erkennt ein Gerät, ob ein
+ausgepackter Schlüssel zum Album passt, bevor es damit hochlädt.
+
+Jedes verschlüsselte Stück ist per AAD an Album, Art (`m`/`t`/`f`) und Bild gebunden; ein
+Vertauschen von Bild und Vorschau oder ein Umkopieren in ein anderes Album scheitert beim
+Entschlüsseln. Im Klartext stehen nur Aufnahme- (`at`) und Entwicklungszeit (`d`), damit die
+App ohne Schlüsselprüfung sortieren und „entwickelt um …" anzeigen kann.
+
+**Größe und Verkehr.** Hochgeladen wird *nicht* das lokale Bild mit Filmkorn: Korn ist
+Rauschen und kostet beim JPEG 20–60 % mehr. Hoch geht die gleiche Aufnahme ohne Korn
+(1080 × 1620, JPEG 0,8, gemessen 100–350 KB, hart begrenzt auf 1,1 MB) plus ein Vorschaubild
+(320 Pixel kurze Kante, 13–45 KB). Das Korn kommt beim Sichern auf dem Gerät wieder drauf.
+Base64 macht daraus rund ein Drittel mehr. Die Albumansicht lädt erst nur die Vorschauen
+(z. B. 54 Bilder ≈ 2 MB) und ein großes Bild erst beim Öffnen oder Sichern.
+
+Ein Film hat 27 Bilder **für die ganze Runde** (jedes Gerät bekommt seinen Anteil), bis zu
+40 Rollen sind möglich. Typisch sind 27–54 Bilder je Abend, also 10–25 MB je Album.
+
+**Bild zurücknehmen.** Beim Hochladen legt das Gerät unter `o/<bild>` eine zufällige
+Löschmarke ab, die niemand lesen kann. Löschen von `i`, `t` und `f` geht nur, wenn im selben
+Schreibvorgang `x/<bild>` mit genau dieser Marke gesetzt wird.
+
+**Rules in Kürze.** `albumMeta/<id>` wird einmal angelegt (`expiresAt` höchstens 8 Tage
+voraus) und ist danach unveränderlich. In `albums/<id>` darf nur neu geschrieben werden,
+solange `albumMeta/<id>/expiresAt` in der Zukunft liegt; Bild höchstens 1,6 Mio., Vorschau
+150.000 Zeichen. Lesen kann man den Index `i` nur mit der Album-Kennung, `t`/`f` nur einzeln
+mit Bildkennung. `meta/album` in der Lobby ist write-once.
 
 `startedBy` trägt die Spieleinladung: wechselt `status` auf `playing`, bekommen alle
 anderen Geräte ein „X hat gestartet – mitspielen?" statt selbst suchen zu müssen.
@@ -98,7 +147,10 @@ Die Realtime Database kennt kein TTL. Deshalb:
   die ganze Lobby gelöscht.
 
 Profilbilder räumt derselbe stündliche Job auf (`removeStaleAvatars` in
-`functions/index.js`, Index `avatars/.indexOn: seen`).
+`functions/index.js`, Index `avatars/.indexOn: seen`), ebenso gemeinsame Alben
+(`removeExpiredAlbums`, Index `albumMeta/.indexOn: expiresAt`): 7 Tage nach dem Anlegen
+sind Bilder und Eintrag weg, höchstens 50 Alben je Lauf. Auf dem Gerät vergisst
+`sdg.albums` abgelaufene Alben von selbst.
 
 Lobbys, die niemand verlässt (App einfach zugemacht), bleiben ohne den Job dauerhaft in der
 Datenbank. Wirklich leer wird sie nur mit einem [Cloud-Function-Cronjob][cf] auf
@@ -145,3 +197,10 @@ Client bräuchte dann zusätzlich den Web-API-Key in `src/lib/firebase.ts`.
 Spark (kostenlos) deckt 100 gleichzeitige Verbindungen, 1 GB Speicher und 10 GB Download
 pro Monat ab. Eine Lobby mit 16 Spielern belegt 16 Verbindungen — es können also rund sechs
 Partys gleichzeitig laufen. Der Spielzustand liegt im Bereich weniger Kilobyte pro Lobby.
+
+Das gemeinsame Album ist der große Posten: 10–25 MB je Abend, eine Woche lang. Liest jedes
+von acht Geräten alle Vorschauen und sichert alles, sind das grob 100–200 MB Download je
+Party. Weil der Aufräum-Job ohnehin Blaze braucht, wird nach Verbrauch abgerechnet; die
+Realtime Database ist dabei pro GB Speicher deutlich teurer als Cloud Storage. Wächst die
+Nutzung stark, lohnt der Umzug der Bilddaten (`t`, `f`) nach Cloud Storage – Verschlüsselung
+und Schlüsselverteilung bleiben gleich.

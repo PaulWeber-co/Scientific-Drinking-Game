@@ -33,6 +33,7 @@ Handy oder mit einer Lobby, in der jede Person ihr eigenes Gerät benutzt.
 | Haptik über die Taptic Engine, wenn die App nativ läuft | fertig |
 | QR-Code zum Beitreten, Abend-Rückblick als teilbares Bild | fertig |
 | Einwegkamera: 27 Bilder je Abend, sichtbar erst am nächsten Morgen | fertig |
+| Gemeinsames Album der Runde: Ende-zu-Ende verschlüsselt, Best-of, nach Person sortiert, einzeln oder gesammelt sichern, nach 7 Tagen gelöscht | fertig |
 | Rolle „Ich fahre heute" mit Wasserzähler | fertig |
 | Eigene Karten pro Spiel, anonyme Gruppen-Pegelanzeige | fertig |
 | Spieleinladung: startet jemand, fragt die App „mitspielen?" | fertig |
@@ -182,7 +183,9 @@ Dateisystem der App. In eine Lobby gehen nur Spitzname, Avatarfarbe, das Symbol 
 Getränks, die Rolle „fährt heute", die grobe Pegel-**Zone** und — wer eines hat — die
 Kennung einer 128-Pixel-Kopie des Profilbilds, die einmal unter `avatars/` liegt. Nie ein
 Promillewert. Gesundheitsdaten verlassen das Gerät nie; deshalb rechnet jedes Gerät seine
-eigene Schluckzahl selbst aus.
+eigene Schluckzahl selbst aus. Fotos, die in einer Online-Lobby entstehen, gehen
+Ende-zu-Ende verschlüsselt ins gemeinsame Album der Runde und werden nach 7 Tagen gelöscht
+(Details in [docs/FIREBASE.md](docs/FIREBASE.md)).
 
 ## Disclaimer
 

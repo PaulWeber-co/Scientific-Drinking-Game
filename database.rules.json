@@ -22,6 +22,7 @@
           "createdAt": { ".validate": "newData.isNumber()" },
           "updatedAt": { ".validate": "newData.isNumber()" },
           "expiresAt": { ".validate": "newData.isNumber() && newData.val() <= now + 43200000" },
+          "album": { ".validate": "newData.isString() && newData.val().matches(/^al_[a-z0-9]{16}$/) && (!data.exists() || newData.val() === data.val())" },
           "film": {
             ".validate": "newData.hasChildren(['rolls', 'developAfterH'])",
             "rolls": { ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 40" },
@@ -46,6 +47,17 @@
             "zone": { ".validate": "newData.isString() && newData.val().length <= 12" },
             "shots": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 2000" },
             "avatar": { ".validate": "newData.isString() && newData.val().matches(/^a_[a-z0-9]{16,32}$/)" },
+            "pub": { ".validate": "newData.isString() && newData.val().length >= 80 && newData.val().length <= 100" },
+            "$other": { ".validate": false }
+          }
+        },
+
+        "keys": {
+          "$playerId": {
+            ".validate": "newData.hasChildren(['p', 'r', 'w'])",
+            "p": { ".validate": "newData.isString() && newData.val().length >= 80 && newData.val().length <= 100" },
+            "r": { ".validate": "newData.isString() && newData.val().length <= 16" },
+            "w": { ".validate": "newData.isString() && newData.val().length <= 120" },
             "$other": { ".validate": false }
           }
         },
@@ -95,6 +107,63 @@
         "at": { ".validate": "newData.isNumber() && newData.val() <= now && (!data.exists() || newData.val() === data.val())" },
         "seen": { ".validate": "newData.isNumber() && newData.val() <= now" },
         "p": { ".validate": "newData.isString() && newData.val().length <= 100" },
+        "$other": { ".validate": false }
+      }
+    },
+
+    "albumMeta": {
+      ".indexOn": ["expiresAt"],
+
+      "$albumId": {
+        ".read": "$albumId.matches(/^al_[a-z0-9]{16}$/)",
+        ".write": "$albumId.matches(/^al_[a-z0-9]{16}$/) && !data.exists()",
+        ".validate": "newData.hasChildren(['createdAt', 'expiresAt', 'kc'])",
+        "createdAt": { ".validate": "newData.isNumber() && newData.val() <= now" },
+        "expiresAt": { ".validate": "newData.isNumber() && newData.val() > now && newData.val() <= now + 691200000" },
+        "kc": { ".validate": "newData.isString() && newData.val().length <= 200" },
+        "$other": { ".validate": false }
+      }
+    },
+
+    "albums": {
+      "$albumId": {
+        "i": {
+          ".read": "$albumId.matches(/^al_[a-z0-9]{16}$/)",
+          "$photoId": {
+            ".write": "$photoId.matches(/^ph_[a-z0-9]{16}$/) && ((!data.exists() && root.child('albumMeta').child($albumId).child('expiresAt').val() > now) || (data.exists() && !newData.exists() && newData.parent().parent().child('x').child($photoId).val() === data.parent().parent().child('o').child($photoId).val()))",
+            ".validate": "newData.hasChildren(['at', 'd', 'm']) && newData.parent().parent().child('o').child($photoId).exists()",
+            "at": { ".validate": "newData.isNumber() && newData.val() <= now + 86400000" },
+            "d": { ".validate": "newData.isNumber() && newData.val() <= now + 259200000" },
+            "m": { ".validate": "newData.isString() && newData.val().length <= 2000" },
+            "$other": { ".validate": false }
+          }
+        },
+        "t": {
+          "$photoId": {
+            ".read": "$albumId.matches(/^al_[a-z0-9]{16}$/) && $photoId.matches(/^ph_[a-z0-9]{16}$/)",
+            ".write": "$photoId.matches(/^ph_[a-z0-9]{16}$/) && ((!data.exists() && root.child('albumMeta').child($albumId).child('expiresAt').val() > now) || (data.exists() && !newData.exists() && newData.parent().parent().child('x').child($photoId).val() === data.parent().parent().child('o').child($photoId).val()))",
+            ".validate": "newData.isString() && newData.val().length <= 150000 && newData.parent().parent().child('i').child($photoId).exists()"
+          }
+        },
+        "f": {
+          "$photoId": {
+            ".read": "$albumId.matches(/^al_[a-z0-9]{16}$/) && $photoId.matches(/^ph_[a-z0-9]{16}$/)",
+            ".write": "$photoId.matches(/^ph_[a-z0-9]{16}$/) && ((!data.exists() && root.child('albumMeta').child($albumId).child('expiresAt').val() > now) || (data.exists() && !newData.exists() && newData.parent().parent().child('x').child($photoId).val() === data.parent().parent().child('o').child($photoId).val()))",
+            ".validate": "newData.isString() && newData.val().length <= 1600000 && newData.parent().parent().child('i').child($photoId).exists()"
+          }
+        },
+        "o": {
+          "$photoId": {
+            ".write": "$photoId.matches(/^ph_[a-z0-9]{16}$/) && !data.exists() && root.child('albumMeta').child($albumId).child('expiresAt').val() > now",
+            ".validate": "newData.isString() && newData.val().length >= 20 && newData.val().length <= 64 && newData.parent().parent().child('i').child($photoId).exists()"
+          }
+        },
+        "x": {
+          "$photoId": {
+            ".write": "!data.exists() && newData.exists() && newData.val() === data.parent().parent().child('o').child($photoId).val()",
+            ".validate": "newData.isString()"
+          }
+        },
         "$other": { ".validate": false }
       }
     }

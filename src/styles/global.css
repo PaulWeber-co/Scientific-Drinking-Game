@@ -2915,3 +2915,34 @@ body:has(.native-tabbar-anchor) .updatebar {
 .album-viewer {
   touch-action: pan-y pinch-zoom;
 }
+
+/* Karte eines gemeinsamen Albums im Album-Tab. Die Tüte links ist das
+   Labor-Kraftpapier aus dem Album selbst. */
+.salbum-karte {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  width: 100%;
+  text-align: left;
+  color: inherit;
+  border: 0;
+}
+.salbum-karte__tuete {
+  flex: 0 0 auto;
+  width: 46px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border-radius: 3px;
+  background: var(--kraft);
+  color: var(--kraft-ink);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+  rotate: -4deg;
+}
+.salbum-karte__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}

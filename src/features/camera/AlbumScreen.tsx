@@ -14,6 +14,8 @@ import { sweepOrphans } from './sweep';
 import { NightReview } from '../bac/NightReview';
 import { usePlayer } from '../../store/player';
 import { shareFile } from '../../lib/shareFile';
+import { SharedAlbums } from '../album/SharedAlbums';
+import { readable, useAlbums } from '../../store/albums';
 
 /**
  * Das Album des Abends.
@@ -25,6 +27,8 @@ import { shareFile } from '../../lib/shareFile';
 export function AlbumScreen() {
   const nav = useNavigate();
   const photos = useFilm((s) => s.photos);
+  // Mit einem gemeinsamen Album ist der Tab nicht leer, auch ohne eigene Bilder.
+  const hasShared = useAlbums((s) => s.albums.some((a) => readable(a)));
   const nights = useNights((s) => s.nights);
   const { remaining, mineLeft, running } = useFilmStatus();
   const [open, setOpen] = useState<Photo | null>(null);
@@ -102,7 +106,9 @@ export function AlbumScreen() {
           </section>
         )}
 
-        {!photos.length && (
+        <SharedAlbums />
+
+        {!photos.length && !hasShared && (
           <section className="album-empty stack-6">
             <div className="photoframe photoframe--latent album-empty__print" aria-hidden="true" />
             <div className="stack-3">

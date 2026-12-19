@@ -7,6 +7,7 @@ import { LobbyScreen } from '../features/lobby/LobbyScreen';
 import { PegelScreen } from '../features/bac/PegelScreen';
 import { AlbumScreen } from '../features/camera/AlbumScreen';
 import CameraScreen from '../features/camera/CameraScreen';
+import { SharedAlbumScreen } from '../features/album/SharedAlbumScreen';
 import { ProfileScreen } from '../features/settings/ProfileScreen';
 import { PartyScreen } from '../features/party/PartyScreen';
 import { Impressum } from '../legal/Impressum';
@@ -42,6 +43,7 @@ export function Router() {
         <Route path="/onboarding" element={<Onboarding />} />
         <Route path="/spiel" element={<PartyScreen />} />
         <Route path="/kamera" element={<CameraScreen />} />
+        <Route path="/album/geteilt/:id" element={<SharedAlbumScreen />} />
         <Route path="/impressum" element={<Impressum />} />
         <Route path="/datenschutz" element={<Datenschutz />} />
       </Route>

@@ -34,6 +34,8 @@ import { bacZone, estimateBac } from '../../engine/bac';
 import { findDrink } from '../../engine/drinks';
 import { makeDrinkEvent } from '../../engine/sips';
 import { knownAvatarId, retireIfReplaced, syncOwnAvatar, useAvatarImages } from './avatars';
+import { useAlbumKeys } from '../album/useAlbumKeys';
+import type { WrappedKey } from '../album/crypto';
 import type { BacZone, DrinkEvent, Profile } from '../../engine/types';
 import type { GameAction, GameActionInput, GamePlayer } from '../../games/types';
 import { getLoadedGame, loadGame } from '../../games/registry';
@@ -64,6 +66,8 @@ interface RemotePlayer {
   shots?: number;
   /** Kennung des Profilbilds unter `avatars/` – das Bild selbst liegt nicht in der Lobby. */
   avatar?: string;
+  /** Öffentlicher Schlüssel des Geräts – für die Weitergabe des Album-Schlüssels. */
+  pub?: string;
 }
 
 interface LobbySnapshot {
@@ -77,6 +81,8 @@ interface LobbySnapshot {
     startedAt?: number;
     /** Einstellungen des gemeinsamen Films – nur Zahlen, nie ein Bild. */
     film?: { rolls: number; developAfterH: number };
+    /** Kennung des gemeinsamen Albums – siehe `features/album`. */
+    album?: string;
     createdAt: number;
     updatedAt?: number;
     expiresAt: number;
@@ -88,6 +94,8 @@ interface LobbySnapshot {
    * damit gemischte Runden niemanden verlieren.
    */
   avatars?: Record<string, string>;
+  /** Verpackte Album-Schlüssel je Gerät – nur der Empfänger kann sie öffnen. */
+  keys?: Record<string, WrappedKey>;
   /** Der Spielstand liegt als JSON-String in der Datenbank – siehe encodeState(). */
   /** `build`: Fingerabdruck der Spiellogik des Hosts. Fehlt bei älteren Ständen. */
   game?: { id: string; startedAt: number; state: string; build?: string };
@@ -107,6 +115,7 @@ interface InboxMsg {
 }
 
 const KICK_WINDOW_MS = 120_000;
+const NO_PLAYERS: Record<string, RemotePlayer> = {};
 
 export interface PartyValue {
   mode: PartyMode;
@@ -126,6 +135,11 @@ export interface PartyValue {
   startedAt: number;
   /** Film-Einstellungen der Runde; `null`, solange niemand etwas gesetzt hat. */
   film: { rolls: number; developAfterH: number } | null;
+  /**
+   * Das gemeinsame Album dieser Runde – nur online und erst, wenn es angelegt
+   * ist. Fotos, die jetzt entstehen, gehen verschlüsselt dorthin.
+   */
+  albumId: string | null;
   /**
    * Der Host spielt mit anderer Spiellogik als dieses Handy. Dann kann der
    * Spielstand Felder haben, die dieser Stand nicht kennt – die Runde zeigt
@@ -552,6 +566,18 @@ export function PartyProvider({ children }: { children: ReactNode }) {
       aktiv = false;
     };
   }, [mode, code, connection, listed, myId, lobbyRef, myPhoto, listedAvatar]);
+
+  // Gemeinsames Album: Kennung in der Lobby, Schlüssel nur auf den Geräten.
+  useAlbumKeys({
+    active: mode === 'online' && !!code && connection === 'online' && listed,
+    code,
+    myId,
+    isHost,
+    albumId: snapshot?.meta?.album,
+    players: snapshot?.players ?? NO_PLAYERS,
+    keys: snapshot?.keys,
+  });
+  const albumId = mode === 'online' ? (snapshot?.meta?.album ?? null) : null;
 
   // Wer die Runde verlässt, bekommt die Einladung dazu nur noch als Leiste.
   const roundTag = gameId ? `${gameId}-${startedAt}` : null;
@@ -1054,6 +1080,7 @@ export function PartyProvider({ children }: { children: ReactNode }) {
     startedBy,
     startedAt,
     film,
+    albumId,
     otherBuild,
     createOnline,
     joinOnline,

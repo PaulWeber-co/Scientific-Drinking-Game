@@ -91,6 +91,26 @@ export function applyFilmLook(
   }
 }
 
+/**
+ * Nur das Korn – für Bilder, die ohne verschickt wurden.
+ *
+ * Fürs gemeinsame Album gehen die Bilder OHNE Korn auf die Reise: Rauschen
+ * ist für JPEG das Teuerste überhaupt und machte jedes Bild bis zu sechzig
+ * Prozent größer. Wer ein Bild speichert, bekommt das Korn hier zurück.
+ */
+export function addGrain(
+  data: Uint8ClampedArray,
+  grain: number = DISPOSABLE.grain,
+  rng: () => number = Math.random,
+): void {
+  for (let i = 0; i < data.length; i += 4) {
+    const noise = (rng() - 0.5) * 2 * grain;
+    data[i] = clamp(data[i] + noise);
+    data[i + 1] = clamp(data[i + 1] + noise);
+    data[i + 2] = clamp(data[i + 2] + noise);
+  }
+}
+
 function clamp(v: number): number {
   return v < 0 ? 0 : v > 255 ? 255 : v;
 }

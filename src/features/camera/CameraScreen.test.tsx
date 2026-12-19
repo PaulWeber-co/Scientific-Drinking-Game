@@ -8,7 +8,7 @@ import CameraScreen from './CameraScreen';
 
 const { setTorch, developFrame, savePhoto } = vi.hoisted(() => ({
   setTorch: vi.fn(async (_on: boolean) => {}),
-  developFrame: vi.fn<() => Promise<Blob | null>>(),
+  developFrame: vi.fn<() => Promise<{ local: Blob } | null>>(),
   savePhoto: vi.fn<() => Promise<void>>(),
 }));
 vi.mock('./useViewfinder', () => ({
@@ -20,14 +20,14 @@ vi.mock('./useFilmStatus', () => ({
   useFilmStatus: () => ({ mineLeft: 27, remaining: 27, developAfterH: 4 }),
 }));
 vi.mock('./develop', () => ({ developFrame }));
-vi.mock('./photoStore', () => ({ savePhoto }));
+vi.mock('./photoStore', () => ({ savePhoto, deletePhotos: vi.fn(async () => {}) }));
 vi.mock('./notify', () => ({ scheduleDevelopNotice: vi.fn() }));
 vi.mock('../../lib/haptics', () => ({ haptic: vi.fn() }));
 
 beforeEach(() => {
   vi.useFakeTimers();
   vi.clearAllMocks();
-  developFrame.mockResolvedValue(new Blob(['photo'], { type: 'image/jpeg' }));
+  developFrame.mockResolvedValue({ local: new Blob(['photo'], { type: 'image/jpeg' }) });
   savePhoto.mockResolvedValue(undefined);
   useFilm.setState({ mine: 0, rolls: 1, usedHigh: 0, photos: [] });
   useNights.setState({ nights: [], current: [] });

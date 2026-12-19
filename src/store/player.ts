@@ -7,6 +7,7 @@ import { estimateBac, nightPeak, soberAt } from '../engine/bac';
 import { makeDrinkEvent } from '../engine/sips';
 import { useNights } from './nights';
 import { useFilm } from './film';
+import { useAlbums } from './albums';
 import { useCustomCards } from './cards';
 import { useSeen } from './seen';
 import { colorFor } from '../components/ui/Avatar';
@@ -180,6 +181,7 @@ export const usePlayer = create<PlayerState>()(
       resetAll: () => {
         useNights.getState().clearAll();
         useFilm.getState().clearAll();
+        useAlbums.getState().clearAll();
         // „Alles" heißt auch die eigenen Karten und das Kartengedächtnis –
         // der Knopf verspricht, alle lokalen Daten zu löschen.
         useCustomCards.setState({ byGame: {} });

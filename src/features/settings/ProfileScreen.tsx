@@ -289,7 +289,8 @@ export function ProfileScreen() {
             hast – über eine Firebase Realtime Database ({new URL(DATABASE_URL).host}, Region
             Europa). Eine Lobby ist spätestens 9 Stunden, nachdem alle sie verlassen haben,
             gelöscht. Dein Profilbild bleibt dort, bis du es entfernst oder es 90 Tage in keiner
-            Runde mehr war.
+            Runde mehr war. Fotos mit der Einwegkamera landen nur dann im gemeinsamen Album, wenn
+            du in einer Online-Lobby bist – Ende-zu-Ende verschlüsselt und nach 7 Tagen gelöscht.
           </div>
           <div className="notice notice--neutral">
             <strong>Disclaimer.</strong> Alle Werte sind Schätzungen nach der Widmark-Formel mit

@@ -3,6 +3,7 @@ import { Router } from './Router';
 import { PartyProvider } from '../features/party/PartyContext';
 import { ErrorBoundary } from './ErrorBoundary';
 import { NightTracker } from '../features/bac/NightTracker';
+import { AlbumSync } from '../features/album/AlbumSync';
 
 /**
  * HashRouter statt BrowserRouter: GitHub Pages liefert nur statische Dateien
@@ -15,6 +16,7 @@ export function App() {
       <HashRouter>
         <PartyProvider>
           <NightTracker />
+          <AlbumSync />
           <Router />
         </PartyProvider>
       </HashRouter>

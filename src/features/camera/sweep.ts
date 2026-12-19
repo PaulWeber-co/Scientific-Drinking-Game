@@ -1,5 +1,5 @@
 import { useNights } from '../../store/nights';
-import { useFilm } from '../../store/film';
+import { shareFiles, useFilm } from '../../store/film';
 import { deletePhotos } from './photoStore';
 
 /**
@@ -24,7 +24,10 @@ export async function sweepOrphans(): Promise<void> {
   const verwaist = photos.filter((p) => p.nightId !== null && !bekannt.has(p.nightId));
   if (!verwaist.length) return;
 
-  await deletePhotos(verwaist.map((p) => p.file));
+  await deletePhotos(verwaist.flatMap((p) => [
+    p.file,
+    ...(p.share?.state === 'queued' ? Object.values(shareFiles(p.file)) : []),
+  ]));
   const weg = new Set(verwaist.map((p) => p.id));
   useFilm.setState({ photos: useFilm.getState().photos.filter((p) => !weg.has(p.id)) });
 }

@@ -115,7 +115,7 @@ export const LEGAL: LegalConfig = {
     {
       label: 'Online-Lobby (nur wenn du eine startest oder beitrittst)',
       provider: 'Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland',
-      data: 'Spitzname, Avatarfarbe, Getränke-Symbol, Rolle „fährt heute", grobe Pegel-Zone (nüchtern/aufwärmen/sweet spot/grenzbereich), Zeitstempel, zufälliger Gerätecode, Lobby-Code, Spielstand des laufenden Spiels sowie die IP-Adresse der Verbindung. Wenn du ein Profilbild hinterlegt hast: eine verkleinerte Kopie davon (128 × 128 Pixel) mit einer zufälligen Kennung',
+      data: 'Spitzname, Avatarfarbe, Getränke-Symbol, Rolle „fährt heute", grobe Pegel-Zone (nüchtern/aufwärmen/sweet spot/grenzbereich), Zeitstempel, zufälliger Gerätecode, Lobby-Code, Spielstand des laufenden Spiels sowie die IP-Adresse der Verbindung. Wenn du ein Profilbild hinterlegt hast: eine verkleinerte Kopie davon (128 × 128 Pixel) mit einer zufälligen Kennung. Für das gemeinsame Album zusätzlich: der öffentliche Teil eines zufälligen Geräteschlüssels, die Kennung des Albums und je Mitspieler eine verschlüsselte Kopie des Album-Schlüssels, die nur dessen Gerät öffnen kann',
       purpose:
         'Damit mehrere Geräte dieselbe Runde sehen und deine Mitspieler dich an deinem Bild erkennen. Das Profilbild liegt einmal in der Datenbank statt in jeder Lobby neu, damit es nicht bei jeder Runde erneut hochgeladen werden muss. Ohne Lobby wird zu Google keine Verbindung aufgebaut – mit einer Ausnahme: Entfernst oder ersetzt du ein schon geteiltes Profilbild, verbindet sich die App sofort, um die alte Kopie zu löschen.',
       legalBasis:
@@ -126,6 +126,21 @@ export const LEGAL: LegalConfig = {
       privacyUrl: 'https://firebase.google.com/support/privacy',
       thirdCountry:
         'Die Daten liegen in der EU. Ein Zugriff durch Google LLC (USA) im Rahmen von Support und Wartung ist nicht ausgeschlossen; Google ist nach dem EU-U.S. Data Privacy Framework zertifiziert, ergänzend gelten die Standardvertragsklauseln.',
+    },
+    {
+      label: 'Gemeinsames Album (nur Bilder, die du in einer Online-Lobby mit der Einwegkamera machst)',
+      provider: 'Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland',
+      data: 'Je Bild: eine verkleinerte Fassung (höchstens 1080 × 1620 Pixel, meist 100–350 KB), ein Vorschaubild (320 Pixel kurze Kante) und die Angaben, wer es gemacht hat (Spitzname, Avatarfarbe, Kennung des Profilbilds) – alles Ende-zu-Ende verschlüsselt (AES-256-GCM). Den Schlüssel haben nur die Geräte der Runde; Google und wir sehen nur verschlüsselte Zeichen. Unverschlüsselt sind lediglich Aufnahme- und Entwicklungszeitpunkt, die Größe der Daten, eine zufällige Kennung je Bild sowie die IP-Adresse der Verbindung',
+      purpose:
+        'Damit alle aus der Runde am nächsten Morgen sehen und sichern können, was in der Nacht fotografiert wurde – gebündelt nach Person. Die Bilder werden nur von den Geräten derselben Runde geladen und erst nach dem Entwickeln angezeigt.',
+      legalBasis:
+        'Art. 6 Abs. 1 lit. b DSGVO – Durchführung der von dir angeforderten Funktion. Wer in einer Online-Lobby fotografiert, teilt die Bilder mit dieser Runde; ohne Lobby bleibt jedes Bild ausschließlich auf deinem Gerät. Fotografiere nur Menschen, die damit einverstanden sind.',
+      region: 'Firebase Realtime Database, Region europe-west1 (Belgien)',
+      retention:
+        'Ein Album wird 7 Tage nach seiner Entstehung automatisch gelöscht (spätestens eine Stunde danach, samt aller Bilder). Eigene Bilder kannst du vorher jederzeit aus dem gemeinsamen Album nehmen. Was andere schon auf ihr Gerät gesichert haben, liegt dann bei ihnen.',
+      privacyUrl: 'https://firebase.google.com/support/privacy',
+      thirdCountry:
+        'Die Daten liegen in der EU und sind Ende-zu-Ende verschlüsselt. Ein Zugriff durch Google LLC (USA) im Rahmen von Support und Wartung ist nicht ausgeschlossen, kann aber keine Bildinhalte offenlegen; Google ist nach dem EU-U.S. Data Privacy Framework zertifiziert, ergänzend gelten die Standardvertragsklauseln.',
     },
   ],
 
@@ -170,9 +185,17 @@ export const LEGAL: LegalConfig = {
       key: 'sdg.film',
       label: 'Einwegkamera und Album',
       content:
-        'Nur die Angaben ZU den Bildern: Aufnahmezeit, Entwicklungszeitpunkt, Dateiname und der Abend, zu dem sie gehören. Die Bilder selbst liegen als Dateien im Speicher der App und werden weder hochgeladen noch ausgewertet.',
+        'Nur die Angaben ZU den Bildern: Aufnahmezeit, Entwicklungszeitpunkt, Dateiname, der Abend, zu dem sie gehören, und – bei Bildern aus einer Online-Lobby – Kennung und Status der Kopie im gemeinsamen Album. Die Bilder selbst liegen als Dateien im Speicher der App. Ohne Lobby werden sie weder hochgeladen noch ausgewertet; in einer Lobby misst die App vor dem Hochladen nur Schärfe und Belichtung, um ein „Best-of" vorzuschlagen.',
       retention:
         'Bilder verschwinden mit ihrem Abend – gelöscht, verdrängt oder über „Alles zurücksetzen".',
+    },
+    {
+      key: 'sdg.albums',
+      label: 'Gemeinsame Alben',
+      content:
+        'Ein zufälliges Schlüsselpaar dieses Geräts (damit dir die Runde den Album-Schlüssel verschlüsselt geben kann), die Kennungen und Schlüssel der Alben, an denen du beteiligt warst, und welches Album-Design du gewählt hast.',
+      retention:
+        'Ein Album wird vergessen, sobald es abgelaufen ist (nach 7 Tagen), oder nach einem Tag, wenn sein Schlüssel nie ankam. Das Schlüsselpaar bleibt, bis du die Browserdaten löschst.',
     },
     {
       key: 'sdg.cards',

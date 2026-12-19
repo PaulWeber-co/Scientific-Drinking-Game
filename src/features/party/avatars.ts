@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { get, ref, serverTimestamp, set, update } from 'firebase/database';
 import { getDb, withTimeout } from '../../lib/firebase';
+import { randomString } from '../../lib/id';
 import { makeShareCopy } from '../profile/portrait';
 import { photoHash, useAvatar, type SharedAvatar } from '../../store/avatar';
 
@@ -18,12 +19,6 @@ import { photoHash, useAvatar, type SharedAvatar } from '../../store/avatar';
  */
 
 export const AVATAR_ID_RE = /^a_[a-z0-9]{16,32}$/;
-
-const ALPHABET = 'abcdefghijklmnopqrstuvwxyz0123456789';
-function randomString(length: number): string {
-  const bytes = crypto.getRandomValues(new Uint8Array(length));
-  return Array.from(bytes, (b) => ALPHABET[b % ALPHABET.length]).join('');
-}
 
 /** Rund 80 Bit Zufall: nicht zu erraten, nur über eine gemeinsame Runde zu erfahren. */
 export const newAvatarId = () => `a_${randomString(16)}`;
