@@ -1,11 +1,16 @@
 /* ==========================================================================
-   Gemeinsames Album – drei Entwürfe
-   Grundsatz wie überall: Papier ist Papier, Farbe sitzt im Bild. Was die
-   Entwürfe trennt, ist der Ort, an dem die Abzüge liegen: Labortüte,
-   Dunkelkammer, Korkwand.
+   Gemeinsames Album – als Film
+   Die Einwegkamera belichtet, das Labor entwickelt, der Leuchttisch zeigt.
+   Drei Lichter tragen die Seite: Rotlicht (noch im Labor), Leuchttisch
+   (entwickelt) und das warme Papier der Abzüge.
    ========================================================================== */
 
 .salbum {
+  --film: #0e0b0a;
+  --film-negativ: #a9582a;
+  --kante: #ff9b3d;
+  --loch-licht: #fff1d6;
+  --fettstift: #e3342b;
   padding-bottom: calc(var(--safe-bottom) + 110px);
 }
 
@@ -15,11 +20,27 @@
   padding-top: var(--s-2);
 }
 .salbum__datum {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   font-size: var(--t-footnote);
   font-weight: 650;
   letter-spacing: 2px;
   text-transform: uppercase;
   color: var(--label-2);
+}
+.salbum__stand {
+  padding: 3px 9px 2px;
+  border-radius: var(--r-full);
+  font: 700 10px/1.4 ui-monospace, 'SF Mono', Menlo, monospace;
+  letter-spacing: 2px;
+  color: var(--brand-ink);
+  background: var(--brand);
+}
+.salbum__stand--labor {
+  color: #ffd9d2;
+  background: #8f140b;
+  box-shadow: 0 0 12px rgba(255, 50, 30, 0.45);
 }
 .salbum__titel {
   font-family: var(--font-display);
@@ -28,7 +49,7 @@
   line-height: 1;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  margin: 6px 0 8px;
+  margin: 8px 0 8px;
 }
 .salbum__zahlen {
   color: var(--label-2);
@@ -38,23 +59,6 @@
   margin-top: 6px;
   font-size: var(--t-caption);
   color: var(--label-3);
-}
-.salbum--umschlag .salbum__titel {
-  color: var(--kraft);
-}
-.salbum--dunkelkammer .salbum__titel {
-  color: #ff5a46;
-  text-shadow: 0 0 22px rgba(255, 60, 40, 0.55);
-}
-.salbum--pinnwand .salbum__titel {
-  font-family: var(--font-marker);
-  text-transform: none;
-  font-size: 46px;
-  transform: rotate(-3deg);
-  color: var(--paper);
-}
-.salbum__entwurf {
-  text-align: center;
 }
 .salbum__alle {
   padding-top: var(--s-2);
@@ -71,7 +75,29 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding-top: var(--s-4);
+  padding-top: var(--s-2);
+}
+.salbum__zu .labor {
+  margin-bottom: var(--s-2);
+}
+.salbum__leer-dose {
+  width: 210px;
+  margin: var(--s-4) 0 var(--s-2);
+  rotate: -4deg;
+}
+.salbum__nachzuegler {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.salbum__punkt {
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff3b22;
+  box-shadow: 0 0 8px rgba(255, 50, 30, 0.9);
+  animation: glimmen 2.4s ease-in-out infinite;
 }
 
 /* ---------- Der Abzug im Album ---------- */
@@ -91,9 +117,6 @@
   aspect-ratio: 2 / 3;
   overflow: hidden;
   background: #201b1d;
-  color: rgba(23, 17, 10, 0.35);
-  font-family: var(--font-marker);
-  font-size: 40px;
 }
 .aprint__bild img {
   width: 100%;
@@ -149,30 +172,685 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.aprint--raster {
-  padding: 3px 3px 11px;
-}
-.aprint--raster .aprint__bild {
-  aspect-ratio: 1;
-}
 .aprint--nackt {
   padding: 0;
   background: none;
   box-shadow: none;
 }
-.aprint--polaroid {
-  padding: 7px 7px 4px;
+/* Jedes Bild entwickelt sich, sobald es geladen ist: erst blass, dann kommt es. */
+.aprint__bild img {
+  animation: entwickeln 1.2s ease-out both;
 }
-.aprint--polaroid .aprint__bild {
-  aspect-ratio: 1;
-  background: #e9e1d3;
-}
-.aprint--polaroid .aprint__text {
-  font-size: 14px;
-  padding: 7px 0 5px;
+@keyframes entwickeln {
+  from {
+    filter: brightness(2.2) saturate(0) contrast(0.45);
+  }
+  55% {
+    filter: brightness(1.3) saturate(0.5) contrast(0.8);
+  }
+  to {
+    filter: none;
+  }
 }
 
-/* ---------- Raster je Person ---------- */
+/* ---------- Die Filmdose ---------- */
+.dose {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 14px 16px rgba(0, 0, 0, 0.5));
+}
+.dose__marke {
+  font-family: var(--font-display);
+  font-size: 56px;
+  letter-spacing: 1px;
+}
+.dose__zahl {
+  font-family: var(--font-display);
+  font-size: 40px;
+}
+.dose__klein {
+  font: 700 10.5px ui-monospace, 'SF Mono', Menlo, monospace;
+  letter-spacing: 1.6px;
+}
+.dose--dreht .dose__dreh {
+  animation: dose-dreh 0.2s linear infinite;
+}
+@keyframes dose-dreh {
+  to {
+    transform: translateY(7px);
+  }
+}
+
+/* ---------- Im Labor: Rotlicht, Entwicklerbad, Laboruhr ---------- */
+.labor {
+  position: relative;
+  width: 100%;
+  height: 372px;
+  border-radius: 26px;
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(120% 75% at 50% 0%, #8a130a 0%, #3a0603 48%, #110101 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 120, 100, 0.14),
+    0 24px 60px rgba(0, 0, 0, 0.45);
+}
+.labor__licht {
+  position: absolute;
+  inset: -30% -20% 25%;
+  z-index: 0;
+  background: radial-gradient(closest-side at 50% 32%, rgba(255, 40, 18, 0.55), transparent 75%);
+  animation: glimmen 4.6s ease-in-out infinite;
+}
+/* Eine Dunkelkammerlampe atmet nicht gleichmäßig – ab und zu zuckt sie. */
+@keyframes glimmen {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  46% {
+    opacity: 0.74;
+  }
+  48% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 0.82;
+  }
+}
+.labor__lampe {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  translate: -50% 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.labor__kabel {
+  width: 2px;
+  height: 26px;
+  background: #2b0c08;
+}
+.labor__gehaeuse {
+  width: 96px;
+  height: 34px;
+  border-radius: 48px 48px 5px 5px / 34px 34px 5px 5px;
+  background: linear-gradient(180deg, #3a2722, #150c0a 70%);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.08);
+}
+.labor__glas {
+  width: 80px;
+  height: 9px;
+  margin-top: -1px;
+  border-radius: 0 0 6px 6px;
+  background: #ff3b22;
+  box-shadow:
+    0 0 20px 5px rgba(255, 55, 30, 0.85),
+    0 0 80px 26px rgba(255, 30, 10, 0.4);
+  animation: glimmen 4.6s ease-in-out infinite;
+}
+.labor__bad {
+  position: absolute;
+  left: 50%;
+  bottom: 86px;
+  translate: -50% 0;
+  z-index: 1;
+  width: min(84%, 330px);
+  height: 186px;
+  overflow: hidden;
+  border: 2px solid rgba(255, 190, 175, 0.2);
+  border-top: 0;
+  border-radius: 4px 4px 30px 30px / 4px 4px 24px 24px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.05), transparent 24%, transparent 72%, rgba(255, 255, 255, 0.07));
+}
+/* Der Rand oben: eine schmale Ellipse aus Glas. */
+.labor__bad::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -5px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 200, 190, 0.22);
+}
+.labor__dose {
+  position: absolute;
+  left: 9%;
+  width: 82%;
+  top: 34px;
+  animation: schaukeln 3.8s ease-in-out infinite;
+}
+@keyframes schaukeln {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1.8deg);
+  }
+  50% {
+    transform: translateY(7px) rotate(1.4deg);
+  }
+}
+.labor__fluessig {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 60%;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(190, 30, 14, 0.42), rgba(70, 6, 3, 0.88));
+  -webkit-backdrop-filter: blur(0.8px) saturate(1.25);
+  backdrop-filter: blur(0.8px) saturate(1.25);
+}
+.labor__welle {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% - 1px);
+  width: 200%;
+  height: 12px;
+  fill: rgba(190, 30, 14, 0.42);
+  animation: welle 3.4s linear infinite;
+}
+@keyframes welle {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.labor__blase {
+  position: absolute;
+  z-index: 2;
+  left: var(--x);
+  bottom: 10px;
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 214, 200, 0.75);
+  background: radial-gradient(circle at 34% 30%, rgba(255, 255, 255, 0.7), transparent 50%);
+  box-shadow: 0 0 6px rgba(255, 120, 100, 0.35);
+  opacity: 0;
+  animation: blubb var(--d) ease-in var(--t) infinite;
+}
+@keyframes blubb {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.6);
+  }
+  14% {
+    opacity: 0.9;
+  }
+  60% {
+    transform: translate(5px, -64px) scale(1);
+  }
+  86% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-3px, -102px) scale(1.15);
+  }
+}
+.labor__spiegel {
+  position: absolute;
+  z-index: 3;
+  top: 10px;
+  bottom: 16px;
+  left: 6%;
+  width: 6%;
+  border-radius: 40px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.02));
+  pointer-events: none;
+}
+.labor__uhr {
+  position: absolute;
+  left: 50%;
+  bottom: 20px;
+  translate: -50% 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 8px 20px 9px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #1d1210, #0a0505);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 90, 70, 0.2),
+    0 10px 22px rgba(0, 0, 0, 0.5);
+}
+.labor__uhrtitel {
+  font: 700 9px ui-monospace, 'SF Mono', Menlo, monospace;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(255, 125, 105, 0.65);
+}
+.labor__ziffern {
+  font: 700 28px/1 ui-monospace, 'SF Mono', Menlo, monospace;
+  letter-spacing: 2px;
+  font-variant-numeric: tabular-nums;
+  color: #ff3b2a;
+  text-shadow: 0 0 10px rgba(255, 50, 30, 0.85);
+}
+
+/* ---------- Abrollen: das Album geht auf ---------- */
+.fintro {
+  --lichtan: 3.2s;
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  overflow: hidden;
+  cursor: pointer;
+  color: #fff;
+  background: radial-gradient(ellipse 120% 70% at 50% 0%, #4c0b06, #160404 58%, #070202);
+  animation: fintro-weg 0.55s ease-in 5.05s both;
+}
+@keyframes fintro-weg {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+/* Erst wenn die Bilder da sind, läuft der Film los. */
+.fintro:not(.is-ready),
+.fintro:not(.is-ready) *:not(.fintro__warten),
+.fintro:not(.is-ready) *::before,
+.fintro:not(.is-ready) *::after {
+  animation-play-state: paused !important;
+}
+.fintro__warten {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 46%;
+  text-align: center;
+  font: 600 12px ui-monospace, 'SF Mono', Menlo, monospace;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(255, 140, 120, 0.8);
+  animation: glimmen 1.6s ease-in-out infinite;
+}
+
+/* Der Leuchttisch, der beim Lichtan aufgeht. */
+.fintro__tisch {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0;
+  background:
+    radial-gradient(ellipse 62% 46% at 50% 56%, rgba(255, 243, 220, 0.95) 0%, rgba(255, 222, 176, 0.5) 42%, transparent 72%),
+    radial-gradient(ellipse 120% 80% at 50% 50%, #2a1d14, #0f0a07 75%);
+  animation: einblenden 0.6s ease-out var(--lichtan) both;
+}
+@keyframes einblenden {
+  to {
+    opacity: 1;
+  }
+}
+.fintro__kopf {
+  position: absolute;
+  z-index: 4;
+  top: calc(var(--safe-top) + 22px);
+  left: 0;
+  right: 0;
+  text-align: center;
+  font: 600 11px ui-monospace, 'SF Mono', Menlo, monospace;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(255, 236, 214, 0.7);
+  opacity: 0;
+  animation: einblenden 0.5s ease-out calc(var(--lichtan) + 0.2s) both;
+}
+.fintro__kopf span {
+  color: var(--kante, #ff9b3d);
+}
+
+.fintro__rolle {
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--safe-top) + 11vh);
+  left: 50%;
+  width: min(80vw, 330px);
+  translate: -50% 0;
+  animation: dose-rein 0.62s cubic-bezier(0.2, 1.25, 0.35, 1) both;
+}
+@keyframes dose-rein {
+  from {
+    transform: translateY(-75vh) rotate(-10deg);
+  }
+}
+.fintro__dose {
+  position: relative;
+  z-index: 2;
+}
+/* Gedreht wird nur, solange der Film herauskommt. */
+.fintro .dose--dreht .dose__dreh {
+  animation: dose-dreh 0.2s linear 0.8s 11 both;
+}
+.fintro__fenster {
+  position: absolute;
+  z-index: 1;
+  top: 87%;
+  left: 50%;
+  width: 54%;
+  height: 100vh;
+  translate: -50% 0;
+  overflow: hidden;
+}
+.fintro__streifen {
+  animation:
+    abrollen 2.3s cubic-bezier(0.55, 0.05, 0.2, 1) 0.8s both,
+    film-hell 0.45s ease-out var(--lichtan) both;
+}
+@keyframes abrollen {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes film-hell {
+  to {
+    background-color: var(--film, #0e0b0a);
+  }
+}
+
+/* Das Rotlicht liegt über allem, bis das Licht angeht. */
+.fintro__rot {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(ellipse 130% 80% at 50% 0%, #ff5a3c 0%, #c4190b 46%, #4d0502 100%);
+  mix-blend-mode: multiply;
+  animation: ausblenden 0.35s ease-out var(--lichtan) both;
+}
+@keyframes ausblenden {
+  to {
+    opacity: 0;
+  }
+}
+.fintro__blitz {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: #fff8ec;
+  opacity: 0;
+  animation: blitz 0.6s ease-out var(--lichtan) both;
+}
+@keyframes blitz {
+  0% {
+    opacity: 0;
+  }
+  16% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.fintro__text {
+  position: absolute;
+  z-index: 4;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 90px 20px calc(var(--safe-bottom) + 76px);
+  text-align: center;
+  background: linear-gradient(180deg, transparent, rgba(16, 11, 8, 0.9) 48%);
+  opacity: 0;
+  animation: hochkommen 0.6s var(--ease-out) calc(var(--lichtan) + 0.4s) both;
+}
+@keyframes hochkommen {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.fintro__gross {
+  font-family: var(--font-display);
+  font-size: 50px;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--paper);
+}
+.fintro__klein {
+  margin-top: 8px;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.72);
+}
+.fintro__skip {
+  position: absolute;
+  z-index: 6;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--safe-bottom) + 28px);
+  text-align: center;
+  font-size: var(--t-footnote);
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* Der Streifen: Negative auf orangem Träger, Perforation an beiden Kanten. */
+.fstreifen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 12px 15% 14px;
+  background-color: var(--film-negativ, #a9582a);
+}
+.fstreifen::before,
+.fstreifen::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 6.5%;
+  background-color: #2a0603;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='22'%3E%3Crect x='0' y='6' width='10' height='11' rx='2.4'/%3E%3C/svg%3E") 0 0 / 100% 22px repeat-y;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='22'%3E%3Crect x='0' y='6' width='10' height='11' rx='2.4'/%3E%3C/svg%3E") 0 0 / 100% 22px repeat-y;
+  animation: loch-licht 0.5s ease-out var(--lichtan, 0s) both;
+}
+.fstreifen::before {
+  left: 4%;
+}
+.fstreifen::after {
+  right: 4%;
+}
+@keyframes loch-licht {
+  to {
+    background-color: var(--loch-licht, #fff1d6);
+  }
+}
+/* Der Anfang des Films: schmal zugeschnitten, hängt als Erstes heraus. */
+.fstreifen__lasche {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 78px;
+  background-color: inherit;
+  clip-path: polygon(0 0, 100% 0, 100% 18%, 64% 34%, 58% 100%, 4% 100%, 0 92%);
+}
+.fbild {
+  position: relative;
+}
+.fbild__bild {
+  position: relative;
+  display: block;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  background: #3a1d0f;
+}
+.fbild__bild img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: invert(1) contrast(0.85) brightness(1.05);
+  animation: positiv 0.55s ease-out calc(var(--lichtan) + var(--k) * 0.09s) both;
+}
+/* Die orange Maske eines Farbnegativs. */
+.fbild__bild::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #d77b30;
+  mix-blend-mode: multiply;
+  opacity: 0.78;
+  animation: ausblenden 0.55s ease-out calc(var(--lichtan) + var(--k) * 0.09s) both;
+}
+@keyframes positiv {
+  to {
+    filter: invert(0) contrast(1) brightness(1);
+  }
+}
+.fbild__nr,
+.fbild__rand {
+  position: absolute;
+  top: calc(100% + 2px);
+  font: 700 8.5px/1 ui-monospace, 'SF Mono', Menlo, monospace;
+  letter-spacing: 1.2px;
+  color: var(--kante, #ff9b3d);
+}
+.fbild__nr {
+  left: 0;
+}
+.fbild__nr::before {
+  content: '▸ ';
+}
+.fbild__rand {
+  right: 0;
+}
+
+/* ---------- Leuchttisch: das Beste vom Abend ---------- */
+.leucht__kopf {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-3);
+}
+.leucht__titel {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1.05;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.leucht__unter {
+  margin-top: 4px;
+  color: var(--label-2);
+  font-size: var(--t-footnote);
+}
+.leucht__nochmal {
+  flex: 0 0 auto;
+  min-height: 0;
+  padding: 0;
+  font-size: var(--t-footnote);
+}
+.vergroesserung {
+  display: block;
+  width: min(84%, 360px);
+  margin: 20px auto 26px;
+  border: 0;
+  padding: 0;
+  background: none;
+  rotate: -1.2deg;
+}
+.vergroesserung .aprint {
+  padding: 10px 10px 40px;
+  box-shadow:
+    0 24px 46px rgba(0, 0, 0, 0.5),
+    0 2px 6px rgba(0, 0, 0, 0.25);
+}
+.vergroesserung .aprint__text {
+  font-size: 19px;
+  padding-top: 10px;
+}
+.vergroesserung .aprint__bild img {
+  animation-duration: 1.6s;
+}
+
+/* Der Streifen liegt auf Licht: Perforation leuchtet, Rand ist schwarz. */
+.kstreifen {
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  margin: 0 calc(-1 * var(--s-4));
+  padding: 24px var(--s-4) 26px;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 6px, var(--loch-licht) 6px 14px, transparent 14px 21px) left 0 top 6px / 100% 8px no-repeat local,
+    repeating-linear-gradient(90deg, transparent 0 6px, var(--loch-licht) 6px 14px, transparent 14px 21px) left 0 bottom 6px / 100% 8px no-repeat local,
+    var(--film);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.04),
+    0 0 50px rgba(255, 232, 196, 0.16);
+}
+.kstreifen::-webkit-scrollbar {
+  display: none;
+}
+.kstreifen__feld {
+  position: relative;
+  flex: 0 0 86px;
+  border: 0;
+  padding: 0;
+  background: none;
+  scroll-snap-align: center;
+}
+.kstreifen__feld .aprint {
+  transition: opacity var(--dur) var(--ease-out);
+}
+.kstreifen__nr {
+  position: absolute;
+  top: -11px;
+  left: 1px;
+  font: 700 8.5px/1 ui-monospace, 'SF Mono', Menlo, monospace;
+  letter-spacing: 1px;
+  color: var(--kante);
+}
+
+/* Roter Fettstift: angestrichen ist, was gut ist – oder was du sicherst. */
+.fettstift {
+  position: absolute;
+  z-index: 2;
+  left: -7px;
+  top: -8px;
+  width: calc(100% + 14px);
+  height: calc(100% + 16px);
+  overflow: visible;
+  pointer-events: none;
+}
+.fettstift path {
+  fill: none;
+  stroke: var(--fettstift);
+  stroke-width: 3.4px;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  /* Mit gleichbleibender Strichstärke zählt die Strichlänge in Bildschirmpunkten:
+     1400 reicht um jede Vergrößerung herum. */
+  stroke-dasharray: 1400;
+  stroke-dashoffset: 1400;
+  opacity: 0.94;
+  filter: drop-shadow(0 0 1px rgba(227, 52, 43, 0.5));
+  animation: anstreichen 0.42s ease-out both;
+}
+@keyframes anstreichen {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ---------- Kontaktbogen je Person ---------- */
 .aperson__kopf {
   display: flex;
   align-items: center;
@@ -184,31 +862,69 @@
   flex: 1;
   min-width: 0;
 }
-.agrid {
+.kontakt {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+  row-gap: 12px;
 }
-.agrid__zelle {
+.kontakt__feld {
   position: relative;
   display: block;
   border: 0;
-  padding: 0;
-  background: none;
+  padding: 17px 4px 23px;
+  background: var(--film);
   text-align: inherit;
+  color: inherit;
 }
-.agrid__zelle .aprint {
+.kontakt__feld::before,
+.kontakt__feld::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 7px;
+  background: repeating-linear-gradient(90deg, transparent 0 5px, var(--loch-licht) 5px 11px, transparent 11px 16px);
+  opacity: 0.92;
+}
+.kontakt__feld::before {
+  top: 5px;
+}
+.kontakt__feld::after {
+  bottom: 5px;
+}
+.kontakt__feld:first-child,
+.kontakt__feld:nth-child(3n + 1) {
+  border-radius: 3px 0 0 3px;
+}
+.kontakt__feld:nth-child(3n) {
+  border-radius: 0 3px 3px 0;
+}
+.kontakt__feld .aprint {
   transition: transform var(--dur-fast) var(--ease-out);
 }
-.agrid__zelle.is-on .aprint {
-  transform: scale(0.92);
-  outline: 3px solid var(--brand);
-  outline-offset: 2px;
+.kontakt__feld.is-on .aprint {
+  transform: scale(0.93);
 }
-.agrid__haken {
+.kontakt__nr {
   position: absolute;
-  top: 7px;
-  right: 7px;
+  left: 6px;
+  bottom: 13px;
+  font: 700 8.5px/1 ui-monospace, 'SF Mono', Menlo, monospace;
+  letter-spacing: 1px;
+  color: var(--kante);
+}
+.kontakt__feld .fettstift {
+  left: -1px;
+  right: -1px;
+  top: 8px;
+  width: calc(100% + 2px);
+  height: calc(100% - 14px);
+}
+.kontakt__haken {
+  position: absolute;
+  z-index: 3;
+  top: 23px;
+  right: 9px;
   width: 24px;
   height: 24px;
   border-radius: 50%;
@@ -219,15 +935,9 @@
   color: var(--brand-ink);
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
 }
-.is-on .agrid__haken {
+.is-on .kontakt__haken {
   background: var(--brand);
   border-color: var(--brand);
-}
-.salbum--pinnwand .agrid__zelle:nth-child(3n + 1) .aprint {
-  rotate: -1.6deg;
-}
-.salbum--pinnwand .agrid__zelle:nth-child(3n + 2) .aprint {
-  rotate: 1.2deg;
 }
 
 /* ---------- Leiste zum Speichern ---------- */
@@ -252,6 +962,7 @@
   z-index: 70;
   overflow: hidden;
   font-size: var(--t-subhead);
+  color: #fff;
   animation: asave-rein var(--dur) var(--ease-spring) both;
 }
 .asave .btn {
@@ -275,463 +986,4 @@
 
 .salbum__voll .photofull {
   max-height: 58vh;
-}
-
-/* ---------- Das Öffnen ---------- */
-.aintro {
-  position: fixed;
-  inset: 0;
-  z-index: 90;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  cursor: pointer;
-  animation: aintro-weg 0.5s ease-in 2.6s both;
-}
-@keyframes aintro-weg {
-  to {
-    opacity: 0;
-    visibility: hidden;
-  }
-}
-.aintro__skip {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: calc(var(--safe-bottom) + 28px);
-  text-align: center;
-  font-size: var(--t-footnote);
-  color: rgba(255, 255, 255, 0.45);
-}
-.aintro__titel {
-  margin-top: 30px;
-  font: 600 15px ui-monospace, Menlo, monospace;
-  letter-spacing: 4px;
-  text-transform: uppercase;
-  color: #ff6b57;
-  text-shadow: 0 0 12px rgba(255, 80, 60, 0.7);
-  animation: blinken 1.1s steps(2, jump-none) infinite;
-}
-@keyframes blinken {
-  50% {
-    opacity: 0.35;
-  }
-}
-
-/* --- A: Umschlag (Tüte aus dem Fotolabor) --- */
-.aintro--umschlag {
-  background: radial-gradient(ellipse at 50% 38%, #3d2b1b 0%, #120c08 62%, #070504 100%);
-  animation-delay: 2.6s;
-}
-.tuete {
-  position: relative;
-  width: min(64vw, 270px);
-  aspect-ratio: 0.8;
-  perspective: 900px;
-}
-.tuete--auf {
-  animation: tuete-rein 0.55s var(--ease-out) both;
-  margin-top: 30vh;
-}
-@keyframes tuete-rein {
-  from {
-    opacity: 0;
-    transform: translateY(40px) scale(0.92) rotate(-3deg);
-  }
-}
-.tuete__rueck {
-  position: absolute;
-  inset: 0;
-  border-radius: 3px;
-  background: linear-gradient(180deg, var(--kraft-deep), #b98b55);
-  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.55);
-}
-.tuete__abzuege {
-  position: absolute;
-  inset: 6% 12% 8%;
-  z-index: 1;
-}
-.tuete__abzug {
-  position: absolute;
-  inset: 0;
-  transform: translateY(32%);
-  animation: tuete-raus 1.5s var(--ease-out) calc(1.05s + var(--i) * 0.11s) both;
-}
-@keyframes tuete-raus {
-  0% {
-    transform: translateY(32%);
-  }
-  55% {
-    transform: translateY(-64%) rotate(calc(var(--r) * 0.3));
-  }
-  100% {
-    transform: translate(calc((var(--i) - 1) * 36%), -78%) rotate(var(--r)) scale(1.06);
-  }
-}
-.tuete__front {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 80%;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  gap: 8px;
-  padding: 18px;
-  border-radius: 0 0 3px 3px;
-  color: var(--kraft-ink);
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.14), transparent 30%),
-    var(--grain),
-    var(--kraft);
-  background-size: auto, 120px 120px, auto;
-  box-shadow: 0 -2px 0 rgba(0, 0, 0, 0.08), 0 10px 24px rgba(0, 0, 0, 0.35);
-}
-.tuete__marke {
-  font-family: var(--font-display);
-  font-size: 52px;
-  line-height: 0.9;
-  letter-spacing: 1px;
-}
-.tuete__label {
-  font: 600 11px/1.5 ui-monospace, Menlo, monospace;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  border-top: 1.5px dashed rgba(104, 39, 0, 0.5);
-  padding-top: 8px;
-}
-.tuete__klappe {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 38%;
-  z-index: 3;
-  transform-origin: top center;
-  clip-path: polygon(0 0, 100% 0, 50% 100%);
-  background: linear-gradient(180deg, #e9c896, var(--kraft-deep));
-  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.3));
-}
-.tuete--auf .tuete__klappe {
-  animation: klappe-auf 0.6s var(--ease-emph) 0.55s both;
-}
-/* Offen liegt die Klappe hinter den Abzügen, die herausrutschen. */
-@keyframes klappe-auf {
-  to {
-    transform: rotateX(180deg);
-    background: #c79a62;
-    z-index: 0;
-  }
-}
-.tuete--zu {
-  width: 180px;
-}
-.tuete--zu .tuete__marke {
-  font-size: 36px;
-}
-.tuete--zu .tuete__label {
-  font-size: 9px;
-}
-
-/* --- B: Dunkelkammer --- */
-.aintro--dunkelkammer {
-  background: radial-gradient(ellipse at 50% 32%, #7d120b 0%, #2c0503 52%, #0a0101 100%);
-  animation-delay: 2.9s;
-  align-content: center;
-  justify-items: center;
-}
-.schale {
-  position: relative;
-  width: min(86vw, 360px);
-  aspect-ratio: 1.2;
-  border-radius: 20px;
-  overflow: hidden;
-  background: linear-gradient(180deg, #1c1515, #0b0909);
-  box-shadow:
-    inset 0 0 0 7px #2c2222,
-    inset 0 14px 34px rgba(0, 0, 0, 0.85),
-    0 30px 70px rgba(0, 0, 0, 0.6);
-}
-/* Die Oberfläche des Entwicklers: ein langsamer Glanz, der über die Schale zieht. */
-.schale::after {
-  content: '';
-  position: absolute;
-  inset: 7px;
-  border-radius: 14px;
-  pointer-events: none;
-  background: linear-gradient(115deg, transparent 30%, rgba(255, 90, 70, 0.16) 45%, transparent 60%);
-  background-size: 260% 100%;
-  animation: schale-glanz 3.4s linear infinite;
-}
-@keyframes schale-glanz {
-  from {
-    background-position: 130% 0;
-  }
-  to {
-    background-position: -130% 0;
-  }
-}
-.schale__abzug {
-  position: absolute;
-  width: 32%;
-  left: calc(6% + var(--i) * 29%);
-  top: calc(12% + var(--i) * 7%);
-  transform: rotate(var(--r));
-  animation: schwimmen 3.2s ease-in-out infinite alternate;
-  animation-delay: calc(var(--i) * -0.9s);
-}
-@keyframes schwimmen {
-  to {
-    transform: rotate(calc(var(--r) * -0.4)) translateY(5px);
-  }
-}
-.schale__abzug .aprint__bild {
-  animation: entwickeln 2.3s ease-in-out calc(0.35s + var(--i) * 0.4s) both;
-}
-/* Erst weiß, dann kommen Schatten und Farben – wie ein Abzug im Entwickler. */
-@keyframes entwickeln {
-  from {
-    filter: brightness(3) saturate(0) contrast(0.3);
-  }
-  55% {
-    filter: brightness(1.45) saturate(0.4) contrast(0.75);
-  }
-  to {
-    filter: none;
-  }
-}
-.schale--leer {
-  width: 240px;
-}
-.schale--leer .schale__abzug .aprint__bild {
-  background: #efe6d6;
-  animation: none;
-}
-/* Auch im Album entwickelt sich jedes Bild, sobald es geladen ist. */
-.salbum--dunkelkammer .aprint__bild img {
-  animation: entwickeln 1.6s ease-out both;
-}
-.bestof--kontakt {
-  margin: 0 calc(-1 * var(--s-4));
-  padding: var(--s-5) 0 var(--s-6);
-  background:
-    radial-gradient(ellipse at 50% 0%, rgba(255, 60, 40, 0.24), transparent 70%),
-    #130807;
-}
-.bestof--kontakt .bestof__titel,
-.bestof--kontakt .bestof__unter {
-  padding-inline: var(--s-4);
-  color: #ffb3a6;
-}
-.filmstreifen {
-  display: flex;
-  gap: 10px;
-  overflow-x: auto;
-  scroll-snap-type: x proximity;
-  scrollbar-width: none;
-  padding: 36px 14px;
-  margin-top: var(--s-3);
-  /* Perforation oben und unten – mit dem Streifen gescrollt. */
-  background:
-    repeating-linear-gradient(90deg, transparent 0 7px, #e6dccb 7px 15px, transparent 15px 22px) left 0 top 6px / 100% 8px no-repeat local,
-    repeating-linear-gradient(90deg, transparent 0 7px, #e6dccb 7px 15px, transparent 15px 22px) left 0 bottom 6px / 100% 8px no-repeat local,
-    #0c0b0a;
-}
-.filmstreifen::-webkit-scrollbar {
-  display: none;
-}
-.filmstreifen__bild {
-  position: relative;
-  flex: 0 0 auto;
-  width: 146px;
-  border: 0;
-  padding: 0;
-  background: none;
-  scroll-snap-align: start;
-}
-.filmstreifen__nr,
-.filmstreifen__wer {
-  position: absolute;
-  font: 600 10px ui-monospace, Menlo, monospace;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
-.filmstreifen__nr {
-  top: -18px;
-  left: 2px;
-  color: var(--stamp);
-  text-shadow: var(--stamp-glow);
-}
-.filmstreifen__wer {
-  bottom: -18px;
-  right: 2px;
-  color: #e6dccb;
-}
-
-/* --- C: Pinnwand --- */
-.aintro--pinnwand {
-  background: radial-gradient(ellipse at 50% 40%, #2a1e14, #0b0806 70%);
-  animation-delay: 2.5s;
-}
-.kork {
-  position: relative;
-  border-radius: 6px;
-  background-color: #b4824f;
-  background-image:
-    radial-gradient(rgba(60, 30, 10, 0.28) 1px, transparent 1.7px),
-    radial-gradient(rgba(255, 240, 210, 0.16) 1px, transparent 1.5px),
-    radial-gradient(ellipse at 30% 20%, #c99a68, #a5733f 75%);
-  background-size: 7px 7px, 11px 11px, 100% 100%;
-  background-position: 0 0, 3px 5px, 0 0;
-  box-shadow:
-    inset 0 0 0 9px #5f3f22,
-    inset 0 0 44px rgba(0, 0, 0, 0.4),
-    0 22px 50px rgba(0, 0, 0, 0.5);
-}
-.kork--intro {
-  width: min(92vw, 420px);
-  aspect-ratio: 0.78;
-}
-.kork__abzug {
-  position: absolute;
-  width: 33%;
-  left: var(--x);
-  top: var(--y);
-  transform: rotate(var(--r));
-  animation: anpinnen 0.75s cubic-bezier(0.2, 1.25, 0.4, 1) calc(0.15s + var(--i) * 0.24s) both;
-}
-/* Klebeband: halbdurchsichtig, schräg, über der Kante. */
-.kork__abzug::before,
-.collage__platz::before {
-  content: '';
-  position: absolute;
-  top: -9px;
-  left: 50%;
-  width: 46%;
-  height: 20px;
-  z-index: 2;
-  translate: -50% 0;
-  rotate: -4deg;
-  background: rgba(244, 234, 200, 0.7);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
-}
-@keyframes anpinnen {
-  from {
-    opacity: 0;
-    transform: translate(30vw, 90vh) rotate(calc(var(--r) * 8)) scale(1.5);
-  }
-  60% {
-    opacity: 1;
-  }
-}
-/* Ein Zettel über allem, der zuletzt angeklebt wird. */
-.kork__titel {
-  position: absolute;
-  right: 7%;
-  bottom: 6%;
-  z-index: 5;
-  padding: 14px 18px 12px;
-  font-family: var(--font-marker);
-  font-weight: 400;
-  font-size: 30px;
-  line-height: 1;
-  color: #1d1209;
-  background: #ffe87a;
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4);
-  rotate: -6deg;
-  animation: kritzeln 0.5s var(--ease-out) 1.6s both;
-}
-@keyframes kritzeln {
-  from {
-    opacity: 0;
-    clip-path: inset(0 100% 0 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
-.kork--leer {
-  width: 270px;
-  aspect-ratio: 1.15;
-}
-.kork--leer .kork__abzug {
-  width: 34%;
-  animation: none;
-}
-.bestof--collage .kork {
-  padding: 26px 18px 30px;
-}
-.kork__kopf {
-  font-family: var(--font-marker);
-  font-weight: 400;
-  font-size: 26px;
-  color: #21150a;
-  text-align: center;
-  rotate: -2deg;
-  margin-bottom: 18px;
-}
-.collage {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px 16px;
-}
-.collage__platz {
-  position: relative;
-  border: 0;
-  padding: 0;
-  background: none;
-  transform: rotate(var(--r));
-}
-.collage__platz:first-child {
-  grid-column: span 2;
-  width: 76%;
-  justify-self: center;
-}
-
-/* --- Gemeinsame Teile des Best-of --- */
-.bestof__titel {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: 28px;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-.bestof__unter {
-  color: var(--label-2);
-  font-size: var(--t-footnote);
-}
-.faecher {
-  display: flex;
-  gap: 20px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-  margin: 0 calc(-1 * var(--s-4));
-  padding: 20px 14vw 30px;
-}
-.faecher::-webkit-scrollbar {
-  display: none;
-}
-.faecher__abzug {
-  flex: 0 0 min(66vw, 290px);
-  border: 0;
-  padding: 0;
-  background: none;
-  scroll-snap-align: center;
-  transform: rotate(var(--r));
-}
-.faecher .aprint {
-  padding: 9px 9px 36px;
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
-}
-.faecher .aprint__text {
-  font-size: 18px;
-  padding-top: 9px;
-}
-@media (min-width: 560px) {
-  .faecher {
-    padding-inline: 40px;
-  }
 }

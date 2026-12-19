@@ -193,7 +193,7 @@ export const LEGAL: LegalConfig = {
       key: 'sdg.albums',
       label: 'Gemeinsame Alben',
       content:
-        'Ein zufälliges Schlüsselpaar dieses Geräts (damit dir die Runde den Album-Schlüssel verschlüsselt geben kann), die Kennungen und Schlüssel der Alben, an denen du beteiligt warst, und welches Album-Design du gewählt hast.',
+        'Ein zufälliges Schlüsselpaar dieses Geräts (damit dir die Runde den Album-Schlüssel verschlüsselt geben kann), die Kennungen und Schlüssel der Alben, an denen du beteiligt warst, und ob du ein Album schon geöffnet hast.',
       retention:
         'Ein Album wird vergessen, sobald es abgelaufen ist (nach 7 Tagen), oder nach einem Tag, wenn sein Schlüssel nie ankam. Das Schlüsselpaar bleibt, bis du die Browserdaten löschst.',
     },

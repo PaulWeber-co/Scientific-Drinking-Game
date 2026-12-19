@@ -84,6 +84,12 @@ Base64 macht daraus rund ein Drittel mehr. Die Albumansicht lädt erst nur die V
 Ein Film hat 27 Bilder **für die ganze Runde** (jedes Gerät bekommt seinen Anteil), bis zu
 40 Rollen sind möglich. Typisch sind 27–54 Bilder je Abend, also 10–25 MB je Album.
 
+**Ansicht.** Das Album erzählt einen Film: Bis zur Entwicklung liegt die Filmdose im
+Entwicklerbad unter Rotlicht, eine Laboruhr zählt herunter. Beim ersten Öffnen danach rollt
+der Film ab – erst Negative im Rotlicht, dann Licht an, Positive auf dem Leuchttisch. Danach
+das Best-of als Vergrößerung mit Streifen und alle Bilder als Kontaktbogen je Person.
+Zum Ansehen ohne Party: `#/album/geteilt/demo-labor` und `#/album/geteilt/demo`.
+
 **Bild zurücknehmen.** Beim Hochladen legt das Gerät unter `o/<bild>` eine zufällige
 Löschmarke ab, die niemand lesen kann. Löschen von `i`, `t` und `f` geht nur, wenn im selben
 Schreibvorgang `x/<bild>` mit genau dieser Marke gesetzt wird.

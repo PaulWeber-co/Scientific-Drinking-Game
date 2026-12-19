@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { useParams } from 'react-router-dom';
-import { NavBar, Segmented, Sheet } from '../../components/ui';
+import { useNavigate, useParams } from 'react-router-dom';
+import { NavBar, Sheet } from '../../components/ui';
 import { Avatar, colorFor, isAvatarColor } from '../../components/ui/Avatar';
 import { Icon } from '../../components/icons';
 import { useGoBack } from '../../app/navigation';
@@ -11,21 +11,21 @@ import { deviceId } from '../../lib/id';
 import { isNativeApp } from '../../lib/platform';
 import { useReducedMotion } from '../../lib/motion';
 import { shareFiles, type NamedFile } from '../../lib/shareFile';
-import { ALBUM_DESIGNS, useAlbums, type AlbumDesign } from '../../store/albums';
+import { useAlbums } from '../../store/albums';
 import { useFilm } from '../../store/film';
 import { useAvatarImages } from '../party/avatars';
 import { AlbumPrint, useAlbumImage, type AlbumSource } from './AlbumImage';
 import { pickBestOf } from './bestOf';
-import { DEMO_ID, demoImage, demoIndex } from './demo';
-import { AlbumIntro, BestOf, DESIGN_LABELS, LockedArt } from './designs';
+import { DEMO_ID, DEMO_LAB_ID, demoImage, demoIndex, isDemoId } from './demo';
+import { Canister, DarkroomLab, FilmReveal, GreaseCircle, LightTable } from './film';
 import { preparePrints } from './save';
 import { loadExpiry, loadImage, loadIndex, removeShared, type SharedPhoto } from './server';
 import './album.css';
 
 const NONE: SharedPhoto[] = [];
 
-/** Das Öffnen läuft einmal je Album und Entwurf – nicht bei jedem Zurückkommen. */
-const introSeen = new Set<string>();
+/** Das Beispielalbum rollt einmal je Sitzung ab; echte Alben merken es sich im Speicher. */
+const demoRevealed = new Set<string>();
 
 type Load =
   | { status: 'loading' }
@@ -40,25 +40,25 @@ type Saver =
   | { phase: 'error' };
 
 /**
- * Das gemeinsame Album eines Abends.
+ * Das gemeinsame Album eines Abends – als Film.
  *
- * Erst geht etwas auf (je nach Entwurf), dann kommt das Beste vom Abend,
- * dann alles – sortiert nach den Leuten, die fotografiert haben. Bilder
- * lassen sich einzeln oder gesammelt speichern. Was nach einer Woche nicht
- * gesichert ist, ist weg: Das sagt die Seite auch.
+ * Bis zur Entwicklung liegt der Film im Labor. Danach rollt er sich einmal
+ * ab, dann kommt das Beste vom Abend auf dem Leuchttisch und darunter alles
+ * als Kontaktbogen, einer je Person. Bilder lassen sich einzeln oder
+ * gesammelt speichern. Was nach einer Woche nicht gesichert ist, ist weg:
+ * Das sagt die Seite auch.
  */
 export function SharedAlbumScreen() {
   const { id = '' } = useParams();
   const goBack = useGoBack('/album');
-  const isDemo = id === DEMO_ID;
+  const isDemo = isDemoId(id);
+  const nav = useNavigate();
   const entry = useAlbums((s) => s.albums.find((a) => a.id === id));
-  const design = useAlbums((s) => s.design);
-  const setDesign = useAlbums((s) => s.setDesign);
   const reduced = useReducedMotion();
   const key = entry?.key ?? null;
 
   const source = useMemo<AlbumSource | null>(() => {
-    if (isDemo) return { id: DEMO_ID, thumb: (ph) => demoImage(ph, 't'), full: (ph) => demoImage(ph, 'f') };
+    if (isDemo) return { id, thumb: (ph) => demoImage(ph, 't'), full: (ph) => demoImage(ph, 'f') };
     if (!key) return null;
     const album = { id, key };
     return { id, thumb: (ph) => loadImage(album, ph, 't'), full: (ph) => loadImage(album, ph, 'f') };
@@ -69,7 +69,7 @@ export function SharedAlbumScreen() {
   useEffect(() => {
     let alive = true;
     if (isDemo) {
-      setLoad({ status: 'ready', photos: demoIndex(), expiresAt: Date.now() + 6 * 86_400_000 + 3_600_000 });
+      setLoad({ status: 'ready', photos: demoIndex(Date.now(), id === DEMO_LAB_ID), expiresAt: Date.now() + 6 * 86_400_000 + 3_600_000 });
       return;
     }
     if (!key) return;
@@ -98,15 +98,16 @@ export function SharedAlbumScreen() {
   const groups = useMemo(() => byPerson(developed), [developed]);
   const people = useMemo(() => byPerson(photos).length, [photos]);
 
-  const introKey = `${id}:${design}`;
+  const revealed = isDemo ? demoRevealed.has(id) : !!entry?.revealed;
   const [introOpen, setIntroOpen] = useState(false);
   useEffect(() => {
-    if (!reduced && developed.length && !introSeen.has(introKey)) setIntroOpen(true);
-  }, [reduced, developed.length, introKey]);
+    if (!reduced && developed.length && !revealed) setIntroOpen(true);
+  }, [reduced, developed.length, revealed]);
   const closeIntro = useCallback(() => {
-    introSeen.add(introKey);
+    if (isDemo) demoRevealed.add(id);
+    else useAlbums.getState().markRevealed(id);
     setIntroOpen(false);
-  }, [introKey]);
+  }, [isDemo, id]);
 
   const [open, setOpen] = useState<SharedPhoto | null>(null);
   const [selecting, setSelecting] = useState(false);
@@ -149,7 +150,7 @@ export function SharedAlbumScreen() {
 
   if (!isDemo && !entry) {
     return (
-      <Shell onBack={goBack} design={design}>
+      <Shell onBack={goBack}>
         <div className="notice notice--neutral">Dieses Album kennt dein Gerät nicht (mehr).</div>
       </Shell>
     );
@@ -157,7 +158,7 @@ export function SharedAlbumScreen() {
 
   if (!source) {
     return (
-      <Shell onBack={goBack} design={design}>
+      <Shell onBack={goBack}>
         <div className="notice notice--neutral">
           Der Schlüssel für dieses Album ist noch nicht angekommen. Sobald jemand aus der Runde online ist, kommt er
           von allein.
@@ -169,11 +170,16 @@ export function SharedAlbumScreen() {
   const dateLabel = formatNightDate(photos[0]?.at ?? entry?.joinedAt ?? Date.now());
   const expiresAt = load.status === 'ready' ? load.expiresAt : (entry?.expiresAt ?? null);
   const selectedPhotos = developed.filter((p) => selected.has(p.id));
+  const opensAt = photos.length ? Math.min(...photos.map((p) => p.developAt)) : null;
+  const shortDate = new Date(photos[0]?.at ?? entry?.joinedAt ?? Date.now()).toLocaleDateString('de-DE', {
+    weekday: 'short',
+    day: '2-digit',
+    month: '2-digit',
+  });
 
   return (
     <Shell
       onBack={goBack}
-      design={design}
       right={
         developed.length > 0 && (
           <button
@@ -192,24 +198,26 @@ export function SharedAlbumScreen() {
       {/* Ins <body>: Die Seite selbst schwebt mit einer Transformation herein,
           und daran klebten feste Ebenen sonst fest. */}
       {introOpen && developed.length > 0 && createPortal(
-        <AlbumIntro
-          design={design}
+        <FilmReveal
           source={source}
-          photos={best.length ? [...best].sort((a, b) => b.q - a.q) : developed}
+          photos={best.length ? best : developed}
           total={developed.length}
-          dateLabel={new Date(photos[0]?.at ?? Date.now()).toLocaleDateString('de-DE', {
-            weekday: 'short',
-            day: '2-digit',
-            month: '2-digit',
-            year: 'numeric',
-          })}
+          people={byPerson(developed).length}
+          dateLabel={shortDate}
           onDone={closeIntro}
         />,
         document.body,
       )}
 
       <header className="salbum__kopf">
-        <p className="salbum__datum">{dateLabel}</p>
+        <p className="salbum__datum">
+          {load.status === 'ready' && photos.length > 0 && (
+            <span className={developed.length ? 'salbum__stand' : 'salbum__stand salbum__stand--labor'}>
+              {developed.length ? 'Entwickelt' : 'Im Labor'}
+            </span>
+          )}
+          {dateLabel}
+        </p>
         <h1 className="salbum__titel">Euer Abend</h1>
         {load.status === 'ready' && (
           <p className="salbum__zahlen">
@@ -219,18 +227,6 @@ export function SharedAlbumScreen() {
         )}
         {isDemo && <p className="salbum__demo">Beispielalbum mit gezeichneten Bildern</p>}
       </header>
-
-      <div className="salbum__entwurf stack-2">
-        <span className="t-caption">Entwurf zum Vergleichen – welcher soll bleiben?</span>
-        <Segmented<AlbumDesign>
-          value={design}
-          options={ALBUM_DESIGNS.map((d) => ({ value: d, label: DESIGN_LABELS[d] }))}
-          onChange={(d) => {
-            setDesign(d);
-            introSeen.delete(`${id}:${d}`);
-          }}
-        />
-      </div>
 
       {load.status === 'loading' && <p className="t-sub" role="status">Album wird geladen …</p>}
       {load.status === 'error' && (
@@ -247,20 +243,36 @@ export function SharedAlbumScreen() {
 
       {load.status === 'ready' && developed.length === 0 && (
         <section className="salbum__zu stack-4">
-          <LockedArt design={design} />
-          {photos.length ? (
+          {photos.length && opensAt ? (
             <>
-              <h2 className="t-title2">Wird noch entwickelt</h2>
-              <p className="t-sub">
-                {photos.length} {plural(photos.length, 'Bild wartet', 'Bilder warten')} von {people}{' '}
-                {plural(people, 'Person', 'Leuten')}. Ab {formatTime(Math.min(...photos.map((p) => p.developAt)))} Uhr
-                {sameDay(Math.min(...photos.map((p) => p.developAt)), now) ? '' : ' morgen'} geht das Album auf.
-              </p>
+              <DarkroomLab total={photos.length} developAt={opensAt} />
+              <div className="stack-2">
+                <h2 className="t-title2">Euer Film ist im Labor</h2>
+                <p className="t-sub">
+                  {photos.length} {plural(photos.length, 'Bild', 'Bilder')} von {people}{' '}
+                  {plural(people, 'Person', 'Leuten')}. Um {formatTime(opensAt)} Uhr
+                  {sameDay(opensAt, now) ? '' : ' morgen'} geht das Album für alle auf – vorher spickt niemand.
+                </p>
+              </div>
+              {id === DEMO_LAB_ID && (
+                <button
+                  className="btn btn--glass"
+                  onClick={() => {
+                    demoRevealed.delete(DEMO_ID);
+                    nav(`/album/geteilt/${DEMO_ID}`, { replace: true });
+                  }}
+                >
+                  Vorschau: Film jetzt entwickeln
+                </button>
+              )}
             </>
           ) : (
             <>
-              <h2 className="t-title2">Noch leer</h2>
-              <p className="t-sub">Jedes Foto aus eurer Runde landet hier – sichtbar am nächsten Morgen.</p>
+              <Canister className="salbum__leer-dose" />
+              <div className="stack-2">
+                <h2 className="t-title2">Noch kein Bild auf dem Film</h2>
+                <p className="t-sub">Jedes Foto aus eurer Runde landet hier – entwickelt am nächsten Morgen.</p>
+              </div>
             </>
           )}
         </section>
@@ -268,7 +280,15 @@ export function SharedAlbumScreen() {
 
       {developed.length > 0 && (
         <>
-          {!selecting && <BestOf design={design} source={source} photos={best} onOpen={setOpen} />}
+          {!selecting && (
+            <LightTable
+              source={source}
+              photos={best}
+              total={developed.length}
+              onOpen={setOpen}
+              onReplay={reduced ? undefined : () => setIntroOpen(true)}
+            />
+          )}
 
           <div className="salbum__alle row-between">
             <h2 className="t-title2">Alle Bilder</h2>
@@ -277,8 +297,9 @@ export function SharedAlbumScreen() {
             </button>
           </div>
           {latent > 0 && (
-            <p className="t-caption">
-              {latent} {plural(latent, 'weiteres Bild entwickelt', 'weitere Bilder entwickeln')} sich noch.
+            <p className="salbum__nachzuegler t-caption">
+              <span className="salbum__punkt" aria-hidden="true" />
+              {latent} {plural(latent, 'weiteres Bild liegt', 'weitere Bilder liegen')} noch im Labor.
             </p>
           )}
 
@@ -346,16 +367,14 @@ export function SharedAlbumScreen() {
 function Shell({
   children,
   onBack,
-  design,
   right,
 }: {
   children: React.ReactNode;
   onBack: () => void;
-  design: AlbumDesign;
   right?: React.ReactNode;
 }) {
   return (
-    <div className={`screen salbum salbum--${design}`}>
+    <div className="screen salbum">
       <NavBar
         left={
           <button className="btn btn--plain" onClick={onBack} aria-label="Zurück zum Album">
@@ -421,7 +440,7 @@ function PersonGroup({
         <div className="aperson__name">
           <span className="t-headline">{mine ? `${group.name} (du)` : group.name}</span>
           <span className="t-caption">
-            {group.photos.length} {plural(group.photos.length, 'Bild', 'Bilder')}
+            Film von {mine ? 'dir' : group.name} · {group.photos.length} {plural(group.photos.length, 'Bild', 'Bilder')}
           </span>
         </div>
         {selecting && (
@@ -430,20 +449,24 @@ function PersonGroup({
           </button>
         )}
       </div>
-      <div className="agrid">
-        {group.photos.map((p) => {
+      <div className="kontakt">
+        {group.photos.map((p, i) => {
           const on = selected.has(p.id);
           return (
             <button
               key={p.id}
-              className={`agrid__zelle pressable${on ? ' is-on' : ''}`}
+              className={`kontakt__feld pressable${on ? ' is-on' : ''}`}
               aria-pressed={selecting ? on : undefined}
               aria-label={selecting ? `Bild von ${formatTime(p.at)} Uhr auswählen` : `Bild von ${group.name}, ${formatTime(p.at)} Uhr öffnen`}
               onClick={() => (selecting ? onToggle(p.id) : onOpen(p))}
             >
-              <AlbumPrint source={source} ph={p.id} alt="" className="aprint--raster" />
+              <AlbumPrint source={source} ph={p.id} alt="" className="aprint--nackt" />
+              <span className="kontakt__nr" aria-hidden="true">
+                {i + 1}
+              </span>
+              {on && <GreaseCircle />}
               {selecting && (
-                <span className="agrid__haken" aria-hidden="true">
+                <span className="kontakt__haken" aria-hidden="true">
                   {on && <Icon name="check" size={14} />}
                 </span>
               )}

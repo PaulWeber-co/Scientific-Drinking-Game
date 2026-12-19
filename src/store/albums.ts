@@ -22,14 +22,9 @@ export interface AlbumEntry {
   joinedAt: number;
   /** Bis wann der Server die Bilder hält. Erst bekannt, wenn jemand nachgesehen hat. */
   expiresAt?: number;
+  /** Der Film wurde auf diesem Gerät schon einmal abgerollt – das Öffnen läuft nur einmal von selbst. */
+  revealed?: boolean;
 }
-
-/**
- * Drei Entwürfe für das Öffnen des Albums. Vorläufig wählbar, bis feststeht,
- * welcher bleibt.
- */
-export const ALBUM_DESIGNS = ['umschlag', 'dunkelkammer', 'pinnwand'] as const;
-export type AlbumDesign = (typeof ALBUM_DESIGNS)[number];
 
 /** Ein Album, dessen Schlüssel nie ankam, wird nach einem Tag vergessen. */
 export const KEYLESS_TTL_MS = 24 * 60 * 60 * 1000;
@@ -38,13 +33,12 @@ interface AlbumsState {
   /** Schlüsselpaar dieses Geräts. Der private Teil verlässt das Gerät nie. */
   device: DeviceKeys | null;
   albums: AlbumEntry[];
-  design: AlbumDesign;
-  setDesign: (design: AlbumDesign) => void;
   setDevice: (keys: DeviceKeys) => void;
   /** Merkt sich ein Album, sobald seine Kennung in der Lobby steht. */
   note: (id: string, code: string) => void;
   setKey: (id: string, key: string) => void;
   setExpires: (id: string, expiresAt: number) => void;
+  markRevealed: (id: string) => void;
   forget: (id: string) => void;
   /**
    * Räumt abgelaufene Alben weg und solche, deren Schlüssel nie kam.
@@ -59,9 +53,6 @@ export const useAlbums = create<AlbumsState>()(
     (set, get) => ({
       device: null,
       albums: [],
-      design: 'umschlag',
-
-      setDesign: (design) => set({ design }),
 
       setDevice: (device) => set((s) => (s.device ? s : { device })),
 
@@ -80,6 +71,9 @@ export const useAlbums = create<AlbumsState>()(
           albums: s.albums.map((a) => (a.id === id && a.expiresAt !== expiresAt ? { ...a, expiresAt } : a)),
         })),
 
+      markRevealed: (id) =>
+        set((s) => ({ albums: s.albums.map((a) => (a.id === id && !a.revealed ? { ...a, revealed: true } : a)) })),
+
       forget: (id) => set((s) => ({ albums: s.albums.filter((a) => a.id !== id) })),
 
       prune: (now = Date.now()) => {
@@ -94,7 +88,15 @@ export const useAlbums = create<AlbumsState>()(
       // würde nur laufende Weitergaben ins Leere schicken.
       clearAll: () => set({ albums: [] }),
     }),
-    { name: 'sdg.albums', version: 1 },
+    {
+      name: 'sdg.albums',
+      version: 2,
+      // Version 1 kannte drei Album-Entwürfe zur Auswahl. Geblieben ist der Film.
+      migrate: (persisted) => {
+        const { design: _design, ...rest } = (persisted ?? {}) as Partial<AlbumsState> & { design?: unknown };
+        return rest;
+      },
+    },
   ),
 );
 

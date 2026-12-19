@@ -6,7 +6,7 @@ import { usePlayer } from './player';
 const DAY = 24 * 60 * 60 * 1000;
 
 beforeEach(() => {
-  useAlbums.setState({ device: null, albums: [], design: 'umschlag' });
+  useAlbums.setState({ device: null, albums: [] });
   useFilm.setState({ photos: [], pendingDeletes: [], mine: 0, rolls: 1, usedHigh: 0 });
 });
 
@@ -86,5 +86,32 @@ describe('Bilder fürs gemeinsame Album im Film', () => {
     expect(useFilm.getState().pendingDeletes.sort()).toEqual(
       ['lokal.jpg', 'oben.jpg', 'wartet.jpg', 'wartet.s.jpg', 'wartet.t.jpg'].sort(),
     );
+  });
+});
+
+describe('Umzug von Version 1', () => {
+  it('vergisst die frühere Entwurfswahl, behält aber Alben und Schlüssel', async () => {
+    localStorage.setItem(
+      'sdg.albums',
+      JSON.stringify({
+        state: {
+          device: { priv: { kty: 'EC' }, pub: 'pub' },
+          albums: [{ id: 'al_aaaaaaaaaaaaaaaa', key: 'k', code: 'ABCD', joinedAt: 1 }],
+          design: 'pinnwand',
+        },
+        version: 1,
+      }),
+    );
+    await useAlbums.persist.rehydrate();
+    const state = useAlbums.getState() as unknown as Record<string, unknown>;
+    expect(state.design).toBeUndefined();
+    expect(useAlbums.getState().albums[0].key).toBe('k');
+    expect(useAlbums.getState().device?.pub).toBe('pub');
+  });
+
+  it('merkt sich, dass ein Film schon abgerollt wurde', () => {
+    useAlbums.getState().note('al_bbbbbbbbbbbbbbbb', 'ABCD');
+    useAlbums.getState().markRevealed('al_bbbbbbbbbbbbbbbb');
+    expect(useAlbums.getState().albums[0].revealed).toBe(true);
   });
 });

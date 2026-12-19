@@ -4,7 +4,9 @@ import { Icon } from '../../components/icons';
 import { formatNightDate, formatTime, plural } from '../../lib/format';
 import { haptic } from '../../lib/haptics';
 import { readable, useAlbums, type AlbumEntry } from '../../store/albums';
+import { Canister } from './film';
 import { loadIndex, type SharedPhoto } from './server';
+import './album.css';
 
 /**
  * Die gemeinsamen Alben im Album-Tab – über den eigenen Bildern.
@@ -46,11 +48,12 @@ function AlbumCard({ album }: { album: AlbumEntry & { key: string } }) {
   const opensAt = waiting.length ? Math.min(...waiting.map((p) => p.developAt)) : null;
   const days = album.expiresAt ? Math.ceil((album.expiresAt - now) / 86_400_000) : null;
 
+  const inLab = !!photos?.length && waiting.length === photos.length && opensAt !== null;
   let status = 'Wird geladen …';
   if (photos) {
-    if (!photos.length) status = 'Noch keine Bilder – Fotos aus der Runde landen hier.';
-    else if (waiting.length === photos.length && opensAt)
-      status = `${photos.length} ${plural(photos.length, 'Bild', 'Bilder')} von ${people} ${plural(people, 'Person', 'Leuten')} · geht um ${formatTime(opensAt)} Uhr auf`;
+    if (!photos.length) status = 'Noch kein Bild auf dem Film – Fotos aus der Runde landen hier.';
+    else if (inLab)
+      status = `${photos.length} ${plural(photos.length, 'Bild', 'Bilder')} von ${people} ${plural(people, 'Person', 'Leuten')} · geht um ${formatTime(opensAt!)} Uhr auf`;
     else
       status = `${photos.length} ${plural(photos.length, 'Bild', 'Bilder')} von ${people} ${plural(people, 'Person', 'Leuten')}`;
   }
@@ -63,10 +66,15 @@ function AlbumCard({ album }: { album: AlbumEntry & { key: string } }) {
         nav(`/album/geteilt/${album.id}`);
       }}
     >
-      <span className="salbum-karte__tuete" aria-hidden="true">
-        <Icon name="album" size={22} />
+      <span className="salbum-karte__dose" aria-hidden="true">
+        <Canister count={photos?.length} />
       </span>
       <span className="salbum-karte__text">
+        {photos && photos.length > 0 && (
+          <span className={`salbum-karte__stand${inLab ? ' is-labor' : ''}`}>
+            {inLab ? 'Im Labor' : album.revealed ? 'Entwickelt' : 'Frisch entwickelt'}
+          </span>
+        )}
         <span className="t-headline">Euer Abend · {formatNightDate(album.joinedAt, now)}</span>
         <span className="t-sub">{status}</span>
         {days !== null && days > 0 && (

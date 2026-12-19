@@ -2,14 +2,21 @@ import { applyFilmLook, DISPOSABLE } from '../camera/filmLook';
 import type { SharedPhoto } from './server';
 
 /**
- * Ein Beispielalbum ohne Datenbank – unter `#/album/geteilt/demo`.
+ * Ein Beispielalbum ohne Datenbank – unter `#/album/geteilt/demo`, noch im
+ * Labor unter `#/album/geteilt/demo-labor`.
  *
- * Damit lassen sich die Entwürfe des Albums ansehen, ohne erst eine Runde
+ * Damit lässt sich das Album ansehen, ohne erst eine Runde
  * mit fünf Telefonen zu starten. Die Bilder werden gezeichnet: Lichter,
  * Köpfe, Gläser, darüber derselbe Blitz-Look wie bei echten Fotos.
  */
 
 export const DEMO_ID = 'demo';
+/** Dasselbe Beispiel, aber noch im Labor – zeigt, wie das Warten aussieht. */
+export const DEMO_LAB_ID = 'demo-labor';
+
+export function isDemoId(id: string): boolean {
+  return id === DEMO_ID || id === DEMO_LAB_ID;
+}
 
 const PEOPLE = [
   { pid: 'd_anna', by: 'Anna', c: 'pink', n: 7 },
@@ -30,8 +37,14 @@ function rng(seed: number): () => number {
   };
 }
 
-/** Das Beispielverzeichnis: 27 Bilder von fünf Leuten, ein Abend von 20 bis 2 Uhr. */
-export function demoIndex(now: number = Date.now()): SharedPhoto[] {
+/**
+ * Das Beispielverzeichnis: 27 Bilder von fünf Leuten, ein Abend von 20 bis
+ * 2 Uhr. `locked`: noch nicht entwickelt, das Album geht um 9 Uhr auf.
+ */
+export function demoIndex(now: number = Date.now(), locked = false): SharedPhoto[] {
+  const opens = new Date(now);
+  if (opens.getHours() >= 9) opens.setDate(opens.getDate() + 1);
+  opens.setHours(9, 0, 0, 0);
   const start = new Date(now);
   start.setDate(start.getDate() - 1);
   start.setHours(20, 10, 0, 0);
@@ -44,7 +57,7 @@ export function demoIndex(now: number = Date.now()): SharedPhoto[] {
       out.push({
         id: `ph_demo${String(n++).padStart(11, '0')}`,
         at,
-        developAt: at - 1,
+        developAt: locked ? opens.getTime() : at - 1,
         by: p.by,
         pid: p.pid,
         c: p.c,
