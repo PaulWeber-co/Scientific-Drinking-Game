@@ -61,19 +61,50 @@ QUALITY = 74
 # Technische Ordner von memegen – keine Memes.
 SKIP = {"_error", "_test"}
 
-# Inhaltlich wird nichts aussortiert. Diese wenigen kommen aber nur mit dem
-# Spicy-Schalter (ab 18) in den Stapel: Die App hat auch Leute unter 18, und
-# genau dafür gibt es den Schalter – Drogen, Mord-Witz, vulgärer Titel.
+# Diese wenigen kommen nur mit dem Spicy-Schalter (ab 18) in den Stapel: Die App
+# hat auch Leute unter 18, und genau dafür gibt es den Schalter – Drogen,
+# vulgärer Titel.
 SPICY: dict[str, str] = {
     "elmo": "Kokain",
     "yallgot": "Crack",
-    "dsm": "Mord-Witz",
     "fmr": "vulgärer Titel",
 }
 
-# Auf Hinweis entfernt (Rechteinhaber, abgebildete Person): ID → Grund.
-# Nur die Datei zu löschen reicht nicht – der Katalog zeigte dann ins Leere.
-REMOVED: dict[str, str] = {}
+# Aussortiert: Grund → IDs. Nur die Datei zu löschen reicht nicht – der Katalog
+# zeigte dann ins Leere, und ein neuer Import holte sie zurück. Auch Hinweise von
+# Rechteinhabern oder abgebildeten Personen gehören hierher.
+_REMOVED_BY_REASON: dict[str, str] = {
+    "Rage-Comic oder Strichgesicht von 2010": (
+        "ba-dum-tss be-like-bill broken-heart challenge-accepted computer-guy "
+        "concentrated crying-cute cryingfloor determined-guy fa feelsgood "
+        "forever-alone-happy ha-guy horror-face how-about-no jetpack keyboard-rage "
+        "know-that-feel lol-guy me-gusta middle-finger mr-bean not-bad okay-guy "
+        "question-face rage-girl-derp rage-girl-smile rage-girl-tongue rage-girl-yeah "
+        "rdj-face sad-why seriously-face sweet-jesus table-flip troll-face "
+        "will-smith-face x-all-sad xy yao-ming you-dont-say yuno "
+    ),
+    "Tier-/Typen-Macro von 2010, zündet heute nicht mehr": (
+        "ams apcr awesome awesome-awkward awkward awkward-awesome back-in-my-day "
+        "bad-pun-dog bd biw boat bs cb cbg ch dino-shark dsm ermg evil-toddler fbf fwp "
+        "ggg grandma-internet hipster icanhas iw jd kk ll lrv oag persian philosoraptor "
+        "potato puffin sarcasticbear sb scc screaming-bear sf skeptical-baby smug-seal "
+        "snek soa ss tenguy tried "
+    ),
+    "Politik von gestern oder geschmacklos": (
+        "bill-signing black-girl-wat cbb live mmm not-impressed sad-biden sad-boehner "
+        "sad-bush sad-clinton sad-obama sk third-world-success toohigh trump "
+        "ugandanknuck "
+    ),
+    "Szene, die am Tisch niemand erkennt": (
+        "agnes atis badchoice box cake captain-america country crazypills crowd dodgson "
+        "elf finding-neverland ive kramer mb mw older prop3 red senor-chang sohappy "
+        "stew waygd zero-wing "
+    ),
+    "Doppelt: gibt es besser als captain bzw. dbg": (
+        "disappointed-guy look-at-me "
+    ),
+}
+REMOVED: dict[str, str] = {tid: why for why, ids in _REMOVED_BY_REASON.items() for tid in ids.split()}
 
 FONTS = {"thick": "thick", "thin": "thin", "comic": "comic"}
 

@@ -86,7 +86,7 @@ Ein Film hat 27 Bilder **für die ganze Runde** (jedes Gerät bekommt seinen Ant
 
 **Ansicht.** Das Album erzählt einen Film: Bis zur Entwicklung liegt die Filmdose im
 Entwicklerbad unter Rotlicht, eine Laboruhr zählt herunter. Beim ersten Öffnen danach rollt
-der Film ab – erst Negative im Rotlicht, dann Licht an, Positive auf dem Leuchttisch. Danach
+der Film auf dem Leuchttisch ab, die fertigen Bilder ziehen vorbei. Danach
 das Best-of als Vergrößerung mit Streifen und alle Bilder als Kontaktbogen je Person.
 Zum Ansehen ohne Party: `#/album/geteilt/demo-labor` und `#/album/geteilt/demo`.
 

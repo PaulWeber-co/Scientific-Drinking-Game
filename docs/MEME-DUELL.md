@@ -64,8 +64,8 @@ den eigenen Körperdaten.
 
 **Ja, und die Bilder gehören nicht in die Datenbank.**
 
-Die 320 Vorlagen liegen als WebP-Dateien **neben der App** in `public/memes/` (zusammen rund
-5,7 MB, im Schnitt 18 KB je Bild). GitHub Pages liefert sie aus wie jede andere Datei, in der
+Die 513 Vorlagen liegen als WebP-Dateien **neben der App** in `public/memes/` (zusammen rund
+9,4 MB, im Schnitt 18 KB je Bild). GitHub Pages liefert sie aus wie jede andere Datei, in der
 nativen App stecken sie direkt im Paket. Über Firebase geht pro Meme nur das hier:
 
 ```json
@@ -94,16 +94,16 @@ Monat, dazu kommen alle anderen Spiele. Engpass bleibt wie bisher die Grenze von
 gleichzeitigen Verbindungen (siehe `docs/FIREBASE-VS-SUPABASE.md`).
 
 Damit das so bleibt, trägt der Spielstand nur die nächsten 24 gemischten Vorlagen statt aller
-320 (gut 3 KB weniger bei jedem Zug), Reaktionen sind auf die letzten acht begrenzt und pro
+513 (gut 6 KB weniger bei jedem Zug), Reaktionen sind auf die letzten acht begrenzt und pro
 Handy höchstens eine alle 0,6 s.
 
 ### Offline und Ladezeit
 
-- **Service Worker:** eigener Cache `memes` (260 Einträge, 90 Tage), damit die Vorlagen nicht
+- **Service Worker:** eigener Cache `memes` (600 Einträge, 90 Tage), damit die Vorlagen nicht
   die Kachelmotive verdrängen. Wer eine Vorlage einmal gesehen hat, hat sie auch ohne Netz.
 - **Vorladen:** Sobald eine Runde startet, lädt jedes Handy alle Vorlagen dieser Runde. Beim
   Abstimmen steht jedes Meme sofort da.
-- Die Vorlagen stehen **nicht** im Precache. 5 MB beim ersten App-Start braucht niemand, der
+- Die Vorlagen stehen **nicht** im Precache. 9 MB beim ersten App-Start braucht niemand, der
   nur Busfahrer spielen will.
 
 ---
@@ -173,7 +173,8 @@ ab", „Uhr vorspulen". `?phones=1` zeigt nur ein Handy.
 
 ### Vorlagen ergänzen oder entfernen
 
-Der vollständige Import ist wiederholbar. Die bisherigen 308 Vorlagen kommen aus vier öffentlichen Sammlungen:
+Der vollständige Import ist wiederholbar. Aus vier öffentlichen Sammlungen stammen 308 Vorlagen, von denen nach dem
+Ausmisten im Dezember 2026 noch 178 dabei sind (die Zahlen in der Tabelle sind die vor dem Ausmisten):
 
 | Quelle                                                                                       | Vorlagen | Textfelder                                        |
 | :------------------------------------------------------------------------------------------- | -------: | :------------------------------------------------ |
@@ -182,8 +183,8 @@ Der vollständige Import ist wiederholbar. Die bisherigen 308 Vorlagen kommen au
 | [memebank](https://github.com/cipherdragon/memebank)                                         |       16 | von Hand in `extra.json`                          |
 | [MemeTastic](https://github.com/gsantner/memetastic)                                         |       39 | von Hand in `extra.json`                          |
 
-Weitere **12 neuere Vorlagen** kommen aus `tenequm/memegen-rs` und `kartikkabadi/meme-maker`.
-Die belegten Trends von 2024–2026, konkrete Bildquellen und angepasste Textfelder stehen in
+Weitere **335 neuere Vorlagen** stehen in `scripts/memes/recent.json`: 12 aus `tenequm/memegen-rs`
+und `kartikkabadi/meme-maker`, 323 von Imgflip und Know Your Meme. Auswahl, Belege und Bildquellen stehen in
 [MEME-VORLAGEN-QUELLEN.md](MEME-VORLAGEN-QUELLEN.md). Die Sammlungscode-Lizenz ist keine
 pauschale Bildlizenz.
 
@@ -203,14 +204,17 @@ python3 scripts/memes/import_memegen.py /tmp/memegen/templates \
 python3 scripts/memes/import_recent.py
 ```
 
-**Inhaltlich wird nichts aussortiert.** Auch schwarzer Humor, Politiker und derbe Vorlagen
-sind drin. Nur fünf kommen erst mit dem **Spicy-Schalter** (ab 18) in den Stapel, weil die App
-auch Leute unter 18 hat: Elmo (Kokain), Y'all Got Any More (Crack), Dating Site Murderer,
-FMR (vulgärer Titel) und Middle Finger. Die Liste steht in `SPICY` im Skript bzw. als
-`"spicy": true` in `extra.json`. Soll eine davon immer dabei sein, dort austragen.
+**Ausgemistet (Dezember 2026):** 130 Vorlagen sind raus, vor allem Rage-Comics und Strichgesichter
+von 2010, Tier-Macros, Politik von gestern und Szenen, die am Tisch niemand erkennt. Sie stehen mit
+Grund in `REMOVED`, ein Neuimport holt sie also nicht zurück. Schwarzer Humor darf bleiben. Vier
+Vorlagen kommen erst mit dem **Spicy-Schalter** (ab 18) in den Stapel, weil die App
+auch Leute unter 18 hat: Elmo (Kokain), Y'all Got Any More (Crack),
+FMR (vulgärer Titel) und Oh Dear, Gorgeous (Schimpfwort im Bild). Die Liste steht in `SPICY` im
+Skript bzw. als `"spicy": true` in `extra.json` und `"sp": 1` in `recent.json`. Soll eine davon immer dabei sein, dort austragen.
 
 **Eine Vorlage entfernen** (etwa auf Hinweis eines Rechteinhabers): ihre ID mit Grund in
-`REMOVED` im Skript eintragen und das Skript neu laufen lassen. Nur die Datei zu löschen
+`_REMOVED_BY_REASON` in `import_memegen.py` eintragen und `import_recent.py` laufen lassen, das
+Bild und Katalogeintrag löscht. Nur die Datei zu löschen
 reicht nicht, der Katalog zeigte dann ins Leere.
 
 **Textfelder einer Vorlage aus `extra.json` korrigieren:** `boxes` ist eine Liste aus
@@ -254,7 +258,7 @@ python3 scripts/memes/import_memegen.py /tmp/memegen/templates meine-vorlagen \
 
 Die `--src`-Angaben immer mitgeben: Das Skript baut den Katalog jedes Mal komplett neu, ohne
 sie fielen die 99 Vorlagen aus `extra.json` heraus. Danach immer
-`python3 scripts/memes/import_recent.py` ausführen, um auch die 12 neueren Vorlagen wieder
+`python3 scripts/memes/import_recent.py` ausführen, um auch die neueren Vorlagen wieder
 aufzunehmen. Der Zusatzimport beachtet ebenfalls `REMOVED`; dort entfernte Ergänzungen
 werden nicht erneut importiert.
 
@@ -308,9 +312,9 @@ trotzdem:
   passt gut in dieses Raster. Die **leere Vorlage**, die die App mitliefert, ist dagegen
   zunächst eine Vervielfältigung. Genau dort liegt die Grauzone.
 - **Persönlichkeitsrecht:** Einige Vorlagen zeigen reale Personen, darunter Politiker und
-  Privatpersonen, die unfreiwillig zum Meme wurden (etwa „Third World Kid", „Redneck",
-  „Dating Site Murderer"). Auf Wunsch ist inhaltlich **nichts ausgeschlossen**. Das erhöht das
-  Risiko einer Beschwerde etwas, vor allem bei Privatpersonen. Der Entfernen-auf-Hinweis-Weg
+  Privatpersonen, die unfreiwillig zum Meme wurden. Beim Ausmisten sind viele davon
+  weggefallen („Third World Kid", „Redneck", „Dating Site Murderer"), unter den neueren sind
+  dafür mehr Prominente, etwa Sportler und Schauspieler. Der Entfernen-auf-Hinweis-Weg
   unten fängt das auf.
 
 **Was das Risiko praktisch klein hält:**

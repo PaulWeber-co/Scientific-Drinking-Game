@@ -12,9 +12,8 @@ import type { SharedPhoto } from './server';
  *
  * 1. Labor – solange noch nichts entwickelt ist, liegt die Filmdose im
  *    Entwicklerbad unter Rotlicht, die Laboruhr zählt herunter.
- * 2. Abrollen – am Morgen fällt die Dose ins Bild, der Film rollt sich ab.
- *    Erst sind es Negative im roten Licht; dann geht das Licht an, der
- *    Streifen liegt auf dem Leuchttisch und die Bilder kippen ins Positiv.
+ * 2. Abrollen – am Morgen fällt die Dose ins Bild und der Film rollt sich
+ *    auf dem Leuchttisch ab, die fertigen Bilder ziehen vorbei.
  * 3. Leuchttisch – das Beste vom Abend als Streifen mit einer Vergrößerung,
  *    darunter alle Bilder als Kontaktbögen, einer je Person.
  */
@@ -22,7 +21,7 @@ import type { SharedPhoto } from './server';
 const v = (vars: Record<string, string | number>) => vars as CSSProperties;
 
 /** So lange läuft das Abrollen, bevor das Album von selbst erscheint. */
-export const REVEAL_MS = 5600;
+export const REVEAL_MS = 5100;
 
 /** So viele Bilder rollen beim Öffnen vorbei. */
 const REVEAL_FRAMES = 9;
@@ -257,7 +256,7 @@ export function FilmReveal({ source, photos, total, people, dateLabel, onDone }:
     if (!ready) return;
     const timers = [
       setTimeout(() => haptic('tap'), 520),
-      setTimeout(() => haptic('select'), 3200),
+      setTimeout(() => haptic('select'), 3100),
       setTimeout(() => doneRef.current(), REVEAL_MS),
     ];
     return () => timers.forEach(clearTimeout);
@@ -288,7 +287,7 @@ export function FilmReveal({ source, photos, total, people, dateLabel, onDone }:
             {strip.map((p, k) => {
               const n = frames.length - k;
               return (
-                <div key={p.id} className="fbild" style={v({ '--k': k })}>
+                <div key={p.id} className="fbild">
                   <span className="fbild__bild">{urls[p.id] && <img src={urls[p.id]} alt="" draggable={false} />}</span>
                   <span className="fbild__nr">{n}</span>
                   <span className="fbild__rand">PEGEL 400</span>
@@ -300,9 +299,6 @@ export function FilmReveal({ source, photos, total, people, dateLabel, onDone }:
         </div>
         <Canister count={total} spinning className="fintro__dose" />
       </div>
-
-      <div className="fintro__rot" />
-      <div className="fintro__blitz" />
 
       <div className="fintro__text">
         <p className="fintro__gross">Euer Abend</p>

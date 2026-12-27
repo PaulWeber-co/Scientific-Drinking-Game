@@ -211,7 +211,7 @@ export function topicText(state: Pick<State, 'topic' | 'customTopics'>): string 
 }
 
 /**
- * So viele Vorlagen trägt der Spielstand im Voraus. Alle 308 wären gut 3 KB
+ * So viele Vorlagen trägt der Spielstand im Voraus. Alle gut 500 wären rund 6 KB
  * mehr bei JEDER Aktion – und jede Stimme geht an alle Handys.
  */
 const DECK_WINDOW = 24;

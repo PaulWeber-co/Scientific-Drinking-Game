@@ -7,7 +7,6 @@
 
 .salbum {
   --film: #0e0b0a;
-  --film-negativ: #a9582a;
   --kante: #ff9b3d;
   --loch-licht: #fff1d6;
   --fettstift: #e3342b;
@@ -435,15 +434,14 @@
 
 /* ---------- Abrollen: das Album geht auf ---------- */
 .fintro {
-  --lichtan: 3.2s;
   position: fixed;
   inset: 0;
   z-index: 90;
   overflow: hidden;
   cursor: pointer;
   color: #fff;
-  background: radial-gradient(ellipse 120% 70% at 50% 0%, #4c0b06, #160404 58%, #070202);
-  animation: fintro-weg 0.55s ease-in 5.05s both;
+  background: radial-gradient(ellipse 120% 80% at 50% 50%, #2a1d14, #0f0a07 75%);
+  animation: fintro-weg 0.55s ease-in 4.55s both;
 }
 @keyframes fintro-weg {
   to {
@@ -464,23 +462,18 @@
   right: 0;
   top: 46%;
   text-align: center;
-  font: 600 12px ui-monospace, 'SF Mono', Menlo, monospace;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  color: rgba(255, 140, 120, 0.8);
-  animation: glimmen 1.6s ease-in-out infinite;
+  font-size: var(--t-subhead);
+  color: rgba(255, 244, 228, 0.6);
 }
 
-/* Der Leuchttisch, der beim Lichtan aufgeht. */
+/* Der Leuchttisch: Er wird heller, während der Film herauskommt. */
 .fintro__tisch {
   position: absolute;
   inset: 0;
   z-index: 0;
   opacity: 0;
-  background:
-    radial-gradient(ellipse 62% 46% at 50% 56%, rgba(255, 243, 220, 0.95) 0%, rgba(255, 222, 176, 0.5) 42%, transparent 72%),
-    radial-gradient(ellipse 120% 80% at 50% 50%, #2a1d14, #0f0a07 75%);
-  animation: einblenden 0.6s ease-out var(--lichtan) both;
+  background: radial-gradient(ellipse 62% 46% at 50% 56%, rgba(255, 243, 220, 0.95) 0%, rgba(255, 222, 176, 0.5) 42%, transparent 72%);
+  animation: einblenden 1.8s ease-out 0.7s both;
 }
 @keyframes einblenden {
   to {
@@ -499,7 +492,7 @@
   text-transform: uppercase;
   color: rgba(255, 236, 214, 0.7);
   opacity: 0;
-  animation: einblenden 0.5s ease-out calc(var(--lichtan) + 0.2s) both;
+  animation: einblenden 0.6s ease-out 0.5s both;
 }
 .fintro__kopf span {
   color: var(--kante, #ff9b3d);
@@ -538,9 +531,7 @@
   overflow: hidden;
 }
 .fintro__streifen {
-  animation:
-    abrollen 2.3s cubic-bezier(0.55, 0.05, 0.2, 1) 0.8s both,
-    film-hell 0.45s ease-out var(--lichtan) both;
+  animation: abrollen 2.3s cubic-bezier(0.55, 0.05, 0.2, 1) 0.8s both;
 }
 @keyframes abrollen {
   from {
@@ -548,47 +539,6 @@
   }
   to {
     transform: translateY(0);
-  }
-}
-@keyframes film-hell {
-  to {
-    background-color: var(--film, #0e0b0a);
-  }
-}
-
-/* Das Rotlicht liegt über allem, bis das Licht angeht. */
-.fintro__rot {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  background: radial-gradient(ellipse 130% 80% at 50% 0%, #ff5a3c 0%, #c4190b 46%, #4d0502 100%);
-  mix-blend-mode: multiply;
-  animation: ausblenden 0.35s ease-out var(--lichtan) both;
-}
-@keyframes ausblenden {
-  to {
-    opacity: 0;
-  }
-}
-.fintro__blitz {
-  position: absolute;
-  inset: 0;
-  z-index: 5;
-  pointer-events: none;
-  background: #fff8ec;
-  opacity: 0;
-  animation: blitz 0.6s ease-out var(--lichtan) both;
-}
-@keyframes blitz {
-  0% {
-    opacity: 0;
-  }
-  16% {
-    opacity: 0.8;
-  }
-  100% {
-    opacity: 0;
   }
 }
 .fintro__text {
@@ -601,7 +551,7 @@
   text-align: center;
   background: linear-gradient(180deg, transparent, rgba(16, 11, 8, 0.9) 48%);
   opacity: 0;
-  animation: hochkommen 0.6s var(--ease-out) calc(var(--lichtan) + 0.4s) both;
+  animation: hochkommen 0.7s var(--ease-out) 2.6s both;
 }
 @keyframes hochkommen {
   from {
@@ -637,14 +587,14 @@
   color: rgba(255, 255, 255, 0.45);
 }
 
-/* Der Streifen: Negative auf orangem Träger, Perforation an beiden Kanten. */
+/* Der Streifen: schwarzer Träger, durch die Perforation scheint der Leuchttisch. */
 .fstreifen {
   position: relative;
   display: flex;
   flex-direction: column;
   gap: 14px;
   padding: 12px 15% 14px;
-  background-color: var(--film-negativ, #a9582a);
+  background-color: var(--film, #0e0b0a);
 }
 .fstreifen::before,
 .fstreifen::after {
@@ -653,21 +603,15 @@
   top: 0;
   bottom: 0;
   width: 6.5%;
-  background-color: #2a0603;
+  background-color: var(--loch-licht, #fff1d6);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='22'%3E%3Crect x='0' y='6' width='10' height='11' rx='2.4'/%3E%3C/svg%3E") 0 0 / 100% 22px repeat-y;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='22'%3E%3Crect x='0' y='6' width='10' height='11' rx='2.4'/%3E%3C/svg%3E") 0 0 / 100% 22px repeat-y;
-  animation: loch-licht 0.5s ease-out var(--lichtan, 0s) both;
 }
 .fstreifen::before {
   left: 4%;
 }
 .fstreifen::after {
   right: 4%;
-}
-@keyframes loch-licht {
-  to {
-    background-color: var(--loch-licht, #fff1d6);
-  }
 }
 /* Der Anfang des Films: schmal zugeschnitten, hängt als Erstes heraus. */
 .fstreifen__lasche {
@@ -677,7 +621,8 @@
   top: 100%;
   height: 78px;
   background-color: inherit;
-  clip-path: polygon(0 0, 100% 0, 100% 18%, 64% 34%, 58% 100%, 4% 100%, 0 92%);
+  /* Weicher Schwung von voller auf halbe Breite, unten gerundet. */
+  clip-path: polygon(0 0, 100% 0, 100% 10%, 98% 18%, 92% 25%, 82% 30%, 70% 34%, 61% 39%, 56% 46%, 54% 55%, 54% 90%, 52% 96%, 48% 100%, 6% 100%, 2% 97%, 0 91%);
 }
 .fbild {
   position: relative;
@@ -687,30 +632,13 @@
   display: block;
   aspect-ratio: 2 / 3;
   overflow: hidden;
-  background: #3a1d0f;
+  background: #2a1d14;
 }
 .fbild__bild img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: invert(1) contrast(0.85) brightness(1.05);
-  animation: positiv 0.55s ease-out calc(var(--lichtan) + var(--k) * 0.09s) both;
-}
-/* Die orange Maske eines Farbnegativs. */
-.fbild__bild::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: #d77b30;
-  mix-blend-mode: multiply;
-  opacity: 0.78;
-  animation: ausblenden 0.55s ease-out calc(var(--lichtan) + var(--k) * 0.09s) both;
-}
-@keyframes positiv {
-  to {
-    filter: invert(0) contrast(1) brightness(1);
-  }
 }
 .fbild__nr,
 .fbild__rand {

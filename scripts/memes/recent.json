@@ -1,5 +1,5 @@
 {
-  "_info": "Geprüfte Ergänzungen vom 19. Oktober 2026. period bezeichnet belegte Verbreitung, nicht pauschal das Entstehungsjahr. source ist der vom Katalog genannte Vorlagen-/Herkunftslink. MIT gilt für Sammlungscode, nicht automatisch für Bilder. Upstream-Angaben wie fair-use sind keine freigegebene Bildlizenz. Bilddateien stammen ausschließlich von fest referenzierten öffentlichen GitHub-Sammlungen; keine Aufrufe an Imgflip beim Import oder im Spiel.",
+  "_info": "Geprüfte Ergänzungen vom 19. Oktober und 27. Dezember 2026. period bezeichnet belegte Verbreitung, nicht pauschal das Entstehungsjahr; bei Imgflip ist sie aus der fortlaufenden Vorlagennummer geschätzt. source ist der Vorlagen-/Herkunftslink, evidence der Beleg für die Aktualität. Bilder vom Oktober stammen von fest referenzierten GitHub-Sammlungen (catalog), die vom Dezember direkt von Imgflip bzw. Know Your Meme. Geladen wird nur beim Import; im Spiel wird keine dieser Seiten aufgerufen. MIT gilt für Sammlungscode, nicht automatisch für Bilder; upstream-Angaben wie fair-use sind keine freigegebene Bildlizenz.",
   "templates": [
     {
       "id": "absolute-cinema-blank",
@@ -303,6 +303,5020 @@
           "h": 0.2
         }
       ]
+    },
+    {
+      "id": "zero-days-without",
+      "name": "0 Days Without",
+      "image": "https://i.imgflip.com/72epa9.png",
+      "sha256": "6b1f45b0ae5a4f2085d23d0abbe7d7a87c1d662689e482ca8cc968ccd86f5590",
+      "source": "https://imgflip.com/meme/427308417/0-days-without-Lenny-Simpsons",
+      "period": "2023",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.36,
+          "y": 0.24,
+          "w": 0.6,
+          "h": 0.28,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        }
+      ]
+    },
+    {
+      "id": "megamind-peeking",
+      "name": "Megamind Peeking",
+      "image": "https://i.imgflip.com/64sz4u.png",
+      "sha256": "ed84bf23e3bad72062cabdc09f4e1c396b79fa0a7689203011d6990c61c4eb3b",
+      "source": "https://imgflip.com/meme/370867422/Megamind-peeking",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.03,
+          "y": 0.02,
+          "w": 0.94,
+          "h": 0.16
+        },
+        {
+          "x": 0.03,
+          "y": 0.82,
+          "w": 0.94,
+          "h": 0.16
+        }
+      ]
+    },
+    {
+      "id": "charlie-conspiracy",
+      "name": "Charlie Conspiracy",
+      "image": "https://i.imgflip.com/1itoun.jpg",
+      "sha256": "12f4d53622a1c6683de81ae3a199fc50aa4a646b1788b1a06844cadf15f9869a",
+      "source": "https://imgflip.com/meme/92084495/Charlie-Conspiracy-Always-Sunny-in-Philidelphia",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.03,
+          "y": 0.02,
+          "w": 0.94,
+          "h": 0.16
+        },
+        {
+          "x": 0.03,
+          "y": 0.82,
+          "w": 0.94,
+          "h": 0.16
+        }
+      ]
+    },
+    {
+      "id": "where-banana",
+      "name": "Where Banana",
+      "image": "https://i.imgflip.com/58eyvu.png",
+      "sha256": "2bf6f3bb870030a150dd5166f32e9fb5cc055ff80f84ff68379f96b1fa6219cf",
+      "source": "https://imgflip.com/meme/316466202/where-monkey",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.03,
+          "y": 0.02,
+          "w": 0.94,
+          "h": 0.16
+        },
+        {
+          "x": 0.03,
+          "y": 0.82,
+          "w": 0.94,
+          "h": 0.16
+        }
+      ]
+    },
+    {
+      "id": "flex-tape",
+      "name": "Flex Tape",
+      "image": "https://i.imgflip.com/2reqtg.png",
+      "sha256": "560eb4434c559286fde4a5eef09d0a8c134b7325bd8f0b231140dd7a2ec47de8",
+      "source": "https://imgflip.com/meme/166969924/Flex-Tape",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.55,
+          "y": 0.1,
+          "w": 0.43,
+          "h": 0.22
+        },
+        {
+          "x": 0.05,
+          "y": 0.62,
+          "w": 0.6,
+          "h": 0.2
+        }
+      ]
+    },
+    {
+      "id": "leo-laughing",
+      "name": "Leo Laughing",
+      "image": "https://i.imgflip.com/4acd7j.png",
+      "sha256": "079ac1e86c4d8fdf44a4ad50bb21950ba20c7f597c3e00492b9f4d54307f7c5a",
+      "source": "https://imgflip.com/meme/Laughing-Leo",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "hiding-from-terminator",
+      "name": "Hiding From Terminator",
+      "image": "https://i.imgflip.com/3po4m7.jpg",
+      "sha256": "0cd392a8efdf153fe56b9f865fe61fc4817666e85b1bc5709871438018ec59fd",
+      "source": "https://imgflip.com/meme/224514655/Anime-Girl-Hiding-from-Terminator",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.02,
+          "y": 0.02,
+          "w": 0.5,
+          "h": 0.16
+        },
+        {
+          "x": 0.3,
+          "y": 0.8,
+          "w": 0.68,
+          "h": 0.17
+        }
+      ]
+    },
+    {
+      "id": "sleeping-shaq",
+      "name": "Sleeping Shaq",
+      "image": "https://i.imgflip.com/1nck6k.jpg",
+      "sha256": "79056a9f1df0d891b6f07b06b5aa5120e1d2958f75cce343a679de129ffc5ddd",
+      "source": "https://imgflip.com/meme/Sleeping-Shaq",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.02,
+          "y": 0.02,
+          "w": 0.46,
+          "h": 0.46,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        },
+        {
+          "x": 0.02,
+          "y": 0.52,
+          "w": 0.46,
+          "h": 0.46,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        }
+      ]
+    },
+    {
+      "id": "grim-reaper-doors",
+      "name": "Grim Reaper Doors",
+      "image": "https://i.imgflip.com/1qg8fp.jpg",
+      "sha256": "5702842bc05996c99d4e3614796912869d7a9cf564eac6ddc44faaf9073dfd68",
+      "source": "https://imgflip.com/meme/104893621/Grim-Reaper-Knocking-Door",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.01,
+          "y": 0.3,
+          "w": 0.24,
+          "h": 0.28
+        },
+        {
+          "x": 0.26,
+          "y": 0.26,
+          "w": 0.26,
+          "h": 0.28
+        },
+        {
+          "x": 0.48,
+          "y": 0.5,
+          "w": 0.26,
+          "h": 0.24
+        },
+        {
+          "x": 0.72,
+          "y": 0.2,
+          "w": 0.27,
+          "h": 0.28
+        }
+      ]
+    },
+    {
+      "id": "something-of-a-scientist",
+      "name": "Something of a Scientist",
+      "image": "https://i.imgflip.com/27qxmb.jpg",
+      "sha256": "c2c4df1a6bfde2112d09ae9e74812b22d898e29544f783ad4ba45eb4e2ca4d94",
+      "source": "https://imgflip.com/meme/133946291/You-know-Im-something-of-a-scientist-myself",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "undertaker-behind",
+      "name": "Undertaker Behind",
+      "image": "https://i.imgflip.com/3vfrmx.jpg",
+      "sha256": "96ad807e20649f74aa6aca8bc833a7303b9d4be764c770b8d12e05f27608e20c",
+      "source": "https://imgflip.com/meme/234202281/AJ-Styles--Undertaker",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.12,
+          "y": 0.72,
+          "w": 0.44,
+          "h": 0.24
+        },
+        {
+          "x": 0.52,
+          "y": 0.03,
+          "w": 0.46,
+          "h": 0.24
+        }
+      ]
+    },
+    {
+      "id": "domino-effect",
+      "name": "Domino Effect",
+      "image": "https://i.imgflip.com/2oo7h0.jpg",
+      "sha256": "34293e1307df7bac3f3895c521ebef0bd7c0faad927477f05946ef9347053b93",
+      "source": "https://imgflip.com/meme/162372564/Domino-Effect",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.5,
+          "y": 0.03,
+          "w": 0.48,
+          "h": 0.22
+        },
+        {
+          "x": 0.02,
+          "y": 0.7,
+          "w": 0.46,
+          "h": 0.26
+        }
+      ]
+    },
+    {
+      "id": "we-are-not-the-same",
+      "name": "We Are Not the Same",
+      "image": "https://i.imgflip.com/5o32tt.png",
+      "sha256": "5160f18921ed7e98195512a21fecd9a260c0a754e2f2382c33b8702df49aeeeb",
+      "source": "https://imgflip.com/meme/342785297/Gus-Fring-we-are-not-the-same",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.03,
+          "y": 0.02,
+          "w": 0.94,
+          "h": 0.16
+        },
+        {
+          "x": 0.03,
+          "y": 0.82,
+          "w": 0.94,
+          "h": 0.16
+        }
+      ]
+    },
+    {
+      "id": "my-opponent-is",
+      "name": "My Opponent Is",
+      "image": "https://i.imgflip.com/5youx3.jpg",
+      "sha256": "c183fceaf08a661d94d9fc2f4dcd5c92b169ab4c497fa416dee6ce4a73207209",
+      "source": "https://imgflip.com/meme/360597639/whe-im-in-a-competition-and-my-opponent-is",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.02,
+          "y": 0.1,
+          "w": 0.96,
+          "h": 0.15,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        },
+        {
+          "x": 0.57,
+          "y": 0.38,
+          "w": 0.41,
+          "h": 0.13,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        }
+      ]
+    },
+    {
+      "id": "two-paths",
+      "name": "Two Paths",
+      "image": "https://i.imgflip.com/54d9lj.png",
+      "sha256": "de9188b71d241fbaa4f38fc374fc712d697fd8267dd0f73501ad04b039cf81f9",
+      "source": "https://imgflip.com/meme/309668311/Two-Paths",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.02,
+          "y": 0.44,
+          "w": 0.36,
+          "h": 0.2
+        },
+        {
+          "x": 0.62,
+          "y": 0.44,
+          "w": 0.36,
+          "h": 0.2
+        },
+        {
+          "x": 0.2,
+          "y": 0.84,
+          "w": 0.6,
+          "h": 0.14
+        }
+      ]
+    },
+    {
+      "id": "here-it-comes",
+      "name": "Here It Comes",
+      "image": "https://i.imgflip.com/2t8r9a.png",
+      "sha256": "1fadf50fcf723a8eb7c6653a9c73511a258e60131e4e45ddf70d30ed5ffc5d94",
+      "source": "https://imgflip.com/meme/170049790/Here-it-comes",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.03,
+          "y": 0.02,
+          "w": 0.94,
+          "h": 0.16
+        },
+        {
+          "x": 0.03,
+          "y": 0.82,
+          "w": 0.94,
+          "h": 0.16
+        }
+      ]
+    },
+    {
+      "id": "goose-chase",
+      "name": "Goose Chase",
+      "image": "https://i.imgflip.com/6l39r2.png",
+      "sha256": "1c1925253c9ee08bc08701230aa9cec2fc0d4430206088d5837272d1196d2266",
+      "source": "https://imgflip.com/meme/398221598/Goose-Chase",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.03,
+          "y": 0.05,
+          "w": 0.5,
+          "h": 0.38,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        },
+        {
+          "x": 0.32,
+          "y": 0.56,
+          "w": 0.65,
+          "h": 0.17,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        }
+      ]
+    },
+    {
+      "id": "cmon-do-something",
+      "name": "C'mon, Do Something",
+      "image": "https://i.imgflip.com/bwu6w.jpg",
+      "sha256": "240ae81592a66ae0816b7494235a3d0e9809417bd76e2ddd2d3c03e66f13b759",
+      "source": "https://imgflip.com/meme/20007896/cmon-do-something",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.42,
+          "y": 0.05,
+          "w": 0.55,
+          "h": 0.35,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        },
+        {
+          "x": 0.42,
+          "y": 0.76,
+          "w": 0.55,
+          "h": 0.2,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        }
+      ]
+    },
+    {
+      "id": "jarvis",
+      "name": "Jarvis",
+      "image": "https://i.imgflip.com/9ejgym.jpg",
+      "sha256": "52ba1a89d07a39ecea790f6eb4e507044e8f503e2e77aec2528ffd100727b574",
+      "source": "https://imgflip.com/meme/568618654/Jarvis-Template",
+      "period": "2024",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.03,
+          "y": 0.02,
+          "w": 0.94,
+          "h": 0.3,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        }
+      ]
+    },
+    {
+      "id": "moe-throws-barney",
+      "name": "Moe Throws Barney",
+      "image": "https://i.imgflip.com/34eewo.jpg",
+      "sha256": "65da583a50bbd4ecf1ff745c0b286532ae90618957e882ee73aaf427c43fff27",
+      "source": "https://imgflip.com/meme/188789496/Moe-throws-Barney",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.35,
+          "y": 0.21,
+          "w": 0.63,
+          "h": 0.11
+        },
+        {
+          "x": 0.02,
+          "y": 0.87,
+          "w": 0.6,
+          "h": 0.11
+        }
+      ]
+    },
+    {
+      "id": "long-day-at-the-factory",
+      "name": "Long Day At the Factory",
+      "image": "https://i.imgflip.com/ad31ut.jpg",
+      "sha256": "7bc34645c4186455f6c20eb5cb9d931b131a5234ec4fd45608f7aad32e79de3c",
+      "source": "https://imgflip.com/meme/626639141/Long-day-factory",
+      "period": "2025/2026",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.02,
+          "y": 0.02,
+          "w": 0.96,
+          "h": 0.18
+        },
+        {
+          "x": 0.01,
+          "y": 0.395,
+          "w": 0.35,
+          "h": 0.105,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        }
+      ]
+    },
+    {
+      "id": "wolverine-photo",
+      "name": "Wolverine Photo",
+      "image": "https://i.imgflip.com/s2zxn.jpg",
+      "sha256": "0d165956fbdeb02873eb33dff536e71132c96e7dad924b8955b962a5609f27cc",
+      "source": "https://imgflip.com/meme/47169131/Wolverine-Remember",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.32,
+          "y": 0.57,
+          "w": 0.36,
+          "h": 0.36,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        }
+      ]
+    },
+    {
+      "id": "dont-make-me-tap-the-sign",
+      "name": "Don't Make Me Tap the Sign",
+      "image": "https://i.imgflip.com/2equ7w.jpg",
+      "sha256": "e8670ce2f0c89c55a725ffdc08f3406833adf8cb877ea1df560aeb4694b8b02c",
+      "source": "https://imgflip.com/meme/145699196/Dont-make-me-tap-the-sign",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.15,
+          "y": 0.62,
+          "w": 0.72,
+          "h": 0.22,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        }
+      ]
+    },
+    {
+      "id": "second-breakfast",
+      "name": "Second Breakfast",
+      "image": "https://i.imgflip.com/7a9b3.jpg",
+      "sha256": "2f8b4049f943591640b9664c21eb5dfc896e4795fb28591554dbe952d323c403",
+      "source": "https://imgflip.com/meme/12235935/Second-Breakfast",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.03,
+          "y": 0.02,
+          "w": 0.94,
+          "h": 0.16
+        },
+        {
+          "x": 0.03,
+          "y": 0.82,
+          "w": 0.94,
+          "h": 0.16
+        }
+      ]
+    },
+    {
+      "id": "sure-grandma",
+      "name": "Sure Grandma",
+      "image": "https://i.imgflip.com/4flche.jpg",
+      "sha256": "9f8d5ec539a5012574dc76b63841336514dcf32b78ff36399137ad740fca83c2",
+      "source": "https://imgflip.com/meme/268054898/Sure-grandma-lets-get-you-to-bed",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.03,
+          "y": 0.02,
+          "w": 0.94,
+          "h": 0.16
+        },
+        {
+          "x": 0.03,
+          "y": 0.82,
+          "w": 0.94,
+          "h": 0.16
+        }
+      ]
+    },
+    {
+      "id": "dont-want-to-play-with-you",
+      "name": "I Don't Want to Play With You Anymore",
+      "image": "https://i.imgflip.com/38yapg.jpg",
+      "sha256": "82ed2499faa306fb574923613435145538e623781211f48e716b91c54b417af4",
+      "source": "https://imgflip.com/meme/196435636/I-dont-want-to-play-with-you-anymore",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "community-pizza",
+      "name": "Community Pizza",
+      "image": "https://i.imgflip.com/3w94cq.png",
+      "sha256": "020a148b796003370e614d33133825aa237095ac6464eed2a353d9ca4e9d856c",
+      "source": "https://imgflip.com/meme/235571786/Community-Fire-Pizza-Meme",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.03,
+          "y": 0.02,
+          "w": 0.94,
+          "h": 0.16
+        },
+        {
+          "x": 0.03,
+          "y": 0.82,
+          "w": 0.94,
+          "h": 0.16
+        }
+      ]
+    },
+    {
+      "id": "live-reaction",
+      "name": "Live Reaction",
+      "image": "https://i.imgflip.com/6u6ylb.png",
+      "sha256": "fc40af70ecb5892e3c81b63be88f1844aa27262de6813cdc18142b146864e98a",
+      "source": "https://imgflip.com/meme/413510303/Live-reaction",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.21,
+          "y": 0.02,
+          "w": 0.33,
+          "h": 0.17
+        },
+        {
+          "x": 0.05,
+          "y": 0.25,
+          "w": 0.9,
+          "h": 0.68
+        }
+      ]
+    },
+    {
+      "id": "why-cant-you-be-normal",
+      "name": "Why Can't You Be Normal?",
+      "image": "https://i.imgflip.com/50x2l1.jpg",
+      "sha256": "f2df475b477612fc2e148166d5ace1d0151257f720d5c661b56bee5fad428031",
+      "source": "https://imgflip.com/meme/303873877/Why-Cant-You-Just-Be-Normal",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "greedy-pipe-man",
+      "name": "Greedy Pipe Man",
+      "image": "https://i.imgflip.com/6fesx7.png",
+      "sha256": "150f8db1cbef2ae9bd18e4bfff37f08ff1cb0f1876baff5226601a79b8acb0c1",
+      "source": "https://imgflip.com/meme/388681963/Greedy-Pipe-Man",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.02,
+          "y": 0.02,
+          "w": 0.45,
+          "h": 0.15
+        },
+        {
+          "x": 0.52,
+          "y": 0.8,
+          "w": 0.46,
+          "h": 0.17
+        },
+        {
+          "x": 0.02,
+          "y": 0.8,
+          "w": 0.42,
+          "h": 0.17
+        }
+      ]
+    },
+    {
+      "id": "my-body-is-a-machine",
+      "name": "My Body Is a Machine",
+      "image": "https://i.imgflip.com/7auxhl.png",
+      "sha256": "03502f4b5ecf9c4ff7c3cf51c44f24df4fe3fe76245c2065407e40caf6d6749f",
+      "source": "https://imgflip.com/meme/441502473/My-body-is-machine",
+      "period": "2023",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.03,
+          "y": 0.49,
+          "w": 0.94,
+          "h": 0.15
+        },
+        {
+          "x": 0.03,
+          "y": 0.77,
+          "w": 0.94,
+          "h": 0.2
+        }
+      ]
+    },
+    {
+      "id": "hand-on-shoulder",
+      "name": "Hand on Shoulder",
+      "image": "https://i.imgflip.com/8cfr8i.jpg",
+      "sha256": "e3825e37aa6bfeda0e66a65586d853e8492cb1f4fdc9dd5767bbc4374f95b492",
+      "source": "https://imgflip.com/meme/504619938/Hand-on-shoulder-guy",
+      "period": "2023",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "patrick-to-do-list",
+      "name": "Patrick to Do List",
+      "image": "https://i.imgflip.com/43iacv.jpg",
+      "sha256": "aa6cc35171f552952336dbbc47c8fb590594faa9067da619d2962214957a438f",
+      "source": "https://imgflip.com/meme/247756783/patrick-to-do-list-actually-blank",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.34,
+          "y": 0.32,
+          "w": 0.28,
+          "h": 0.5,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        }
+      ]
+    },
+    {
+      "id": "car-salesman",
+      "name": "Car Salesman",
+      "image": "https://i.imgflip.com/2d3al6.jpg",
+      "sha256": "fff7c2d7e2f0738f1f4131813de10639879de6b4e6310a190b62c568966811a4",
+      "source": "https://imgflip.com/meme/Car-Salesman-Slaps-Roof-Of-Car",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "dinkleberg",
+      "name": "Dinkleberg",
+      "image": "https://i.imgflip.com/ukx.jpg",
+      "sha256": "9d10aaf4849feae0d898404348d4a81c67e697df116c8bf95aec20b599d0d787",
+      "source": "https://imgflip.com/meme/39633/Dinkleberg",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "mr-bean-waiting",
+      "name": "Mr Bean Waiting",
+      "image": "https://i.imgflip.com/21ajtl.jpg",
+      "sha256": "b38bc201f329a3b4e1e483344b5e4a4c48e10d2c55feb1d87c4b2b3003c54434",
+      "source": "https://imgflip.com/meme/123104217/Mr-bean-waiting",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.02,
+          "y": 0.01,
+          "w": 0.96,
+          "h": 0.15
+        }
+      ]
+    },
+    {
+      "id": "spongebob-burning-paper",
+      "name": "Spongebob Burning Paper",
+      "image": "https://i.imgflip.com/2bc2vf.jpg",
+      "sha256": "d528b9213c2ce7eba4c4cea74418c9662dd2fc8383618c1e091bf34c4ad0564b",
+      "source": "https://imgflip.com/meme/139971723/Spongebob-Burning-Paper",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.09,
+          "y": 0.07,
+          "w": 0.36,
+          "h": 0.35,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        }
+      ]
+    },
+    {
+      "id": "math-lady",
+      "name": "Math Lady",
+      "image": "https://i.imgflip.com/1c81c1.jpg",
+      "sha256": "4992cd1ceffd998cef3883e0fc68717856b74aee3e3cc7a419f62bdac7ff698c",
+      "source": "https://imgflip.com/meme/80996545/Math-ladyConfused-lady",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.03,
+          "y": 0.02,
+          "w": 0.94,
+          "h": 0.16
+        },
+        {
+          "x": 0.03,
+          "y": 0.82,
+          "w": 0.94,
+          "h": 0.16
+        }
+      ]
+    },
+    {
+      "id": "fellow-kids",
+      "name": "Fellow Kids",
+      "image": "https://i.imgflip.com/z2nqj.jpg",
+      "sha256": "9ff180a1cb2cd07aa6754b02fbdd9c67ceb98b5e2dbe4061ed0c355037fa0407",
+      "source": "https://imgflip.com/meme/58910635/Steve-Buscemi-Fellow-Kids",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "both-buttons",
+      "name": "Both Buttons",
+      "image": "https://i.imgflip.com/4qntuo.jpg",
+      "sha256": "88f483d693fa0efeef44fb27014bb138cc3055340e9c9922cb8a78f22d02f711",
+      "source": "https://imgflip.com/meme/286646496/Both-Buttons-Pressed",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.1,
+          "y": 0.06,
+          "w": 0.33,
+          "h": 0.2,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        },
+        {
+          "x": 0.5,
+          "y": 0.05,
+          "w": 0.33,
+          "h": 0.14,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        },
+        {
+          "x": 0.05,
+          "y": 0.84,
+          "w": 0.9,
+          "h": 0.14
+        }
+      ]
+    },
+    {
+      "id": "gentlemen-frog",
+      "name": "Gentlemen Frog",
+      "image": "https://i.imgflip.com/56p56k.jpg",
+      "sha256": "42d9b92fe58a960ab1a451b54a08ac2dc61f6efa99008f16fb687214f62125cc",
+      "source": "https://imgflip.com/meme/313581692/Gentlemen-it-is-with-great-pleasure-to-inform-you-that",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "yes-honey",
+      "name": "Yes Honey",
+      "image": "https://i.imgflip.com/42ej41.jpg",
+      "sha256": "0deaf06ac522de3b2c3445d47b4412a0fe117d7212d0691a7944de999551a84e",
+      "source": "https://imgflip.com/meme/245901889/Yes-Honey",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.02,
+          "y": 0.64,
+          "w": 0.46,
+          "h": 0.33,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        },
+        {
+          "x": 0.52,
+          "y": 0.64,
+          "w": 0.46,
+          "h": 0.33,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        }
+      ]
+    },
+    {
+      "id": "if-those-kids-could-read",
+      "name": "If Those Kids Could Read",
+      "image": "https://i.imgflip.com/40qhlp.png",
+      "sha256": "86b81678084c9d3e5a4de6231294631af12dfda8e23e2e8496f26f1c5ffb4618",
+      "source": "https://imgflip.com/meme/243100573/If-those-kids-could-read-theyd-be-very-upset",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.35,
+          "y": 0.06,
+          "w": 0.26,
+          "h": 0.29,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        }
+      ]
+    },
+    {
+      "id": "behind-the-tree",
+      "name": "Behind the Tree",
+      "image": "https://i.imgflip.com/38iqvl.png",
+      "sha256": "976a5b44e1e84b9c8662beb4504438236d593b2df63f19fc07b880b1d5372482",
+      "source": "https://imgflip.com/meme/195710097/Black-guy-hiding-behind-tree",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "silence-is-talking",
+      "name": "Silence Is Talking",
+      "image": "https://i.imgflip.com/8u0jmw.jpg",
+      "sha256": "49a18277a90a2b387fd85e45cb07b291f670c3abb30afe65ef3d1c71647279e6",
+      "source": "https://imgflip.com/meme/534143336/Silence-X-a-Y-is-talking",
+      "period": "2024",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.62,
+          "y": 0.01,
+          "w": 0.36,
+          "h": 0.1
+        },
+        {
+          "x": 0.11,
+          "y": 0.9,
+          "w": 0.44,
+          "h": 0.09
+        }
+      ]
+    },
+    {
+      "id": "ben-affleck-smoking",
+      "name": "Ben Affleck Smoking",
+      "image": "https://i.imgflip.com/2qx7sw.jpg",
+      "sha256": "22624c2b226eb427703f112c5a30bd1f6395562f792506a34ce318d973c74ace",
+      "source": "https://imgflip.com/meme/166152128/Ben-affleck-smoking",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.02,
+          "y": 0.01,
+          "w": 0.96,
+          "h": 0.14,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        }
+      ]
+    },
+    {
+      "id": "shadowy-place",
+      "name": "Shadowy Place",
+      "image": "https://i.imgflip.com/7yk6.jpg",
+      "sha256": "ed4197bfd2e3122ad115847ca4acf3e1894679c6f7afd3ed10017d9bbc5a8d4e",
+      "source": "https://imgflip.com/meme/Simba-Shadowy-Place",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.02,
+          "y": 0.22,
+          "w": 0.96,
+          "h": 0.1
+        },
+        {
+          "x": 0.02,
+          "y": 0.88,
+          "w": 0.96,
+          "h": 0.11
+        }
+      ]
+    },
+    {
+      "id": "cat-looks-inside",
+      "name": "Cat Looks Inside",
+      "image": "https://i.imgflip.com/7hyh5e.png",
+      "sha256": "626092fb6a1efd7ddfcd35ba9e4af76f6609c8b06fbb9021f759a19523df923c",
+      "source": "https://imgflip.com/meme/453425234/Cat-looks-inside",
+      "period": "2023",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.08,
+          "y": 0.0,
+          "w": 0.9,
+          "h": 0.105,
+          "c": "black",
+          "f": "thin",
+          "s": "none",
+          "a": "left"
+        },
+        {
+          "x": 0.08,
+          "y": 0.105,
+          "w": 0.9,
+          "h": 0.095,
+          "c": "black",
+          "f": "thin",
+          "s": "none",
+          "a": "left"
+        },
+        {
+          "x": 0.08,
+          "y": 0.2,
+          "w": 0.9,
+          "h": 0.105,
+          "c": "black",
+          "f": "thin",
+          "s": "none",
+          "a": "left"
+        }
+      ]
+    },
+    {
+      "id": "illusion-of-choice",
+      "name": "Illusion of Choice",
+      "image": "https://i.imgflip.com/2dhurg.jpg",
+      "sha256": "fa99e8696a2ec3aef32c474c2e57cced8d93fd4b02ef32afe273eba05542615b",
+      "source": "https://imgflip.com/meme/143600380/Illusion-of-free-choice",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.03,
+          "y": 0.45,
+          "w": 0.38,
+          "h": 0.2,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        },
+        {
+          "x": 0.62,
+          "y": 0.45,
+          "w": 0.36,
+          "h": 0.2,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        }
+      ]
+    },
+    {
+      "id": "get-in-loser",
+      "name": "Get In, Loser",
+      "image": "https://i.imgflip.com/h8066.jpg",
+      "sha256": "bb7101d4ab97a344356fbffd40ff4b4f610c5a40649f403a4f30dcd64312fd47",
+      "source": "https://imgflip.com/meme/28926942/Get-In-Loser",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "horse-drawing",
+      "name": "Horse Drawing",
+      "image": "https://i.imgflip.com/2siu6l.jpg",
+      "sha256": "efcf8807bebfb34c7c7eca8fe7cf139e93401b9dc6311399481700744a404858",
+      "source": "https://imgflip.com/meme/168840525/Horse-Drawing",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.02,
+          "y": 0.03,
+          "w": 0.46,
+          "h": 0.16,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        },
+        {
+          "x": 0.52,
+          "y": 0.82,
+          "w": 0.46,
+          "h": 0.16,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        }
+      ]
+    },
+    {
+      "id": "future-world-if",
+      "name": "Future World If",
+      "image": "https://i.imgflip.com/2ynjel.jpg",
+      "sha256": "1e2acbaf314e81151710cd0893cc1589f986cacdb8b991de71118b12426a8875",
+      "source": "https://imgflip.com/meme/179137533/The-future-world-if",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "dependency",
+      "name": "Dependency",
+      "image": "https://i.imgflip.com/5fuvmv.png",
+      "sha256": "f4a3dd64992c14b452e594eab60fe121d157410dd52ab291b4a8d99d3cc6ae7c",
+      "source": "https://imgflip.com/meme/328965799/XKCD-Dependency",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.1,
+          "y": 0.0,
+          "w": 0.8,
+          "h": 0.12,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        },
+        {
+          "x": 0.67,
+          "y": 0.72,
+          "w": 0.32,
+          "h": 0.22,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        }
+      ]
+    },
+    {
+      "id": "meats-back-on-the-menu",
+      "name": "Meats Back on the Menu",
+      "image": "https://i.imgflip.com/3kazes.png",
+      "sha256": "7eb07f097165575c2a7dce526d4ac25bdaa0e7456e8a88de7d2a7fe61ccf2b2c",
+      "source": "https://imgflip.com/meme/215503300/Looks-like-meats-back-on-the-menu-boys",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "somehow-returned",
+      "name": "Somehow Returned",
+      "image": "https://i.imgflip.com/5c3ivy.png",
+      "sha256": "5e8fa37353590d77d896b1969715b1147884e9886389595faeffc8abc69b92e9",
+      "source": "https://imgflip.com/meme/322650718/Somehow-Palpatine-returned",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "right-in-front-of-my",
+      "name": "Really? Right in Front of My …",
+      "image": "https://i.imgflip.com/7stvln.jpg",
+      "sha256": "73ee8282e40ed8c1283778cd396714f20aa8e91cfb0aefa7d3e161bab0b1407b",
+      "source": "https://imgflip.com/meme/471686459/Really-right-in-front-of-my",
+      "period": "2023",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.28,
+          "y": 0.09,
+          "w": 0.68,
+          "h": 0.13,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        }
+      ]
+    },
+    {
+      "id": "reaper-claw-machine",
+      "name": "Reaper Claw Machine",
+      "image": "https://i.imgflip.com/28ursg.jpg",
+      "sha256": "44e128fa1ee7c88542c5955427305323d455349c7fb83ad457821baa44b27a2e",
+      "source": "https://imgflip.com/meme/135804976/Grim-Reaper-Claw-Machine",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.03,
+          "y": 0.02,
+          "w": 0.94,
+          "h": 0.16
+        },
+        {
+          "x": 0.03,
+          "y": 0.82,
+          "w": 0.94,
+          "h": 0.16
+        }
+      ]
+    },
+    {
+      "id": "crying-wojak-vs-chad",
+      "name": "Crying Wojak vs. Chad",
+      "image": "https://i.imgflip.com/3umnr3.jpg",
+      "sha256": "15a33d06aa604e7d2e475c1a40cac123f00fc8166e1250f4a68968d01ee89962",
+      "source": "https://imgflip.com/meme/232844223/Soyboy-Vs-Yes-Chad",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.02,
+          "y": 0.72,
+          "w": 0.46,
+          "h": 0.26,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        },
+        {
+          "x": 0.52,
+          "y": 0.72,
+          "w": 0.46,
+          "h": 0.26,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        }
+      ]
+    },
+    {
+      "id": "millionaire-question",
+      "name": "Millionaire Question",
+      "image": "https://i.imgflip.com/2qkodw.jpg",
+      "sha256": "7e05f6af1af487c40f541d15232e8b0c9efc1c3c2f72c8ed5bac944cbf5f8f58",
+      "source": "https://imgflip.com/meme/165567092/Who-wants-to-be-a-millionaire",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.17,
+          "y": 0.645,
+          "w": 0.66,
+          "h": 0.1
+        },
+        {
+          "x": 0.17,
+          "y": 0.77,
+          "w": 0.3,
+          "h": 0.07
+        },
+        {
+          "x": 0.58,
+          "y": 0.77,
+          "w": 0.3,
+          "h": 0.07
+        },
+        {
+          "x": 0.17,
+          "y": 0.865,
+          "w": 0.3,
+          "h": 0.07
+        },
+        {
+          "x": 0.58,
+          "y": 0.865,
+          "w": 0.3,
+          "h": 0.07
+        }
+      ]
+    },
+    {
+      "id": "wake-up-babe",
+      "name": "Wake Up Babe",
+      "image": "https://i.imgflip.com/4b8w8q.jpg",
+      "sha256": "afc217ce0a08cf8ab8c1eb2c12a676f8d83256d619252b0e49bdd21a31130874",
+      "source": "https://imgflip.com/meme/260755514/Wake-Up-Babe",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "kermit-window",
+      "name": "Kermit Window",
+      "image": "https://i.imgflip.com/lukr1.jpg",
+      "sha256": "f1e25c88a6a22889699e3d9abcb399451ff3bea0e52b43fbd6f79db0344148aa",
+      "source": "https://imgflip.com/meme/36698509/kermit-window",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "will-appreciate-this",
+      "name": "Lucia Will Appreciate This",
+      "image": "https://i.imgflip.com/b6d64s.jpg",
+      "sha256": "f3ed24e9ad6f557481daecd4635bdeae9a9af627286f7c2cbe077cc9239efcd6",
+      "source": "https://imgflip.com/meme/675820108/Lucia-will-appreciate-this",
+      "period": "2025/2026",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.34,
+          "y": 0.27,
+          "w": 0.48,
+          "h": 0.18,
+          "f": "thin",
+          "s": "none"
+        },
+        {
+          "x": 0.24,
+          "y": 0.58,
+          "w": 0.56,
+          "h": 0.2,
+          "f": "thin",
+          "s": "none"
+        }
+      ]
+    },
+    {
+      "id": "suit-and-pajamas",
+      "name": "Suit and Pajamas",
+      "image": "https://i.imgflip.com/52atyz.png",
+      "sha256": "199b302e2ebe4ef02076c6a9005bc6b631b4af277e3c5c9e6ca05b5dad7e96ae",
+      "source": "https://imgflip.com/meme/306195515/Fernanfloo-Dresses-Up",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.02,
+          "y": 0.01,
+          "w": 0.96,
+          "h": 0.15,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        }
+      ]
+    },
+    {
+      "id": "homer-fat-back",
+      "name": "Homer Fat Back",
+      "image": "https://i.imgflip.com/2lhzmp.jpg",
+      "sha256": "bb52e26f2d2f3cd977f4cae47df6abe43e733c911dbf4ac2d3b9f4a9da35599b",
+      "source": "https://imgflip.com/meme/157043617/Homer-Simpsons-Back-Fat",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.02,
+          "y": 0.37,
+          "w": 0.96,
+          "h": 0.12
+        },
+        {
+          "x": 0.02,
+          "y": 0.87,
+          "w": 0.96,
+          "h": 0.12
+        }
+      ]
+    },
+    {
+      "id": "mercy-saves",
+      "name": "Mercy Saves",
+      "image": "https://i.imgflip.com/3p5foq.jpg",
+      "sha256": "25d5df3d1e311aae23d4a94270c5854e16dc6cecd29ae38c0d305499938ea551",
+      "source": "https://imgflip.com/meme/223642538/Overwatch-Mercy-Meme",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.02,
+          "y": 0.37,
+          "w": 0.96,
+          "h": 0.12
+        },
+        {
+          "x": 0.02,
+          "y": 0.87,
+          "w": 0.96,
+          "h": 0.12
+        }
+      ]
+    },
+    {
+      "id": "red-pill-blue-pill",
+      "name": "Red Pill Blue Pill",
+      "image": "https://i.imgflip.com/1e4lu0.jpg",
+      "sha256": "b9cb6231f3f2eda810f64896aa1e24bfcbf8d2d2369c18ef9979b46503c9d600",
+      "source": "https://imgflip.com/meme/84195720/Red-pill-blue-pill",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.02,
+          "y": 0.68,
+          "w": 0.46,
+          "h": 0.29
+        },
+        {
+          "x": 0.52,
+          "y": 0.68,
+          "w": 0.46,
+          "h": 0.29
+        }
+      ]
+    },
+    {
+      "id": "tony-soprano",
+      "name": "Tony Soprano",
+      "image": "https://i.imgflip.com/5cjn0w.png",
+      "sha256": "dba6a885fff66e5d8489b5439ddf96706dd8adac4ed2d0c61bc658a6769e82b4",
+      "source": "https://imgflip.com/meme/323402576/Tony-Soprano-in-this-house",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "brain-before-sleep",
+      "name": "Brain Before Sleep",
+      "image": "https://i.imgflip.com/34vt4i.jpg",
+      "sha256": "11d3bfd2bebe04f6dba11854df281893f7ab8b8e8f05f93d3eddf0d568acd6e4",
+      "source": "https://imgflip.com/meme/189601074/Brain-Before-Sleep",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.06,
+          "y": 0.05,
+          "w": 0.4,
+          "h": 0.13,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        },
+        {
+          "x": 0.53,
+          "y": 0.09,
+          "w": 0.19,
+          "h": 0.13,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        },
+        {
+          "x": 0.06,
+          "y": 0.53,
+          "w": 0.4,
+          "h": 0.13,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        }
+      ]
+    },
+    {
+      "id": "what-did-it-cost",
+      "name": "What Did It Cost",
+      "image": "https://i.imgflip.com/2f3izw.jpg",
+      "sha256": "eb82800b6e9a6454d78841f02c83e88e8f97dec158d89aeef71a6a76e0c43d00",
+      "source": "https://imgflip.com/meme/146291180/thanos-what-did-it-cost",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.02,
+          "y": 0.27,
+          "w": 0.46,
+          "h": 0.2
+        },
+        {
+          "x": 0.52,
+          "y": 0.27,
+          "w": 0.46,
+          "h": 0.2
+        },
+        {
+          "x": 0.02,
+          "y": 0.77,
+          "w": 0.46,
+          "h": 0.2
+        },
+        {
+          "x": 0.52,
+          "y": 0.77,
+          "w": 0.46,
+          "h": 0.2
+        }
+      ]
+    },
+    {
+      "id": "the-night-before",
+      "name": "The Night Before",
+      "image": "https://i.imgflip.com/a1wbkj.jpg",
+      "sha256": "4a97a50e1b1977d03d337a78dd3301a58e1d5c8c12720afe4f26b6440e282a62",
+      "source": "https://imgflip.com/meme/607849363/The-night-before",
+      "period": "2025/2026",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.49,
+          "y": 0.88,
+          "w": 0.49,
+          "h": 0.11
+        }
+      ]
+    },
+    {
+      "id": "ol-reliable",
+      "name": "Ol' Reliable",
+      "image": "https://i.imgflip.com/2bbctk.jpg",
+      "sha256": "2e99be20ce95c57a6866d54fd75c4eaa74f5ded31fdac9231d75b3633bf27b6c",
+      "source": "https://imgflip.com/meme/139937960/Ol-Reliable",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "days-since-last",
+      "name": "Days Since Last",
+      "image": "https://i.imgflip.com/7f647v.png",
+      "sha256": "750da155ccc06e6aeab86da4b370191adc8cd0415cc10ae3124f3e790e9390b7",
+      "source": "https://imgflip.com/meme/448742875/Futurama-Zero-Days-Since-Last-Blank",
+      "period": "2023",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.12,
+          "y": 0.56,
+          "w": 0.6,
+          "h": 0.2,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        }
+      ]
+    },
+    {
+      "id": "incoming-call",
+      "name": "Incoming Call",
+      "image": "https://i.imgflip.com/2byuiy.jpg",
+      "sha256": "3ea34808f3f8f5186b5177dbb0f75a9ce66775887cd4f83d3c24b3d35b276f2d",
+      "source": "https://imgflip.com/meme/141033994/Incoming-call",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.05,
+          "y": 0.07,
+          "w": 0.9,
+          "h": 0.14,
+          "f": "thin",
+          "s": "none"
+        }
+      ]
+    },
+    {
+      "id": "whats-my-purpose",
+      "name": "What's My Purpose?",
+      "image": "https://i.imgflip.com/1unckb.jpg",
+      "sha256": "55cfc117734e92f6b57747ed2818656be9b5344d8e6a7b0dc485b82029e36a76",
+      "source": "https://imgflip.com/meme/111944027/Whats-My-Purpose---Butter-Robot",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.02,
+          "y": 0.23,
+          "w": 0.96,
+          "h": 0.09
+        },
+        {
+          "x": 0.02,
+          "y": 0.56,
+          "w": 0.96,
+          "h": 0.09
+        },
+        {
+          "x": 0.02,
+          "y": 0.9,
+          "w": 0.96,
+          "h": 0.09
+        }
+      ]
+    },
+    {
+      "id": "two-wolves",
+      "name": "Inside You There Are Two Wolves",
+      "image": "https://i.imgflip.com/2w7sre.jpg",
+      "sha256": "4dfd9dbe47b52b6d5c2a01b730feb19181ac4c30f3c50d6da97b1285b75ff48d",
+      "source": "https://imgflip.com/meme/175043930/Inside-you-there-are-two-wolves",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.02,
+          "y": 0.79,
+          "w": 0.47,
+          "h": 0.19,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        },
+        {
+          "x": 0.51,
+          "y": 0.79,
+          "w": 0.47,
+          "h": 0.19,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        }
+      ]
+    },
+    {
+      "id": "crying-cat",
+      "name": "Crying Cat",
+      "image": "https://i.imgflip.com/p0a19.jpg",
+      "sha256": "73dba8b8e1b184a9ce044f892829dd0cccbc2e53d5b657c867fea3b75a56668f",
+      "source": "https://imgflip.com/meme/42003405/Crying-cat",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "dog-vs-werewolf",
+      "name": "Dog vs. Werewolf",
+      "image": "https://i.imgflip.com/2yrchx.png",
+      "sha256": "60f8d4b5193b63e05dfc2534af813f620942cb177de8f388ffb319f1047c5f9c",
+      "source": "https://imgflip.com/meme/179315205/dog-vs-werewolf",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.02,
+          "y": 0.82,
+          "w": 0.44,
+          "h": 0.16
+        },
+        {
+          "x": 0.52,
+          "y": 0.02,
+          "w": 0.46,
+          "h": 0.18
+        }
+      ]
+    },
+    {
+      "id": "i-fear-no-man",
+      "name": "I Fear No Man",
+      "image": "https://i.imgflip.com/1z6xa5.jpg",
+      "sha256": "3b4c46a686845534d64434047b4a7268f98e586ecb7ee8967e95cc445eb2a464",
+      "source": "https://imgflip.com/meme/119575805/I-fear-no-man",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.34,
+          "y": 0.69,
+          "w": 0.32,
+          "h": 0.28,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        }
+      ]
+    },
+    {
+      "id": "no-war-in-ba-sing-se",
+      "name": "There Is No War in Ba Sing Se",
+      "image": "https://i.imgflip.com/478zd5.png",
+      "sha256": "f7c940102219c1b7be14592e61ea5aa65efbb0052ede7ad19fbb53d2e0d27bf2",
+      "source": "https://imgflip.com/meme/254041097/There-is-no-war-in-ba-sing-se",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "math-is-math",
+      "name": "Math Is Math",
+      "image": "https://i.imgflip.com/39sjn7.png",
+      "sha256": "adee0b8401fb6461a2691808919f1f84363474608b148fdba208ae1dfd8cb72e",
+      "source": "https://imgflip.com/meme/197846899/Mr-incredible-mad",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "pink-guy-vs-bane",
+      "name": "Pink Guy vs. Bane",
+      "image": "https://i.imgflip.com/3ieqls.jpg",
+      "sha256": "3ff5f70ca0addce0826d320dd7c987fb56c4f13a79896d592a018c180fc2fd06",
+      "source": "https://imgflip.com/meme/212319280/Pink-Guy-vs-Bane",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.02,
+          "y": 0.72,
+          "w": 0.5,
+          "h": 0.14
+        },
+        {
+          "x": 0.5,
+          "y": 0.24,
+          "w": 0.48,
+          "h": 0.16
+        }
+      ]
+    },
+    {
+      "id": "squid-game-before-after",
+      "name": "Squid Game Before After",
+      "image": "https://i.imgflip.com/9985e5.jpg",
+      "sha256": "4e586d3f42596bc477e730d5ccbde2a80728e66b790fe5395b210c4fda483c5e",
+      "source": "https://imgflip.com/meme/559692365/Squid-Game-Season-1-vs-Season-2",
+      "period": "2024",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.02,
+          "y": 0.02,
+          "w": 0.46,
+          "h": 0.46,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        },
+        {
+          "x": 0.02,
+          "y": 0.52,
+          "w": 0.46,
+          "h": 0.46,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        }
+      ]
+    },
+    {
+      "id": "avatar-staring",
+      "name": "Avatar Staring",
+      "image": "https://i.imgflip.com/7bv2j9.jpg",
+      "sha256": "c984098f9fd63f8a9bd89c413249ad5754b5e61deae9f80b99914e56a989e790",
+      "source": "https://imgflip.com/meme/443188629/Avatar-guy",
+      "period": "2023",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "look-what-they-need",
+      "name": "Look What They Need",
+      "image": "https://i.imgflip.com/5d27ah.png",
+      "sha256": "75718976ebcc4fd2aef1357996dc34ab840efd2d897d35491319528bc3f2552e",
+      "source": "https://imgflip.com/meme/324268649/Look-What-They-Need-To-Mimic-A-Fraction-Of-Our-Power",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.03,
+          "y": 0.02,
+          "w": 0.52,
+          "h": 0.13
+        },
+        {
+          "x": 0.02,
+          "y": 0.54,
+          "w": 0.45,
+          "h": 0.2
+        }
+      ]
+    },
+    {
+      "id": "disappointed-cricket-fan",
+      "name": "Disappointed Cricket Fan",
+      "image": "https://i.imgflip.com/3mkotw.jpg",
+      "sha256": "88d0185b1d85f797b02824798544a71600afc534b0424506bee4e0e545ac12aa",
+      "source": "https://imgflip.com/meme/219315380/Disappointed-Man",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "straight-to-jail",
+      "name": "Straight to Jail",
+      "image": "https://i.imgflip.com/2k4lwy.jpg",
+      "sha256": "a5779e2c16d4aa8c7d1b81471708fe36c720ae11f6d5389e163bba7e2639ed0a",
+      "source": "https://imgflip.com/meme/154739698/Straight-to-Jail",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "thousand-yard-stare",
+      "name": "Thousand Yard Stare",
+      "image": "https://i.imgflip.com/7y9xe9.png",
+      "sha256": "ba95be385772191f96c5b1caeb991b47c5a355fd328e531939cdc8ecd2794640",
+      "source": "https://imgflip.com/meme/480833361/1000-yard-stare",
+      "period": "2023",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "im-in-danger",
+      "name": "I'm in Danger",
+      "image": "https://i.imgflip.com/27wm6h.jpg",
+      "sha256": "536c4322e776c40c3660b940039fede8066546a3df991af30ceb031cd981db97",
+      "source": "https://imgflip.com/meme/134211401/im-in-danger",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "buddy-the-elf",
+      "name": "Buddy the Elf",
+      "image": "https://i.imgflip.com/8lxz.jpg",
+      "sha256": "0f9d3ec2087f9ddf0893f79ef116601327243b8e125e741b04ecea8a10c19e19",
+      "source": "https://imgflip.com/meme/Buddy-The-Elf",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "buzz-clones",
+      "name": "Buzz Clones",
+      "image": "https://i.imgflip.com/5efyw6.png",
+      "sha256": "641b34594a36643004c170de20a5d2301752e46c3ef09e57377e6c5ba773ac1d",
+      "source": "https://imgflip.com/meme/326590566/Buzz-lightyear-clones",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.02,
+          "y": 0.37,
+          "w": 0.96,
+          "h": 0.12
+        },
+        {
+          "x": 0.02,
+          "y": 0.87,
+          "w": 0.96,
+          "h": 0.12
+        }
+      ]
+    },
+    {
+      "id": "trojan-horse",
+      "name": "Trojan Horse",
+      "image": "https://i.imgflip.com/2eb198.jpg",
+      "sha256": "031e048aa8df1d9ae12228062ac9d7aa3e9f1b29c63a608f6663924ac43552e6",
+      "source": "https://imgflip.com/meme/144961820/Trojan-Horse",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.02,
+          "y": 0.02,
+          "w": 0.48,
+          "h": 0.15
+        },
+        {
+          "x": 0.1,
+          "y": 0.48,
+          "w": 0.5,
+          "h": 0.12
+        },
+        {
+          "x": 0.6,
+          "y": 0.6,
+          "w": 0.38,
+          "h": 0.14
+        }
+      ]
+    },
+    {
+      "id": "this-is-worthless",
+      "name": "This Is Worthless",
+      "image": "https://i.imgflip.com/2jd0vg.jpg",
+      "sha256": "d7e62b0f226114553e3bb9286d28914a829ae2674695b53cadb1734beb04aa77",
+      "source": "https://imgflip.com/meme/153452716/This-is-Worthless",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.16,
+          "y": 0.13,
+          "w": 0.68,
+          "h": 0.26,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        }
+      ]
+    },
+    {
+      "id": "elmo-fire",
+      "name": "Elmo Fire",
+      "image": "https://i.imgflip.com/29s5ao.jpg",
+      "sha256": "cb200dee7ed150c45670d9435e4b766f303bb7a3ee23538678035bbc7a2dc881",
+      "source": "https://imgflip.com/meme/137362128/elmo-fire",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "goodfellas-laughing",
+      "name": "Goodfellas Laughing",
+      "image": "https://i.imgflip.com/s4f1k.jpg",
+      "sha256": "5c0994c4057409fb902e6f2af1f9146285e56a1cd974b1e209c00c256d8e81d9",
+      "source": "https://imgflip.com/meme/Good-Fellas-Hilarious",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "hulk-taco",
+      "name": "Hulk Taco",
+      "image": "https://i.imgflip.com/31umw7.jpg",
+      "sha256": "1705582a67a50c0df22a8420a0e7b0f6d41c5ca1b27d76506ddebb2b9ceb56e3",
+      "source": "https://imgflip.com/meme/184507495/Hulk-Taco",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "shocked-face",
+      "name": "Shocked Face",
+      "image": "https://i.imgflip.com/79tcop.jpg",
+      "sha256": "c7bac190708aec383b2c38e25d7821f8860bcea534c80bf31fb1d3bed0e6f4f0",
+      "source": "https://imgflip.com/meme/439749241/Surprised-Black-Guy",
+      "period": "2023",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "squidward-chair",
+      "name": "Squidward Chair",
+      "image": "https://i.imgflip.com/2vblx1.jpg",
+      "sha256": "f1dae96fc69cd284c1accd82fdd580fe316bc1012a71ec1d3737a99852202be7",
+      "source": "https://imgflip.com/meme/173542069/Squidward-chair",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.51,
+          "y": 0.02,
+          "w": 0.47,
+          "h": 0.46,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        },
+        {
+          "x": 0.51,
+          "y": 0.52,
+          "w": 0.47,
+          "h": 0.46,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        }
+      ]
+    },
+    {
+      "id": "in-the-room-with-us",
+      "name": "In the Room With Us",
+      "image": "https://i.imgflip.com/5s423z.png",
+      "sha256": "dddafbc94f038b0a4b96ab476a8023185d8d89cb6ecb0b422cacc5beeaa56182",
+      "source": "https://imgflip.com/meme/349549487/Are-they-in-the-room-with-us-right-now",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "be-honest",
+      "name": "Be Honest",
+      "image": "https://i.imgflip.com/882gmi.png",
+      "sha256": "4e5d633b1c23d48d0f5f5a4985e8a1b2ef178b167fedfa3a886724acda33af51",
+      "source": "https://imgflip.com/meme/497281194/Victoria-David-Beckham-Be-Honest",
+      "period": "2023",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.02,
+          "y": 0.24,
+          "w": 0.64,
+          "h": 0.09
+        },
+        {
+          "x": 0.02,
+          "y": 0.57,
+          "w": 0.64,
+          "h": 0.09
+        },
+        {
+          "x": 0.02,
+          "y": 0.9,
+          "w": 0.64,
+          "h": 0.09
+        }
+      ]
+    },
+    {
+      "id": "sign-cant-stop-me",
+      "name": "That Sign Can't Stop Me",
+      "image": "https://i.imgflip.com/2g28p6.jpg",
+      "sha256": "798cd243ba0f133aa0221244bf0bb24b6edaf97fdae94309f6e57a707fdadf37",
+      "source": "https://imgflip.com/meme/147910794/DW-Sign-Wont-Stop-Me-Because-I-Cant-Read",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.11,
+          "y": 0.09,
+          "w": 0.48,
+          "h": 0.28,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        }
+      ]
+    },
+    {
+      "id": "brilliant-but-i-like-this",
+      "name": "Brilliant But I Like This",
+      "image": "https://i.imgflip.com/29ator.jpg",
+      "sha256": "08d9adb19b410fb382875c8a8784d9ae0b07dd97dee0c45eee89e244c813850e",
+      "source": "https://imgflip.com/meme/136553931/This-Is-Brilliant-But-I-Like-This",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.02,
+          "y": 0.03,
+          "w": 0.5,
+          "h": 0.14
+        },
+        {
+          "x": 0.48,
+          "y": 0.53,
+          "w": 0.5,
+          "h": 0.14
+        }
+      ]
+    },
+    {
+      "id": "iceberg",
+      "name": "Iceberg",
+      "image": "https://i.imgflip.com/14nfmz.jpg",
+      "sha256": "2462eb35ef3d64dd16e020cbd278d6b45ba83c7d65d39dd8bcb0bbf36ade65ff",
+      "source": "https://imgflip.com/meme/68277995/iceberg",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.2,
+          "y": 0.02,
+          "w": 0.6,
+          "h": 0.12
+        },
+        {
+          "x": 0.15,
+          "y": 0.36,
+          "w": 0.7,
+          "h": 0.15
+        },
+        {
+          "x": 0.15,
+          "y": 0.56,
+          "w": 0.7,
+          "h": 0.15
+        },
+        {
+          "x": 0.15,
+          "y": 0.8,
+          "w": 0.7,
+          "h": 0.15
+        }
+      ]
+    },
+    {
+      "id": "gru-gun",
+      "name": "Gru Gun",
+      "image": "https://i.imgflip.com/3bovka.png",
+      "sha256": "d2abef1a153794130e626e50aeeb48b9e1ff3a0082666b7229ef5f434d795b30",
+      "source": "https://imgflip.com/meme/201034954/Gru-Gun",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "i-wake-up",
+      "name": "I Wake Up",
+      "image": "https://i.imgflip.com/7aopbz.png",
+      "sha256": "c4eeaf867fd3fd85f60b0d3791352ec343c3954451ddede7c4dd3d28d4996989",
+      "source": "https://imgflip.com/meme/441211967/i-wake-up-cat",
+      "period": "2023",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.13,
+          "y": 0.83,
+          "w": 0.74,
+          "h": 0.15,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        }
+      ]
+    },
+    {
+      "id": "and-just-like-that",
+      "name": "And Just Like That",
+      "image": "https://i.imgflip.com/we0ps.jpg",
+      "sha256": "8cb79bff821c64c8554c32879499f0ff399a170f2915ce987d540c62c6bf13b6",
+      "source": "https://imgflip.com/meme/And-Just-Like-That",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "thats-the-neat-part",
+      "name": "That's the Neat Part",
+      "image": "https://i.imgflip.com/5emlhy.png",
+      "sha256": "04c001c6c43d119bcea56397da97b47b3e2bb30d34fdd5b0754f235b60849e6c",
+      "source": "https://imgflip.com/meme/326899798/Thats-the-neat-part-you-dont",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.02,
+          "y": 0.37,
+          "w": 0.96,
+          "h": 0.12
+        },
+        {
+          "x": 0.02,
+          "y": 0.87,
+          "w": 0.96,
+          "h": 0.12
+        }
+      ]
+    },
+    {
+      "id": "patrick-smart-dumb",
+      "name": "Patrick Smart Dumb",
+      "image": "https://i.imgflip.com/3132hg.jpg",
+      "sha256": "b845bfb2620f740adc24fc35315111692044a202e256014b9d73743405be574c",
+      "source": "https://imgflip.com/meme/183221332/PAtrick-Smart-Dumb",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.02,
+          "y": 0.37,
+          "w": 0.96,
+          "h": 0.12
+        },
+        {
+          "x": 0.02,
+          "y": 0.87,
+          "w": 0.96,
+          "h": 0.12
+        }
+      ]
+    },
+    {
+      "id": "here-we-go-again",
+      "name": "Here We Go Again",
+      "image": "https://i.imgflip.com/2uxhp3.jpg",
+      "sha256": "2a59dc6dbe78e2700dc4bd5ddaa14a4cef1260623e38e6a597ba728e14cc1d70",
+      "source": "https://imgflip.com/meme/172883415/Here-we-go-again",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "giga-chad",
+      "name": "Giga Chad",
+      "image": "https://i.imgflip.com/35bdwf.jpg",
+      "sha256": "4888b29347683102882dca83fcee63d800352160e15974fbcfeabf16f091bb4e",
+      "source": "https://imgflip.com/meme/190327839/Giga-Chad",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "virgin-vs-chad",
+      "name": "Virgin vs. Chad",
+      "image": "https://i.imgflip.com/3xnk83.png",
+      "sha256": "7f188aa53fa0016a33dc5655ee552bef14841e08f2d31854a9d6d024ac9a5b16",
+      "source": "https://imgflip.com/meme/237925155/Virgin-vs-Chad",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.02,
+          "y": 0.02,
+          "w": 0.46,
+          "h": 0.22,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        },
+        {
+          "x": 0.52,
+          "y": 0.02,
+          "w": 0.46,
+          "h": 0.2,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        }
+      ]
+    },
+    {
+      "id": "bart-chalkboard",
+      "name": "Bart Chalkboard",
+      "image": "https://i.imgflip.com/106nxw.jpg",
+      "sha256": "a255b829e9594de934d5ffd5d9b3eb53ba9e70a34da3e03e092b0ee58d690344",
+      "source": "https://imgflip.com/meme/60777140/Bart-Simpson---chalkboard",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.05,
+          "y": 0.08,
+          "w": 0.75,
+          "h": 0.6,
+          "f": "thin",
+          "s": "none"
+        }
+      ]
+    },
+    {
+      "id": "me-and-the-boys",
+      "name": "Me and the Boys",
+      "image": "https://i.imgflip.com/320xfw.jpg",
+      "sha256": "4b8ac7e33b3ae65f90a4f509d5e8b723321b69d4c218308928c8649e86f6e67c",
+      "source": "https://imgflip.com/meme/Me-And-The-Boys",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.02,
+          "y": 0.02,
+          "w": 0.96,
+          "h": 0.2,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        }
+      ]
+    },
+    {
+      "id": "quick-adventure",
+      "name": "Quick Adventure",
+      "image": "https://i.imgflip.com/3e6gaq.png",
+      "sha256": "84429d8e357ad4a573f80e9127be001338404816af5ddd00a984acaf14149ea8",
+      "source": "https://imgflip.com/meme/205214210/20-minute-adventure-rick-morty",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "what-a-week",
+      "name": "What a Week",
+      "image": "https://i.imgflip.com/5irzal.png",
+      "sha256": "e8c943e2a8247da588f06367f2a459d042ce4d184cbd6c44520e6d0f9866686d",
+      "source": "https://imgflip.com/meme/333869421/What-a-week-huh",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.09,
+          "y": 0.09,
+          "w": 0.82,
+          "h": 0.17,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        },
+        {
+          "x": 0.09,
+          "y": 0.295,
+          "w": 0.56,
+          "h": 0.1,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        }
+      ]
+    },
+    {
+      "id": "what-have-you-done-billy",
+      "name": "What Have You Done Billy",
+      "image": "https://i.imgflip.com/2wkieh.png",
+      "sha256": "451a72557b48e601f4bf2458fb2d3fc5e3bc58c8c7e092fe249313f3c5810350",
+      "source": "https://imgflip.com/meme/175637033/Billy-What-Have-You-Done",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.05,
+          "y": 0.555,
+          "w": 0.39,
+          "h": 0.12,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        },
+        {
+          "x": 0.525,
+          "y": 0.55,
+          "w": 0.2,
+          "h": 0.16,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        }
+      ]
+    },
+    {
+      "id": "lisa-presentation",
+      "name": "Lisa Presentation",
+      "image": "https://i.imgflip.com/2baxar.jpg",
+      "sha256": "29ead3f4a6401c6fe160b08e133a43bc0d48dc664c1cdf2516e358eba4386b01",
+      "source": "https://imgflip.com/meme/139917843/Lisa-Simpsons-Presentation",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.17,
+          "y": 0.12,
+          "w": 0.66,
+          "h": 0.5,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        }
+      ]
+    },
+    {
+      "id": "third-place",
+      "name": "Third Place",
+      "image": "https://i.imgflip.com/3pne4m.png",
+      "sha256": "f6d0d79fd601bf333fd2738a97b2aa1d9a6470404602b283d1826a849e8c4d97",
+      "source": "https://imgflip.com/meme/224480326/3rd-Place-Celebration",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "a-sort-of-vibe",
+      "name": "A Sort of Vibe",
+      "image": "https://i.imgflip.com/74dsmr.png",
+      "sha256": "92b08ce317540dac46e742bacf671a22399d818756935ad0f337cbdcb6969280",
+      "source": "https://imgflip.com/meme/430625331/I-Bring-a-Sort-of-X-Vibe-to-the-Y",
+      "period": "2023",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.17,
+          "y": 0.1,
+          "w": 0.66,
+          "h": 0.07
+        },
+        {
+          "x": 0.37,
+          "y": 0.185,
+          "w": 0.55,
+          "h": 0.07
+        },
+        {
+          "x": 0.28,
+          "y": 0.275,
+          "w": 0.4,
+          "h": 0.07
+        }
+      ]
+    },
+    {
+      "id": "talking-to-a-wall",
+      "name": "Talking to a Wall",
+      "image": "https://i.imgflip.com/qkbjv.jpg",
+      "sha256": "517f8d94af121b2791af295db09b70c1a8d80f5a1e5ee8b7e8ab26cf45e8745e",
+      "source": "https://imgflip.com/meme/44618107/Talking-to-wall",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "weak-strong-spongebob",
+      "name": "Weak Strong Spongebob",
+      "image": "https://i.imgflip.com/2w2e5e.png",
+      "sha256": "fe81225b9c5c45d0a4466a902f65acd9b405d08560fb71892c46eb792889e84c",
+      "source": "https://imgflip.com/meme/174791714/Weak-vs-Strong-Spongebob",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.51,
+          "y": 0.02,
+          "w": 0.47,
+          "h": 0.46,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        },
+        {
+          "x": 0.51,
+          "y": 0.52,
+          "w": 0.47,
+          "h": 0.46,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        }
+      ]
+    },
+    {
+      "id": "fading-away",
+      "name": "Fading Away",
+      "image": "https://i.imgflip.com/1h2kbp.jpg",
+      "sha256": "dcb31aeabcab6b7eaf472a6932e9425f40a5f0ea6d5c306c6be0f135648da8d8",
+      "source": "https://imgflip.com/meme/89139301/disappearing",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "always-angry",
+      "name": "Always Angry",
+      "image": "https://i.imgflip.com/46pe8.jpg",
+      "sha256": "0ff9bc2c0771eb38ed00b67856c6007fe62242903ff07ae5891c4cce1526520b",
+      "source": "https://imgflip.com/meme/7031312/Thats-my-secret",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "shrek-five-minutes",
+      "name": "Shrek Five Minutes",
+      "image": "https://i.imgflip.com/2hiv1g.jpg",
+      "sha256": "200653ef7a93261af7a089535e4d7b648ac0703328a6f13e938e28a496bb6aba",
+      "source": "https://imgflip.com/meme/150365860/Shrek-For-Five-Minutes",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.02,
+          "y": 0.37,
+          "w": 0.96,
+          "h": 0.12
+        },
+        {
+          "x": 0.02,
+          "y": 0.87,
+          "w": 0.96,
+          "h": 0.12
+        }
+      ]
+    },
+    {
+      "id": "looking-up",
+      "name": "Looking Up",
+      "image": "https://i.imgflip.com/5blorg.jpg",
+      "sha256": "96720486b55f6fc3c9fdd9d03af7393d635d1a4482d303a72ffc1c8ba4b0d852",
+      "source": "https://imgflip.com/meme/321818524/willem-dafoe-looking-up",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "homer-sleeping",
+      "name": "Homer Sleeping",
+      "image": "https://i.imgflip.com/2rfd59.png",
+      "sha256": "554612c1ec393ee67ae807bfa8705b49199e8c63f9a9e55e1242f43f4cc535b7",
+      "source": "https://imgflip.com/meme/166998861/Homer-Simpson-sleeping-peacefully",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "cooked-dog",
+      "name": "Cooked Dog",
+      "image": "https://i.imgflip.com/9f27fe.png",
+      "sha256": "56f8e495cfc37f9d7700124d553ae0dc3c55bc9f529f8747f222ab98e5125c3f",
+      "source": "https://imgflip.com/meme/569492762/Dog-accepting-fate",
+      "period": "2024",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "ptsd-chihuahua",
+      "name": "PTSD Chihuahua",
+      "image": "https://i.imgflip.com/39791a.jpg",
+      "sha256": "f345fe727e93de114a693c793cc19ca296a5d9748d7236426c1389d9f5192985",
+      "source": "https://imgflip.com/meme/196853374/PTSD-Chihuahua",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "grinch-knee-surgery",
+      "name": "Grinch Knee Surgery",
+      "image": "https://i.imgflip.com/9agqnv.png",
+      "sha256": "df2bf65a229fd42dd5ad5f7123c26ae4483611f34f4053cfcd612df04af77955",
+      "source": "https://imgflip.com/meme/561772795/knee-surgery",
+      "period": "2024",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "let-me-in",
+      "name": "Let Me in",
+      "image": "https://i.imgflip.com/2tdam9.png",
+      "sha256": "e0b5cc8df8ff3914c55b7022f9391d87e962426e07a5841469cda01c84548858",
+      "source": "https://imgflip.com/meme/170261505/let-me-in",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "im-tired-boss",
+      "name": "I'm Tired, Boss",
+      "image": "https://i.imgflip.com/5urg88.png",
+      "sha256": "91e8883b0b853340a92d1f266123e79404a413bffce14d27ce6c649f49f205f3",
+      "source": "https://imgflip.com/meme/354000104/Im-tired-boss",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "skeletor-facts",
+      "name": "Skeletor Facts",
+      "image": "https://i.imgflip.com/5k2pmx.jpg",
+      "sha256": "2a671363acb3a7b52f4cd589df2d77cb6a9fcfe8d57f547419d0ee45ebb590b9",
+      "source": "https://imgflip.com/meme/336049737/Skeletor-disturbing-facts",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.02,
+          "y": 0.37,
+          "w": 0.96,
+          "h": 0.12
+        },
+        {
+          "x": 0.02,
+          "y": 0.87,
+          "w": 0.96,
+          "h": 0.12
+        }
+      ]
+    },
+    {
+      "id": "not-what-im-called",
+      "name": "Not What I'm Called",
+      "image": "https://i.imgflip.com/9tpn17.png",
+      "sha256": "1b88260e3e2c0232aa4f5a15fccaa2e9e99f8404780d99a1fb074073fcdcac40",
+      "source": "https://imgflip.com/meme/594100699/Hey-Guys---NOT-WHAT-IM-CALLED",
+      "period": "2025/2026",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.09,
+          "y": 0.2,
+          "w": 0.29,
+          "h": 0.15
+        }
+      ]
+    },
+    {
+      "id": "spongebob-waiting",
+      "name": "Spongebob Waiting",
+      "image": "https://i.imgflip.com/ba7o0.jpg",
+      "sha256": "5bf52926fc23ca1d47af7e7df6964015c3c50f70e6b13cf7afcb246271a29c9a",
+      "source": "https://imgflip.com/meme/18952272/Spongebob-Waiting",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "cant-hold-all-these",
+      "name": "Can't Hold All These",
+      "image": "https://i.imgflip.com/3gu6s.jpg",
+      "sha256": "e3b4c4ee8a827a96d38c9e4e727f600d22b752bb767bb0c4117b4302d72993c1",
+      "source": "https://imgflip.com/meme/Why-Cant-I-Hold-All-These-Limes",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "dont-think-about-you",
+      "name": "I Don't Think About You at All",
+      "image": "https://i.imgflip.com/1y4r75.jpg",
+      "sha256": "061eeec82fad4183d1597972a3845bfb4731f19a465f8c216c74af30ca47c69d",
+      "source": "https://imgflip.com/meme/117794993/I-dont-think-about-you-at-all-Mad-Men",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "pretending-to-be-happy",
+      "name": "Pretending to Be Happy",
+      "image": "https://i.imgflip.com/1nhqil.jpg",
+      "sha256": "c1da6c8bd80f55db25d3a912247d8c5cc4ead2a65c9082c89f10127294e4a036",
+      "source": "https://imgflip.com/meme/99924861/Pretending-To-Be-Happy-Hiding-Crying-Behind-A-Mask",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "floating-boy",
+      "name": "Floating Boy",
+      "image": "https://i.imgflip.com/2ndd7y.jpg",
+      "sha256": "4cfb35a8afa06e479d1a525b7c9a72a388871f9fccd4ea87b66b239740ead6c7",
+      "source": "https://imgflip.com/meme/160187182/floating-boy-chasing-running-boy",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.01,
+          "y": 0.62,
+          "w": 0.36,
+          "h": 0.16
+        },
+        {
+          "x": 0.45,
+          "y": 0.02,
+          "w": 0.53,
+          "h": 0.16
+        }
+      ]
+    },
+    {
+      "id": "i-wish-all-a-very",
+      "name": "I Wish All … a Very …",
+      "image": "https://i.imgflip.com/4xjduf.jpg",
+      "sha256": "1294f95cf4468f9fe9600840a4d8d34b1a12661d84761092e925f612f355f982",
+      "source": "https://imgflip.com/meme/298196439/I-wish-all-x-a-very-y",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.03,
+          "y": 0.18,
+          "w": 0.45,
+          "h": 0.24
+        },
+        {
+          "x": 0.03,
+          "y": 0.67,
+          "w": 0.45,
+          "h": 0.24
+        }
+      ]
+    },
+    {
+      "id": "farquaad-pointing",
+      "name": "Farquaad Pointing",
+      "image": "https://i.imgflip.com/3wxq2e.png",
+      "sha256": "b8e83c7c874ab458efd332d5f7e6ab776fad26b90ed7716bd4d66275d4abf66c",
+      "source": "https://imgflip.com/meme/236719670/Farquaad-Pointing",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "milk-carton",
+      "name": "Milk Carton",
+      "image": "https://i.imgflip.com/1b1qxe.jpg",
+      "sha256": "bba209ba4843aee732b015e7218dac80d7a7f081ff27a03f49914e82430188d6",
+      "source": "https://imgflip.com/meme/79023506/Milk-carton",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.35,
+          "y": 0.38,
+          "w": 0.47,
+          "h": 0.38,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        }
+      ]
+    },
+    {
+      "id": "soyjaks-pointing",
+      "name": "Soyjaks Pointing",
+      "image": "https://i.imgflip.com/5c15oj.png",
+      "sha256": "495c7c4752e821fc26632f859a685b93afff9e050df11ba68d494fd0f42256a6",
+      "source": "https://imgflip.com/meme/322540291/Soyjak-Pointing",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.34,
+          "y": 0.5,
+          "w": 0.4,
+          "h": 0.44,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        }
+      ]
+    },
+    {
+      "id": "lying-on-money",
+      "name": "Lying on Money",
+      "image": "https://i.imgflip.com/65w66.jpg",
+      "sha256": "ba7736db05f835e1db8f6f1eb5569f4ce662316c68739ce6d5243fc038ce4e18",
+      "source": "https://imgflip.com/meme/10352670/huell-money",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "just-woke-up",
+      "name": "Just Woke Up",
+      "image": "https://i.imgflip.com/5ajbfn.png",
+      "sha256": "b03e0c726fa33b94f50f622843dea570992907c03bbf5b320134720cf365a5c7",
+      "source": "https://imgflip.com/meme/320028323/Limmy-waking-up",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "joey-surprised",
+      "name": "Joey Surprised",
+      "image": "https://i.imgflip.com/3u3gv3.jpg",
+      "sha256": "6f89d973d659053c696b8da987832229bdf2ba2fdca1ad57a4c8c0e3614a2781",
+      "source": "https://imgflip.com/meme/231948831/Surprised-Joey",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.02,
+          "y": 0.02,
+          "w": 0.43,
+          "h": 0.46,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        },
+        {
+          "x": 0.02,
+          "y": 0.52,
+          "w": 0.43,
+          "h": 0.46,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        }
+      ]
+    },
+    {
+      "id": "now-thats-what-i-call",
+      "name": "Now That's What I Call",
+      "image": "https://i.imgflip.com/27gi06.jpg",
+      "sha256": "f34c55e2caef32ac30971c0699545e1ce2043d5748ea16a5e663fb329af84fd3",
+      "source": "https://imgflip.com/meme/133459494/Now-Thats-What-I-Call",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.17,
+          "y": 0.65,
+          "w": 0.66,
+          "h": 0.24,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        }
+      ]
+    },
+    {
+      "id": "wild-appeared",
+      "name": "Wild Appeared",
+      "image": "https://i.imgflip.com/3kmejr.jpg",
+      "sha256": "85bc00942544eb9482960665f8205a0af07c085c7e604b516dd06ebb87efc288",
+      "source": "https://imgflip.com/meme/216036135/Blank-Wild-Pokemon-Appears",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.28,
+          "y": 0.73,
+          "w": 0.67,
+          "h": 0.1,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        }
+      ]
+    },
+    {
+      "id": "x-but-y",
+      "name": "Don Draper Board",
+      "image": "https://i.imgflip.com/493goq.png",
+      "sha256": "3d92011295941445049fee1033d8d6c0c36804fce41112946c67ae89181299b6",
+      "source": "https://imgflip.com/meme/257142842/X-but-Y",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.57,
+          "y": 0.36,
+          "w": 0.25,
+          "h": 0.55,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        }
+      ]
+    },
+    {
+      "id": "cuphead-flower",
+      "name": "Cuphead Flower",
+      "image": "https://i.imgflip.com/3j3gvd.png",
+      "sha256": "6cc35c19bee6fb67ae0c3c97c5eefa0d8f34433d0b2601f0dae3e2a44fdfc112",
+      "source": "https://imgflip.com/meme/213473065/Cuphead-Flower",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.51,
+          "y": 0.02,
+          "w": 0.47,
+          "h": 0.46,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        },
+        {
+          "x": 0.51,
+          "y": 0.52,
+          "w": 0.47,
+          "h": 0.46,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        }
+      ]
+    },
+    {
+      "id": "been-84-years",
+      "name": "It's Been 84 Years",
+      "image": "https://i.imgflip.com/1j4app.jpg",
+      "sha256": "803536113c548cfba538a7ba8099ab092567bf76e9969215677949288eaa0828",
+      "source": "https://imgflip.com/meme/92579389/Titanic-84-years",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "guess-ill-die",
+      "name": "Guess I'll Die",
+      "image": "https://i.imgflip.com/1lj6ra.jpg",
+      "sha256": "4bf90445977b69a10384553e4314defcc7ab22b3e03d568818cbabe89ede60e2",
+      "source": "https://imgflip.com/meme/96633334/Guess-Ill-die",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "army-clown",
+      "name": "Army Clown",
+      "image": "https://i.imgflip.com/474kzy.png",
+      "sha256": "9620471cc39fa6ca02e2d3f8c4f6726efd3666affe5c0cc4897315dcefecef2a",
+      "source": "https://imgflip.com/meme/253835854/Army-clown",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "fine-ill-do-it-myself",
+      "name": "Fine, I'll Do It Myself",
+      "image": "https://i.imgflip.com/356zn0.png",
+      "sha256": "3891df1aaa2c9d0e4b5f0a61fe1af6a6d25f613d1a34116fe192c72041b596a1",
+      "source": "https://imgflip.com/meme/190122732/Fine-Ill-do-it-myself",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "leo-pointing",
+      "name": "Leo Pointing",
+      "image": "https://i.imgflip.com/3vtsmc.jpg",
+      "sha256": "815d35c46005cb4664ff35dd0520d2dbb90fdca391ba1c140300467131a19065",
+      "source": "https://imgflip.com/meme/234856740/Leonardo-DiCaprio-Pointing",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "pie-chart",
+      "name": "Pie Chart",
+      "image": "https://i.imgflip.com/3o6399.jpg",
+      "sha256": "65d4b700fac2c972988196eb0341ea52cdaf3a7e4ea250f0da48df01257518be",
+      "source": "https://imgflip.com/meme/221993469/Pie-Chart-Meme",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.02,
+          "y": 0.02,
+          "w": 0.58,
+          "h": 0.24,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        },
+        {
+          "x": 0.65,
+          "y": 0.15,
+          "w": 0.34,
+          "h": 0.13,
+          "c": "black",
+          "f": "thin",
+          "s": "none",
+          "a": "left"
+        },
+        {
+          "x": 0.65,
+          "y": 0.32,
+          "w": 0.34,
+          "h": 0.13,
+          "c": "black",
+          "f": "thin",
+          "s": "none",
+          "a": "left"
+        }
+      ]
+    },
+    {
+      "id": "venn-diagram",
+      "name": "Venn Diagram",
+      "image": "https://i.imgflip.com/43uae9.jpg",
+      "sha256": "647011c9252aada95e5dca78ba87269d388c5df29c74fa61bee324827a03d1c2",
+      "source": "https://imgflip.com/meme/248316705/venn-diagram",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.09,
+          "y": 0.3,
+          "w": 0.29,
+          "h": 0.38,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        },
+        {
+          "x": 0.405,
+          "y": 0.32,
+          "w": 0.19,
+          "h": 0.34,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        },
+        {
+          "x": 0.62,
+          "y": 0.3,
+          "w": 0.29,
+          "h": 0.38,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        }
+      ]
+    },
+    {
+      "id": "monkey-fight",
+      "name": "Monkey Fight",
+      "image": "https://i.imgflip.com/2et6ki.jpg",
+      "sha256": "3f0991ece4dafa7700f648a561075f6054f335d64403a15f276338f16c8c6d4d",
+      "source": "https://imgflip.com/meme/145808514/Simpsons-Monkey-Fight",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "peter-running-from-plane",
+      "name": "Peter Running From Plane",
+      "image": "https://i.imgflip.com/28od09.jpg",
+      "sha256": "5336eff0550628aaa324f27f9285890f92e846ad92b8c127046b7a41b0835d6c",
+      "source": "https://imgflip.com/meme/135505881/Peter-Griffin-running-away",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "so-you",
+      "name": "So You",
+      "image": "https://i.imgflip.com/2afyz6.jpg",
+      "sha256": "9a786e8f8a2af9da621d9ecbdf89f4171c32a5b0bffccca51abc77ca8356f8e3",
+      "source": "https://imgflip.com/meme/138473682/captain-america-so-you",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "perfectly-balanced",
+      "name": "Perfectly Balanced",
+      "image": "https://i.imgflip.com/303krn.jpg",
+      "sha256": "8c0b0bb3b9896cf5261b21c24c6548871d6c13feaf12cd77344a3151c34e49e2",
+      "source": "https://imgflip.com/meme/181565411/Thanos-perfectly-balanced-as-all-things-should-be",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "but-not-for-me",
+      "name": "Call an Ambulance – But Not for Me",
+      "image": "https://i.imgflip.com/3n5odv.jpg",
+      "sha256": "f72565e6ee062d18b3db1d6337635ade2989fc3d341e75f3dea67d1f6b437fac",
+      "source": "https://imgflip.com/meme/220294579/Call-an-ambulance-but-not-for-me",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "sisyphus",
+      "name": "Sisyphus",
+      "image": "https://i.imgflip.com/1i40lv.jpg",
+      "sha256": "a3d16da05858bcfab578999504ef3432c55d11c0dd79ab6f9746d1d6cc22d7e9",
+      "source": "https://imgflip.com/meme/90886675/Sisyphus",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.4,
+          "y": 0.2,
+          "w": 0.46,
+          "h": 0.22
+        },
+        {
+          "x": 0.48,
+          "y": 0.82,
+          "w": 0.5,
+          "h": 0.16
+        }
+      ]
+    },
+    {
+      "id": "doakes-stare",
+      "name": "Doakes Stare",
+      "image": "https://i.imgflip.com/a08h5x.png",
+      "sha256": "73ff0930d3053858bf6ff2ea4a9624051618530af012aa441dd94ff9c36c0645",
+      "source": "https://imgflip.com/meme/605057253/Doakes",
+      "period": "2025/2026",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "bugs-bunny-no",
+      "name": "Bugs Bunny No",
+      "image": "https://i.imgflip.com/34mv9a.png",
+      "sha256": "3d3776572d610e2ad16d998fbba03dc7299d5f43378e9c15f6031f4493c21252",
+      "source": "https://imgflip.com/meme/189183934/Bugs-Bunny-no",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "happy-vs-depressed",
+      "name": "Happy vs. Depressed",
+      "image": "https://i.imgflip.com/5l1ue4.jpg",
+      "sha256": "9d81a2d162144c2e4bd0cc1c006dc6e0395aad4dc07a4ce3f72c0e42a678bc11",
+      "source": "https://imgflip.com/meme/337688860/Happy-Wojak-vs-Depressed-Wojak",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.51,
+          "y": 0.02,
+          "w": 0.47,
+          "h": 0.46,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        },
+        {
+          "x": 0.51,
+          "y": 0.52,
+          "w": 0.47,
+          "h": 0.46,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        }
+      ]
+    },
+    {
+      "id": "arthur-fist",
+      "name": "Arthur Fist",
+      "image": "https://i.imgflip.com/1866qe.jpg",
+      "sha256": "b5791e3c38461be95cb3c2233ba1c0ffd59a19799b1072a69b9e682457839855",
+      "source": "https://imgflip.com/meme/Arthur-Fist",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "hank-happy-angry",
+      "name": "Hank Happy Angry",
+      "image": "https://i.imgflip.com/558cgx.jpg",
+      "sha256": "a419090469c11809e8b93a62e3c5c42e2caa8d6d90b1bc71acf7401e653d989b",
+      "source": "https://imgflip.com/meme/311118369/Dean-Norriss-reaction",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.02,
+          "y": 0.76,
+          "w": 0.46,
+          "h": 0.22
+        },
+        {
+          "x": 0.52,
+          "y": 0.76,
+          "w": 0.46,
+          "h": 0.22
+        }
+      ]
+    },
+    {
+      "id": "took-that-personally",
+      "name": "Took That Personally",
+      "image": "https://i.imgflip.com/4h9zjn.png",
+      "sha256": "a79e16870b5b588d102390d9c718b81ff3b8edf0d7fb45a91c867f9d8538f0b4",
+      "source": "https://imgflip.com/meme/270884147/and-I-took-that-personally",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "the-one-who-knocks",
+      "name": "The One Who Knocks",
+      "image": "https://i.imgflip.com/rgttq.jpg",
+      "sha256": "828456259d9d493528c1429425bf2d20994a13853e9d28112605c18f59c9f927",
+      "source": "https://imgflip.com/meme/46134782/I-am-the-one-who-knocks",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "breaking-news",
+      "name": "Breaking News",
+      "image": "https://i.imgflip.com/1b9i59.jpg",
+      "sha256": "6c3a7a5018f19adbb088d062a7203a8c6f8ed567925e868a8e415280db042c57",
+      "source": "https://imgflip.com/meme/79385373/cnn-breaking-news-template",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.05,
+          "y": 0.75,
+          "w": 0.79,
+          "h": 0.18,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        }
+      ]
+    },
+    {
+      "id": "squidward-wide-awake",
+      "name": "Squidward Wide Awake",
+      "image": "https://i.imgflip.com/2tk0zu.jpg",
+      "sha256": "aa83c062bab09e1bfb07580ac89ae098afaa191c78e34d054de0862d193650f0",
+      "source": "https://imgflip.com/meme/170575626/sleeping-Squidward",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.02,
+          "y": 0.02,
+          "w": 0.46,
+          "h": 0.46,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        },
+        {
+          "x": 0.02,
+          "y": 0.52,
+          "w": 0.46,
+          "h": 0.46,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        }
+      ]
+    },
+    {
+      "id": "oh-no-anyway",
+      "name": "Oh No! Anyway",
+      "image": "https://i.imgflip.com/42dddp.jpg",
+      "sha256": "db0d0320c9e9615828c4325bc4fb78245ae310b42f4bfefa87e95ae72e997f3a",
+      "source": "https://imgflip.com/meme/245847805/Oh-no-anyway",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "in-terms-of-money",
+      "name": "In Terms of Money",
+      "image": "https://i.imgflip.com/43hnos.jpg",
+      "sha256": "d2e723db3173fe7203a21d3d502c2cfca318b4d9843781e082eb886b23360c70",
+      "source": "https://imgflip.com/meme/247727404/In-terms-of-money-we-have-no-money",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "mine-seagulls",
+      "name": "Mine Seagulls",
+      "image": "https://i.imgflip.com/pphhe.jpg",
+      "sha256": "38c0987c8cf8b606e58280c08b81ee8771139dbb8a899a19188e5fa5a8d3475f",
+      "source": "https://imgflip.com/meme/43179458/Finding-Nemo-Seagulls",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "scared-cat",
+      "name": "Scared Cat",
+      "image": "https://i.imgflip.com/2hgfw.jpg",
+      "sha256": "adb24d75d3047e5cd997294e5713b8f590a002394a5cd0080fc4485db3b034a8",
+      "source": "https://imgflip.com/meme/Scared-Cat",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "knight-arrow",
+      "name": "Knight Arrow",
+      "image": "https://i.imgflip.com/3y41j1.png",
+      "sha256": "9af6699a7ca173bd9fcbdafaa39c9aecb408205cc7a8cec41f94912f56d4e7f9",
+      "source": "https://imgflip.com/meme/238694077/Knight-with-arrow-in-helmet",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.02,
+          "y": 0.37,
+          "w": 0.96,
+          "h": 0.12
+        },
+        {
+          "x": 0.02,
+          "y": 0.87,
+          "w": 0.96,
+          "h": 0.12
+        }
+      ]
+    },
+    {
+      "id": "whatcha-got-there",
+      "name": "Whatcha Got There?",
+      "image": "https://i.imgflip.com/2pohkv.jpg",
+      "sha256": "9d8f8d0d7aaf90052a3c7872204ae329174ec087c16f010538e277527cebfc5a",
+      "source": "https://imgflip.com/meme/164065279/Whatcha-Got-There",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "relieved-rdj",
+      "name": "Relieved RDJ",
+      "image": "https://i.imgflip.com/1a8qy1.jpg",
+      "sha256": "81427fcbff4520ada9962c0c575c709f13c187d73dee1b0f68858f971fe57286",
+      "source": "https://imgflip.com/meme/77670505/Relief",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "note-passing",
+      "name": "Note Passing",
+      "image": "https://i.imgflip.com/10dbf3.jpg",
+      "sha256": "4bae0c30a8c250161b4ffb3e4d4190c74bdb5fd7a738f196d8c7a5e0c6b38d89",
+      "source": "https://imgflip.com/meme/61087503/Note-passing",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.52,
+          "y": 0.62,
+          "w": 0.23,
+          "h": 0.24,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        }
+      ]
+    },
+    {
+      "id": "kurt-angle-stare",
+      "name": "Kurt Angle Stare",
+      "image": "https://i.imgflip.com/89148o.jpg",
+      "sha256": "8a7dd3f9c2b0684c6054a4ed64d0499e9dcb2476a18c717df617962a130d4c72",
+      "source": "https://imgflip.com/meme/498898104/Kurt-Angle-Stare",
+      "period": "2023",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "oh-dear-gorgeous",
+      "name": "Oh Dear Gorgeous",
+      "image": "https://i.imgflip.com/3hleko.png",
+      "sha256": "b000f52cc2c68d10b120f6c7d557de7b8c13dae0788c8ed5548601c700baed10",
+      "source": "https://imgflip.com/meme/210950664/Gordon-Ramsay-kids-vs-adults",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.02,
+          "y": 0.03,
+          "w": 0.46,
+          "h": 0.22
+        },
+        {
+          "x": 0.52,
+          "y": 0.03,
+          "w": 0.46,
+          "h": 0.22
+        }
+      ],
+      "sp": 1
+    },
+    {
+      "id": "smiling-beluga",
+      "name": "Smiling Beluga",
+      "image": "https://i.imgflip.com/95nlwz.jpg",
+      "sha256": "027e65856689ec5165fd60b38b8a28eb0e6157e2a6d855567f5a11859ca16dc5",
+      "source": "https://imgflip.com/meme/553695155/smiling-dolphin",
+      "period": "2024",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "nah-id-win",
+      "name": "Nah, I'd Win",
+      "image": "https://i.imgflip.com/86m21a.png",
+      "sha256": "fe15b2234820a7110177e236e82673a0fcfbe52d10c85c893651464608dfef85",
+      "source": "https://imgflip.com/meme/494836174/Nah-Id-Win",
+      "period": "2023",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.72,
+          "y": 0.1,
+          "w": 0.24,
+          "h": 0.52,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        }
+      ]
+    },
+    {
+      "id": "no-thanks-brain",
+      "name": "No Thanks Brain",
+      "image": "https://i.imgflip.com/7cqj7n.png",
+      "sha256": "f77cff1d8cad25939dd4e974edc7ee0f32334a0f18d42f2e32856062b8a5e130",
+      "source": "https://imgflip.com/meme/444656579/No-thanks-brain",
+      "period": "2023",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.05,
+          "y": 0.05,
+          "w": 0.45,
+          "h": 0.32,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        }
+      ]
+    },
+    {
+      "id": "brain-office-on-fire",
+      "name": "Brain Office on Fire",
+      "image": "https://i.imgflip.com/1jdj7f.jpg",
+      "sha256": "ca44bae4aeb25cb616c7bf9bf207478a8c8de05354b5163c44cf43a4f39191b0",
+      "source": "https://imgflip.com/meme/93010299/spongebob-fire",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "are-ya-winning-son",
+      "name": "Are Ya Winning, Son?",
+      "image": "https://i.imgflip.com/48q18o.jpg",
+      "sha256": "9eff160efecd17eeabb6df69e05330c901744748373d5af7a5de7b406c356742",
+      "source": "https://imgflip.com/meme/256516296/Are-ya-winning-son",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.48,
+          "y": 0.02,
+          "w": 0.5,
+          "h": 0.3,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        }
+      ]
+    },
+    {
+      "id": "mental-gymnastics",
+      "name": "Mental Gymnastics",
+      "image": "https://i.imgflip.com/2bj9am.jpg",
+      "sha256": "c4ea1ef257bc97134027d0ee7515a3ec5682bd3dd3888b3d16fa57d524557197",
+      "source": "https://imgflip.com/meme/140306638/Mental-Gymnastics",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.02,
+          "y": 0.0,
+          "w": 0.96,
+          "h": 0.13,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        },
+        {
+          "x": 0.02,
+          "y": 0.47,
+          "w": 0.96,
+          "h": 0.1,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        }
+      ]
+    },
+    {
+      "id": "i-am-speed",
+      "name": "I Am Speed",
+      "image": "https://i.imgflip.com/2wi9sx.png",
+      "sha256": "9ce9b2026695f4744c59d3eb30ddd45f075a7ccd3f7b3e19063ea5c90aaa9c2a",
+      "source": "https://imgflip.com/meme/175532577/I-am-speed",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "congratulations-dont-resist",
+      "name": "Congratulations, You Are Being Rescued",
+      "image": "https://i.imgflip.com/2wujso.png",
+      "sha256": "8dafb487264b0173c886b2ac9e86cc9d7c3b9712e26b4f5ed321a0c17242ab6f",
+      "source": "https://imgflip.com/meme/176105400/Congratulations-you-are-being-rescued-please-do-not-resist",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "confused-nick-young",
+      "name": "Confused Nick Young",
+      "image": "https://i.imgflip.com/oqii0.jpg",
+      "sha256": "e68e298b9d2f9cf79c1d461b6a7db8ae8ac8a53490e1e515f2f71b92a9f098a9",
+      "source": "https://imgflip.com/meme/41547816/Nick-Young",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "google-translate",
+      "name": "Google Translate",
+      "image": "https://i.imgflip.com/2odoio.jpg",
+      "sha256": "b56c28be0d8ca5822685e9bc51e3a211528fa04dca375a8b544fac677bbfc0b1",
+      "source": "https://imgflip.com/meme/161881440/Google-Translate",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.06,
+          "y": 0.24,
+          "w": 0.88,
+          "h": 0.15,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        },
+        {
+          "x": 0.1,
+          "y": 0.63,
+          "w": 0.8,
+          "h": 0.18,
+          "f": "thin",
+          "s": "none"
+        }
+      ]
+    },
+    {
+      "id": "but-god-said",
+      "name": "But God Said",
+      "image": "https://i.imgflip.com/269yli.jpg",
+      "sha256": "ebe57a014d577b7e56c899d70e194f2235736b7e92e3a1b2c60f122e435c37d1",
+      "source": "https://imgflip.com/meme/131474790/What-if-you-wanted-to-go-to-Heaven",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.53,
+          "y": 0.52,
+          "w": 0.45,
+          "h": 0.46,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        }
+      ]
+    },
+    {
+      "id": "awake-at-what-cost",
+      "name": "Awake At What Cost",
+      "image": "https://i.imgflip.com/3e5sun.png",
+      "sha256": "db3e3915238d2d2d3f6c81fe63f1da29e70b99974463eacef06f87b3f982e70d",
+      "source": "https://imgflip.com/meme/205183823/Im-awake-but-at-what-cost",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "free-real-estate",
+      "name": "Free Real Estate",
+      "image": "https://i.imgflip.com/24r48o.jpg",
+      "sha256": "a5f7f47e41226e7ed2e651f3c344367f2432939d2d2e4e43043a1a32362e5b65",
+      "source": "https://imgflip.com/meme/128916024/Its-Free-Real-Estate",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "trolley-problem",
+      "name": "Trolley Problem",
+      "image": "https://i.imgflip.com/1jrfrx.jpg",
+      "sha256": "2997e6d338ae842447a9a0457ff4ec18275632efb2ad0a763b52de4b68abfb81",
+      "source": "https://imgflip.com/meme/93659037/Trolley-Problem",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.64,
+          "y": 0.01,
+          "w": 0.35,
+          "h": 0.2,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        },
+        {
+          "x": 0.28,
+          "y": 0.74,
+          "w": 0.36,
+          "h": 0.24,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        }
+      ]
+    },
+    {
+      "id": "it-was-me-dio",
+      "name": "It Was Me, Dio!",
+      "image": "https://i.imgflip.com/a03nm.jpg",
+      "sha256": "462b3009accd667ee332ae031195eff2ed98a68b4dd709a1638244bc61ac7430",
+      "source": "https://imgflip.com/meme/16800898/But-it-was-me-Dio",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "vietnam-flashback-dog",
+      "name": "Vietnam Flashback Dog",
+      "image": "https://i.imgflip.com/3amgsb.jpg",
+      "sha256": "72308f9d24990cac3fd8b10038e3d948cc1cc18188f05339a09bfcf64335b033",
+      "source": "https://imgflip.com/meme/199242875/PTSD-dog",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "who-wants-change",
+      "name": "Who Wants Change",
+      "image": "https://i.imgflip.com/2wofd8.png",
+      "sha256": "de58605bf860e2ae4992d571675509130eb58a51e55edc1513a1aed77eec76d7",
+      "source": "https://imgflip.com/meme/175819724/Who-wants-change",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.2,
+          "y": 0.065,
+          "w": 0.44,
+          "h": 0.085,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        },
+        {
+          "x": 0.2,
+          "y": 0.565,
+          "w": 0.44,
+          "h": 0.085,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        }
+      ]
+    },
+    {
+      "id": "thinking-gorilla",
+      "name": "Thinking Gorilla",
+      "image": "https://i.imgflip.com/h62sv.jpg",
+      "sha256": "b57e0b20870d09e11bfdcd85096a6b2f038dca09ae74b37a765e13fd06f16a98",
+      "source": "https://imgflip.com/meme/28837039/Deep-Thoughts",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "sad-thumbs-up-cat",
+      "name": "Sad Thumbs Up Cat",
+      "image": "https://i.imgflip.com/3u04h5.jpg",
+      "sha256": "1a1cd71e2d9331949519e555fb495ea87d0e52844e7c9bb3426e96c6ab6b8b9a",
+      "source": "https://imgflip.com/meme/231792809/sad-thumbs-up-cat",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "gojo-vs-sukuna",
+      "name": "Gojo vs. Sukuna",
+      "image": "https://i.imgflip.com/8fie86.jpg",
+      "sha256": "43abc28fa4af608c5a020920742682ae2c7e7146b6d6831be4fb1105f8ddfffc",
+      "source": "https://imgflip.com/meme/509781894/gojo-vs-sukuna-meme-template",
+      "period": "2023",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.04,
+          "y": 0.3,
+          "w": 0.6,
+          "h": 0.12
+        },
+        {
+          "x": 0.36,
+          "y": 0.85,
+          "w": 0.6,
+          "h": 0.12
+        }
+      ]
+    },
+    {
+      "id": "impressive-very-nice",
+      "name": "Impressive. Very Nice.",
+      "image": "https://i.imgflip.com/5vmkt6.png",
+      "sha256": "7500457a31476436fdf52c350ee5eb3ce2e0ee7244639cf277441b69224c199d",
+      "source": "https://imgflip.com/meme/355452378/Impressive-very-nice",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "handsome-squidward",
+      "name": "Handsome Squidward",
+      "image": "https://i.imgflip.com/64ku.jpg",
+      "sha256": "cc2b54e78b54d87b3efd2df63cff19f87818df3a9e0984bbe2ec95b38ce56d61",
+      "source": "https://imgflip.com/meme/Squidward",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.02,
+          "y": 0.37,
+          "w": 0.96,
+          "h": 0.12
+        },
+        {
+          "x": 0.02,
+          "y": 0.87,
+          "w": 0.96,
+          "h": 0.12
+        }
+      ]
+    },
+    {
+      "id": "donald-duck-awake",
+      "name": "Donald Duck Awake",
+      "image": "https://i.imgflip.com/1fz8l0.jpg",
+      "sha256": "1abfdd7a1548a7b7b2e1f0598b5e83e7868672acc8f27021b9368e007dbc9be2",
+      "source": "https://imgflip.com/meme/87304500/sleepy-donald-duck-in-bed",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.02,
+          "y": 0.37,
+          "w": 0.96,
+          "h": 0.12
+        },
+        {
+          "x": 0.02,
+          "y": 0.87,
+          "w": 0.96,
+          "h": 0.12
+        }
+      ]
+    },
+    {
+      "id": "kylo-more",
+      "name": "Kylo More",
+      "image": "https://i.imgflip.com/3jgukd.png",
+      "sha256": "76d45a181eb48343f0f7be18a2f2f91f7fc5665f1a9837d1c75297d527c37d99",
+      "source": "https://imgflip.com/meme/214097341/Kylo-Ren-MORE",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "skill-100",
+      "name": "Skill 100",
+      "image": "https://i.imgflip.com/2s0mqs.png",
+      "sha256": "b55a9241aa7b7eb1f28a5a44ed7e85e4aa0202c3aa870fd20a37cabef66cfcd4",
+      "source": "https://imgflip.com/meme/167991076/Skyrim-skill-meme",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.05,
+          "y": 0.12,
+          "w": 0.6,
+          "h": 0.4,
+          "f": "thin",
+          "s": "none"
+        }
+      ]
+    },
+    {
+      "id": "i-am-inevitable",
+      "name": "I Am Inevitable",
+      "image": "https://i.imgflip.com/2zv92r.png",
+      "sha256": "44c10cc319734c80e858ac6d58970b37cdc8c0ea310c016c7f142301cd5e1e6c",
+      "source": "https://imgflip.com/meme/181177011/I-am-inevitable",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "started-blasting",
+      "name": "Started Blasting",
+      "image": "https://i.imgflip.com/3chkxk.jpg",
+      "sha256": "6169cdc91d42e3c7c13c8a6cc8d283ced2230da559b924e960d33fb4d623c6a5",
+      "source": "https://imgflip.com/meme/202374200/So-anyway-I-started-blasting",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.02,
+          "y": 0.02,
+          "w": 0.96,
+          "h": 0.22,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        }
+      ]
+    },
+    {
+      "id": "spongebob-panic",
+      "name": "Spongebob Panic",
+      "image": "https://i.imgflip.com/2a2eel.jpg",
+      "sha256": "c1ac13d22f7a796ceecacfc642c91a18b10a6a16f882f402016316bf86d7dd81",
+      "source": "https://imgflip.com/meme/137840493/spongebob-panic-inside",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "we-did-it-patrick",
+      "name": "We Did It Patrick",
+      "image": "https://i.imgflip.com/1y9667.jpg",
+      "sha256": "fa3021b0c510b8576f9b1e50abd6781c1abfa102ea27d406b063ed2d57d5e187",
+      "source": "https://imgflip.com/meme/118001023/We-did-it-Patrick-We-saved-the-City",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "bar": true
+    },
+    {
+      "id": "fun-facts-squidward",
+      "name": "Fun Facts Squidward",
+      "image": "https://i.imgflip.com/3ow9hz.jpg",
+      "sha256": "054674397100e3f421f22477e907907a9fd17754e8b855b73dbae2ade5f9b4df",
+      "source": "https://imgflip.com/meme/223214615/Fun-Facts-with-Squidward",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.03,
+          "y": 0.19,
+          "w": 0.52,
+          "h": 0.32,
+          "c": "black",
+          "f": "thin",
+          "s": "none"
+        }
+      ]
+    },
+    {
+      "id": "puss-in-boots-scared",
+      "name": "Puss in Boots Scared",
+      "image": "https://i.imgflip.com/76t9e0.jpg",
+      "sha256": "3d9a94c8584379103b5eef19a8d0f1282361de681ebf336c23083f2d9ed274af",
+      "source": "https://imgflip.com/meme/434706120/Puss-and-boots-scared",
+      "period": "2023",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "boxes": [
+        {
+          "x": 0.02,
+          "y": 0.05,
+          "w": 0.3,
+          "h": 0.38
+        },
+        {
+          "x": 0.6,
+          "y": 0.56,
+          "w": 0.38,
+          "h": 0.38
+        }
+      ]
+    },
+    {
+      "id": "shrek-running",
+      "name": "Shrek Running",
+      "image": "https://i.imgflip.com/5cxb8b.mp4",
+      "sha256": "a132a4f79b0d3508a84eddd83bc56465b4f4dab7145800e77ac3e83929a6feb7",
+      "source": "https://imgflip.com/meme/324040475/Shrek-running",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "frame": 0.88,
+      "bar": true
+    },
+    {
+      "id": "skinner-reading",
+      "name": "Skinner Reading",
+      "image": "https://i.imgflip.com/52b9vy.mp4",
+      "sha256": "d44a4d34a6c2432c35215c3e0f677030f3629abddba002fc8696405a4f29632f",
+      "source": "https://imgflip.com/meme/306216142/Chef-Skinner-Reading-a-Letter",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "frame": 1.6,
+      "bar": true
+    },
+    {
+      "id": "homer-into-bushes",
+      "name": "Homer Into Bushes",
+      "image": "https://i.imgflip.com/2txtm1.mp4",
+      "sha256": "9e045c26b6c8c680a5b7eb50e433fdb5085709f5d56ead75df106beba615e68e",
+      "source": "https://imgflip.com/meme/171219241/Homer-disappears-into-bush",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "frame": 1.63,
+      "bar": true
+    },
+    {
+      "id": "confused-travolta",
+      "name": "Confused Travolta",
+      "image": "https://i.imgflip.com/6dxklb.mp4",
+      "sha256": "3f42a64022e13f04773a26aa7c52175743bc0f7e8fe9e47671572b341564c9c2",
+      "source": "https://imgflip.com/meme/386198399/Confused-John-Travolta-Pulp-Fiction",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "frame": 1.18,
+      "bar": true
+    },
+    {
+      "id": "confused-monkey",
+      "name": "Confused Monkey",
+      "image": "https://i.imgflip.com/8gg6cb.mp4",
+      "sha256": "fb5a301fe02009fa0da93af92b090e07d9414646c76087d47aeb0d43a9172ac3",
+      "source": "https://imgflip.com/meme/511357979/Confused-Monkey",
+      "period": "2023",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "frame": 1.67,
+      "bar": true
+    },
+    {
+      "id": "pedro-pascal-crying",
+      "name": "Pedro Pascal Crying",
+      "image": "https://i.imgflip.com/5pzpm5.mp4",
+      "sha256": "ce6272af0d615fca81a4804c5c53f2d0554f960f5257d94c62ab7ea421e2b8a2",
+      "source": "https://imgflip.com/meme/345987437/Pedro-Pascal-crying",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "frame": 1.67,
+      "bar": true
+    },
+    {
+      "id": "odyssey-sirens",
+      "name": "The Odyssey: Sirens",
+      "image": "https://i.imgflip.com/axqk4y.mp4",
+      "sha256": "87111a76ce6a5620a95923371f2dc8634c7b813963921aec4ea294485c3472c2",
+      "source": "https://imgflip.com/meme/661328242/Odyssey-Sirens",
+      "period": "2025/2026",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "frame": 0.84,
+      "bar": true
+    },
+    {
+      "id": "penguin-pointing",
+      "name": "Penguin Pointing",
+      "image": "https://i.imgflip.com/49zsg9.mp4",
+      "sha256": "0d7e8578cbe3e20127beda69ed0abd328d27a20f3f832478ffed6fe7d60a653b",
+      "source": "https://imgflip.com/meme/258651081/Penguin-pointing-at-shipping-label",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "frame": 0.05,
+      "bar": true
+    },
+    {
+      "id": "grinch-running",
+      "name": "Grinch Running",
+      "image": "https://i.imgflip.com/7xzsdo.mp4",
+      "sha256": "79534f02d71a73e5bd859dbea016504d0554c567e7e36a2c050c21c41c7b8d83",
+      "source": "https://imgflip.com/meme/480360300/Grinch-running",
+      "period": "2023",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "frame": 0.97,
+      "bar": true
+    },
+    {
+      "id": "lion-king-yeet",
+      "name": "Lion King Yeet",
+      "image": "https://i.imgflip.com/4dm3co.mp4",
+      "sha256": "2b0b7c2c605ea9634b7ab1fc6ac63ceb3e60d6482f9fbc6e03ee0f133eae58d8",
+      "source": "https://imgflip.com/meme/264730488/Lion-king-yeet",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "frame": 0.83,
+      "bar": true
+    },
+    {
+      "id": "vince-crying",
+      "name": "Vince Crying",
+      "image": "https://i.imgflip.com/84e50d.mp4",
+      "sha256": "bc97171f7158845469bda1af343bc8319d1a4e38588b2d0e81cb04b7d6307ebc",
+      "source": "https://imgflip.com/meme/491107549/Vince-McMahon-Crying",
+      "period": "2023",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "frame": 1.67,
+      "bar": true
+    },
+    {
+      "id": "squid-game-win",
+      "name": "Squid Game Win",
+      "image": "https://i.imgflip.com/9yyek1.mp4",
+      "sha256": "9723c1e23deafe76eaa1bd2c3124b67a125e7ed44ae858eb5492781191b02b46",
+      "source": "https://imgflip.com/meme/602907697/squid-game",
+      "period": "2025/2026",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "frame": 0.6,
+      "bar": true
+    },
+    {
+      "id": "lizard-button",
+      "name": "Lizard Button",
+      "image": "https://i.imgflip.com/a2n8eu.mp4",
+      "sha256": "1b0852b8a44241abe4b17498d557dfe22a40857d19bd1653a21cef4589b0fff7",
+      "source": "https://imgflip.com/meme/609104982/Lizard-button",
+      "period": "2025/2026",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "frame": 1.1,
+      "bar": true
+    },
+    {
+      "id": "typing-cat",
+      "name": "Typing Cat",
+      "image": "https://i.imgflip.com/4bd1a0.mp4",
+      "sha256": "36e3230f8feab61cc265d1a15b0849509e2c67ef443ba9f260f130e2d888fa82",
+      "source": "https://imgflip.com/meme/260948664/Typing-kitty",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "frame": 0.33,
+      "bar": true
+    },
+    {
+      "id": "bateman-walking",
+      "name": "Bateman Walking",
+      "image": "https://i.imgflip.com/66o1m8.mp4",
+      "sha256": "e451d8cb5ce8520d85ce9f3a83dc9a48a0f59bfd289580531e493335272fc75a",
+      "source": "https://imgflip.com/meme/373996592/Bateman-walking",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "frame": 1.25,
+      "bar": true
+    },
+    {
+      "id": "big-bird-door",
+      "name": "Big Bird Door",
+      "image": "https://i.imgflip.com/6z6xoz.mp4",
+      "sha256": "5d99158834d77f4d0e55d347238611cfbfa05faef722af8f68d312bd1eeafe36",
+      "source": "https://imgflip.com/meme/421907219/Big-bird-kicks-down-a-door",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "frame": 1.55,
+      "bar": true
+    },
+    {
+      "id": "andy-dwyer-excited",
+      "name": "Andy Dwyer Excited",
+      "image": "https://i.imgflip.com/3ebbmz.mp4",
+      "sha256": "8141b86317381bcb6b9321cdcb14d7b70f90bbe34578f68365209f77f2518be8",
+      "source": "https://imgflip.com/meme/205441451/Andy-Dwyer-Excited",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "frame": 0.64,
+      "bar": true
+    },
+    {
+      "id": "kirby-eating",
+      "name": "Kirby Eating",
+      "image": "https://i.imgflip.com/4355ro.mp4",
+      "sha256": "24c8bc41eb4ab02a4f3c4e71a3b9802704dfd4775e8f87540348d7b5e92f8682",
+      "source": "https://imgflip.com/meme/247144308/Kirby-eating",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "frame": 0.33,
+      "bar": true
+    },
+    {
+      "id": "jordan-peele-sweating",
+      "name": "Jordan Peele Sweating",
+      "image": "https://i.imgflip.com/3hllcn.mp4",
+      "sha256": "5afa67a99f5e5127c898a976066b9a50c472440ba7f027b945242ca91f8862d5",
+      "source": "https://imgflip.com/meme/210959447/Sweating-Jordan-Peele",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "frame": 0.35,
+      "bar": true
+    },
+    {
+      "id": "black-cat-zoning-out",
+      "name": "Black Cat Zoning Out",
+      "image": "https://i.imgflip.com/7snbny.mp4",
+      "sha256": "a5dfc677f5d224067dc04b58ef1d0f3397472b471dd80e94552205b4cb21dbb3",
+      "source": "https://imgflip.com/meme/471380686/black-cat-zoning-out",
+      "period": "2023",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "frame": 1.67,
+      "bar": true
+    },
+    {
+      "id": "burning-money",
+      "name": "Burning Money",
+      "image": "https://i.imgflip.com/6g3wh7.mp4",
+      "sha256": "25e9f918a75aed1f2e8303071d6ac5b787142acceb1d38aa37ed0a24dbeb6cc0",
+      "source": "https://imgflip.com/meme/389852971/Burning-Money",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "frame": 0.15,
+      "bar": true
+    },
+    {
+      "id": "coffin-dance",
+      "name": "Coffin Dance",
+      "image": "https://i.imgflip.com/3xecsf.mp4",
+      "sha256": "0c3467479c673d8a4f4c3fd78dbcfe51f87ce012644af2c64360b3de498ee805",
+      "source": "https://imgflip.com/meme/237495615/Coffin-Dance",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "frame": 1.17,
+      "bar": true
+    },
+    {
+      "id": "john-cena-confused",
+      "name": "John Cena Confused",
+      "image": "https://i.imgflip.com/3uegvk.mp4",
+      "sha256": "7b47ef260e106869b5e818c90164db4b476cd49809af227db2d376ecd7a08200",
+      "source": "https://imgflip.com/meme/232462064/John-Cena-confuses",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "frame": 0.83,
+      "bar": true
+    },
+    {
+      "id": "security-monkey",
+      "name": "Security Monkey",
+      "image": "https://i.imgflip.com/6hjau6.mp4",
+      "sha256": "c7c588576635d48ad9900ea8ae28ae9f1393220fa172f0e872a21f5c42f70207",
+      "source": "https://imgflip.com/meme/392251038/Toy-Story-3-monkey-waiting",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "frame": 1.65,
+      "bar": true
+    },
+    {
+      "id": "sad-mario",
+      "name": "Sad Mario",
+      "image": "https://i.imgflip.com/8oilot.mp4",
+      "sha256": "fc5feb0cab6aca8f56f48d627b5b0064529231ba6548b8e822bb9f59faa314cc",
+      "source": "https://imgflip.com/meme/524908109/Sad-Mario-walk",
+      "period": "2023",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "frame": 0.84,
+      "bar": true
+    },
+    {
+      "id": "burning-skeleton",
+      "name": "Burning Skeleton",
+      "image": "https://i.imgflip.com/6j5m4g.mp4",
+      "sha256": "c9b2d65421208bdbded6f3f3dd1e3e03b48f5f14cd1172e03ff5bedda8425e4a",
+      "source": "https://imgflip.com/meme/394971712/skeleton-burning",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "frame": 0.17,
+      "bar": true
+    },
+    {
+      "id": "ronaldo-drinking",
+      "name": "Ronaldo Drinking",
+      "image": "https://i.imgflip.com/65exzi.mp4",
+      "sha256": "1e631e37753ed8d37c42c6bb5a76c1fffda22003e6a522502fdbe92647abdbbb",
+      "source": "https://imgflip.com/meme/371892366/Ronaldo-Drinking",
+      "period": "älter, Ende 2026 noch viel benutzt",
+      "evidence": "https://imgflip.com/memetemplates?sort=top-30-days (Dezember 2026)",
+      "frame": 1.62,
+      "bar": true
+    },
+    {
+      "id": "andy-closing-laptop",
+      "name": "Andy Closing Laptop",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/057/398/andycover.jpg",
+      "sha256": "4a8ff902af82b3cc0b2cef163fec0e288a2bc17fb83e9f8a49a9a2de5ec34c8b",
+      "source": "https://knowyourmeme.com/memes/andy-closing-laptop",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "anglerfish",
+      "name": "Anglerfish That Swam to the Surface",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/053/187/anglerfishcover.jpg",
+      "sha256": "acdb3f0a82dab6f87e917260747bf4302f91ce52df20ee8bed356c56018d7151",
+      "source": "https://knowyourmeme.com/memes/anglerfish-that-swam-to-the-surface-and-died",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "angry-bird-ear",
+      "name": "Angry Bird Ear",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/056/419/Angry_Bird_Ear_meme_banner.jpg",
+      "sha256": "9827af8db0ce4ddef9a677afb0d29c5ac1129526927e22dcc2b8f5153d4b312c",
+      "source": "https://knowyourmeme.com/memes/angry-bird-ear-angry-birds-ear",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true,
+      "crop": [
+        0,
+        0.1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "mackie-smirk",
+      "name": "Anthony Mackie's Smirk",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/053/245/anthony_mackie.jpg",
+      "sha256": "76ba3679a8e4f35f5d42bbbdef17acde0d106e93b987df2137259c81d81fe7ef",
+      "source": "https://knowyourmeme.com/memes/anthony-mackies-smirk",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "aura-farming",
+      "name": "Aura Farming",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/052/946/Aura_Farming_cover.jpg",
+      "sha256": "ef9d004cdc4011f5e51bf7ec25b244b8853c0669282088a4319e01199e5a12d5",
+      "source": "https://knowyourmeme.com/memes/aura-farming",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "bad-bunny-crying",
+      "name": "Bad Bunny Crying at the Grammys",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/056/250/bbcover.jpg",
+      "sha256": "69dec176ca26462eb942337d8fb2c9ef5a06b669b1de58c4bebddaeda3e21bfc",
+      "source": "https://knowyourmeme.com/memes/bad-bunny-crying-at-the-grammys",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "ballerina-cappuccina",
+      "name": "Ballerina Cappuccina",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/053/748/cover2.jpg",
+      "sha256": "2eaa941c76a639f161cdc5cfa017d1c48de63e871198eaa993a666dee0bf4074",
+      "source": "https://knowyourmeme.com/memes/ballerina-cappuccina-italian-brainrot",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "black-cat-clapping",
+      "name": "Black Cat Clapping",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/057/571/catclapcover.jpg",
+      "sha256": "49198781298035072a67fa5b0bb7e4d084b8f41a32c498d9a86dc44929a18f82",
+      "source": "https://knowyourmeme.com/memes/black-cat-clapping",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "bombardiro-crocodilo",
+      "name": "Bombardiro Crocodilo",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/053/420/Bombardiro_crocodilo_cover.jpg",
+      "sha256": "d0fd28750885a292cd3070723a0b11d1753b519c4aa853fa025c05c1a194f687",
+      "source": "https://knowyourmeme.com/memes/bombardiro-crocodilo-italian-brainrot",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "brr-brr-patapim",
+      "name": "Brr Brr Patapim",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/053/603/brr-brr-patapim.jpg",
+      "sha256": "61f89e4280b1a78246264fa0352af53effcf50be02ff7cca19ddf6fa10f4bbc2",
+      "source": "https://knowyourmeme.com/memes/brr-brr-patapim",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "but-you-cant-prove-it",
+      "name": "But You Can't Prove It",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/054/773/doakescover.jpg",
+      "sha256": "61276de67b722c4909f6de5d9468608e66f7269dd51e9d8ce78f5b2bbbea797f",
+      "source": "https://knowyourmeme.com/memes/but-you-cant-prove-it-james-doakes-reaction-images",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "cappuccino-assassino",
+      "name": "Cappuccino Assassino",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/053/991/cappu.jpg",
+      "sha256": "9de63d57c3345dcd32447db3246d8733439623b990d8427d36c44ec8949a9991",
+      "source": "https://knowyourmeme.com/memes/cappuccino-assassino-italian-brainrot",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "chicken-jockey",
+      "name": "Chicken Jockey",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/053/364/chicken-jockey.jpg",
+      "sha256": "e07c10b15f38b499b835aba94d97a00f8a93b5cc1e061c93fde4e8b535119f32",
+      "source": "https://knowyourmeme.com/memes/chicken-jockey-minecraft-movie",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "chimpanzini-bananini",
+      "name": "Chimpanzini Bananini",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/053/659/chimpanzini_bannanini.jpg",
+      "sha256": "361c6f461b50a6d2b9734ca4d64beb1045f154d64940d5826561db5c0d3412a0",
+      "source": "https://knowyourmeme.com/memes/chimpanzini-bananini",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "conan-hot-ones",
+      "name": "Conan O'Brien on Hot Ones",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/049/312/cover1.jpg",
+      "sha256": "105d52e16ad2bf1f316b48892f6699a7e1dd9c10fc48ee998a664931776c0879",
+      "source": "https://knowyourmeme.com/memes/conan-obrien-on-hot-ones",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "dancing-rat",
+      "name": "Dancing Rat",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/033/369/Dancing_Rat_0-25_screenshot.png",
+      "sha256": "f93748bcf2feeaced34f800d8f3962d9281d3316c1ef3d9ba48327f501c9d0c5",
+      "source": "https://knowyourmeme.com/memes/dancing-rat-3d-animation",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "director-christof",
+      "name": "Director Christof (Truman Show)",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/055/743/Director_Christof_Truman_Show_meme_banner_image.jpg",
+      "sha256": "2081d145ee0896e21ee9183a826a4306fe5a3bf06c69ca523a95c18ea651ef4d",
+      "source": "https://knowyourmeme.com/memes/director-christof-truman-show",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "drooling-cat-crowd",
+      "name": "Crowd of Drooling Cats",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/056/908/droolingcatscover.jpg",
+      "sha256": "512ad25de769a1884c9c75acbd12db5e447b7f9033736f322099de2a598114a7",
+      "source": "https://knowyourmeme.com/memes/drooling-cat-crowd-of-drooling-cats",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "why-would-i-deceive-you",
+      "name": "Why Would I Deceive You?",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/057/425/holmesfieldercover.jpg",
+      "sha256": "825bfa25938b81ba7369cd557628255814f20c5f55836028e9f3ce2a425f220f",
+      "source": "https://knowyourmeme.com/memes/elizabeth-holmes-and-nathan-fielder-why-would-i-deceive-you",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "ellie-smirk",
+      "name": "Ellie Smirk",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/055/677/ellie-smirk-meme.jpg",
+      "sha256": "46c3fbfbd61f3e8739d85d1d57146ac1548ce821f7d35ec804e33c14882a75f2",
+      "source": "https://knowyourmeme.com/memes/ellie-smirk",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "haaland-running",
+      "name": "Erling Haaland Running",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/057/019/Erling_Haaland_Running_Meme_banner_image.jpg",
+      "sha256": "29ddaa12dbd6ea1ff312897ce89dc8c3ae49bb2ec9d44a4f074567bff887193e",
+      "source": "https://knowyourmeme.com/memes/erling-haaland-running",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "everyone-get-in-the-car",
+      "name": "Everyone Get in the Car, We're Leaving",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/056/779/egitccover.jpg",
+      "sha256": "3a45cb1c401d9fcdddd7c2c7d3c5b4df4fd526b29d9ef712c1d89d6475bfe31e",
+      "source": "https://knowyourmeme.com/memes/everyone-get-in-the-car-were-leaving-this-town-now-hermit-purple",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "excuse-me-sir",
+      "name": "Excuse Me, Sir",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/056/843/butchereditscover.jpg",
+      "sha256": "f0f4ea174c2517e2dc3120a6f7be0f524b29775b42d7d0bbbf0f0ad693c57850",
+      "source": "https://knowyourmeme.com/memes/excuse-me-sir-billy-butcher-edits",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "fade-pig",
+      "name": "Fade Pig",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/055/644/Untitled_design_20251106_143548_0000.png",
+      "sha256": "b0643222e18401a688129cdeace26647c5834dfd20099613f6d0c2f896c5ee6d",
+      "source": "https://knowyourmeme.com/memes/fade-pig-buzz-cut-pig",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "family-guy-stairs",
+      "name": "Family Guy Running Down Stairs",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/056/663/fgruncover.jpg",
+      "sha256": "a0cfa51b288b4c9eacc98e8d4a1c60aad54672553c76bd2b213729f25b5c8b2c",
+      "source": "https://knowyourmeme.com/memes/family-guy-running-down-stairs",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "frigo-camelo",
+      "name": "Frigo Camelo",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/053/782/fcam.jpg",
+      "sha256": "3514961b771302b05906131ded6af463a97f09c51c0f3a3a6d51d9eebacaa2c7",
+      "source": "https://knowyourmeme.com/memes/frigo-camelo",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "geeked-patrick",
+      "name": "Geeked Patrick Star",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/056/430/gpcover.jpg",
+      "sha256": "98ec16d7a46a3d0e1ead077c7710e8ea59a77b27e696dd47117f67c28473f1e6",
+      "source": "https://knowyourmeme.com/memes/geeked-patrick-star-happy-patrick",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "grug",
+      "name": "Grug",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/054/089/grug-croods.jpg",
+      "sha256": "8b1590e3339050af24d2840775537c877e6e04e75d77dffe49d5717f9893774b",
+      "source": "https://knowyourmeme.com/memes/grug-the-croods",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "gucci-morty",
+      "name": "Gucci Morty",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/057/336/guccimortycover.jpg",
+      "sha256": "3d9401350d8333d738476ca7ec866cb9c4ac2975e0f56310c67651a12514ddff",
+      "source": "https://knowyourmeme.com/memes/gucci-morty",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "guy-pointing-at-himself",
+      "name": "Guy Pointing at Himself",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/054/242/guy-pointing-at-himself.jpg",
+      "sha256": "120e7c87f040e625ec1dbef67b9dc919d72a46b7be21e38df388dd74d0b477d3",
+      "source": "https://knowyourmeme.com/memes/guy-pointing-at-himself",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "guy-sipping-beer",
+      "name": "Guy Sipping Beer on a Couch",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/052/655/cover5.jpg",
+      "sha256": "3320f4f0cfa4b82ca2addf2e13b0f60e519f2e85d89463813730b52fb08f8bba",
+      "source": "https://knowyourmeme.com/memes/guy-sipping-beer-on-a-couch-stock-image",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "homelander-blowing",
+      "name": "Homelander Blowing",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/041/063/cover1.jpg",
+      "sha256": "ebc4c7bc61cbc8ec339d24b3fa6aab7515a03cc92cfb0cea681b0a668e3905ff",
+      "source": "https://knowyourmeme.com/memes/homelander-blowing",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "huss-huss-huss",
+      "name": "Huss Huss Huss",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/057/795/husscover1_.jpg",
+      "sha256": "6563f6621e23a2c7d6be3e6fdca4ab7b10d87d9147d90a2a0ebcad80f7b8025d",
+      "source": "https://knowyourmeme.com/memes/huss-slang",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "i-guess-bro",
+      "name": "I Guess, Bro",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/055/675/jon.jpg",
+      "sha256": "67da93418b5a0c4aa2e08e2e48eb66a021d504d85b16bdb6ba42db88c07cb782",
+      "source": "https://knowyourmeme.com/memes/i-guess-bro-jonah-hill-gif",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "talented-mice",
+      "name": "Interrupted by a Band of Talented Mice",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/052/722/band_of_mic.jpg",
+      "sha256": "b510f7d1b72217668daf7a839b53a6392fde7f68b3e26aba26cb0a4855e086e6",
+      "source": "https://knowyourmeme.com/memes/interrupted-by-a-band-of-talented-mice",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "invincible-are-you-sure",
+      "name": "Are You Sure?",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/053/545/are_you_suuure.jpg",
+      "sha256": "f6c8d5d0501794db12a9c7512fd69092c21d10afabe6f1db1e831c9afab5975c",
+      "source": "https://knowyourmeme.com/memes/invincible-are-you-sure-edits",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "speed-trying-not-to-laugh",
+      "name": "iShowSpeed Trying Not to Laugh",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/048/280/speed_trying_not_to_laugh.jpg",
+      "sha256": "8a32665e8eb63b28bab8f71d9eb46299278d0826924081b819034425187591ee",
+      "source": "https://knowyourmeme.com/memes/ishowspeed-smiling-trying-not-to-laugh",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "played-these-games-before",
+      "name": "I've Played These Games Before",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/052/683/ive-played-these-games-before.jpg",
+      "sha256": "e4281a13d4bdf02af8d00572da5fe2c3de024cca9ce5801bf069e47d1e44e2fc",
+      "source": "https://knowyourmeme.com/memes/ive-played-these-games-before",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "jessica-chastain-computer",
+      "name": "Jessica Chastain at the Computer",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/055/173/the-savant.jpg",
+      "sha256": "833a704fb1620c61f1998f93629950de4e94ce6da5328d66fa787ec8172abe12",
+      "source": "https://knowyourmeme.com/memes/jessica-chastain-at-the-computer-the-savant",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "jimothy-raccoon",
+      "name": "Jimothy the Raccoon",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/057/167/jimothycover.jpg",
+      "sha256": "9e30f4785a935cd1c11c7ee2e8ed951c42f4aa3c0e9e03088bc3e8931647a055",
+      "source": "https://knowyourmeme.com/memes/jimothy-the-raccoon",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "just-this-once",
+      "name": "Just This Once",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/057/341/justthisoncecover1.jpg",
+      "sha256": "b2218f3ed3480a1b67fed50082c426a70da54f6dfa135129fe3e962cd7bce7c8",
+      "source": "https://knowyourmeme.com/memes/just-this-once",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "say-drake",
+      "name": "Say, Drake",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/053/134/A55DC0B2-1817-4465-97EA-C3C9AD439F4D.jpeg",
+      "sha256": "413759fe6d6a7f8a44e2311a7f69f2e996bcd23880521813a93082d96f8d0bd4",
+      "source": "https://knowyourmeme.com/memes/kendrick-lamar-say-drake",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "la-peace",
+      "name": "That's La Peace",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/057/326/lapeacecover1.jpg",
+      "sha256": "74a02bfbb324d9c639aa71d0a17a333d4d4701fac6bd6dabd4434dfd3efe9303",
+      "source": "https://knowyourmeme.com/memes/la-peace",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "labubu-matcha-dubai",
+      "name": "Labubu Matcha Dubai Chocolate",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/054/640/labubu-matcha-dubai-chocolate.jpg",
+      "sha256": "e8e339c723dc3f083b8ac82f34efaa25965c600bce384c300e90bca4e172c8e7",
+      "source": "https://knowyourmeme.com/memes/labubu-matcha-dubai-chocolate",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "lock-em-up",
+      "name": "Lock 'Em Up",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/055/258/leu.jpg",
+      "sha256": "237322f2fa02b4558cf46acc43d93f6fd8fea96c0fe4d3570bfdd8d5ed26aa30",
+      "source": "https://knowyourmeme.com/memes/lock-em-up",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "monkey-flying-into-door",
+      "name": "Monkey Flying Into the Door",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/055/909/monkey-tornado-ai.jpg",
+      "sha256": "64c5d1ad01a0bfd0ea4ab00b56e1ea967e6a73c6044dd7c5c901516334dc905b",
+      "source": "https://knowyourmeme.com/memes/monkey-flying-into-tornado-ai-gif",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "montoya-por-favor",
+      "name": "Montoya, Por Favor!",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/053/091/montoya_por_favor.jpg",
+      "sha256": "009bc5b264a034e2d8e33c6e87c6b3b94278473b82ba2249a0666fbf61090618",
+      "source": "https://knowyourmeme.com/memes/montoya-por-favor",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "nikki-frowning",
+      "name": "Nikki Frowning",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/056/919/hyglatcover.jpg",
+      "sha256": "ae03d0d08c75fb7f167ed16cdf123e5082d014fe73faf42dda36f1ca5fdb9075",
+      "source": "https://knowyourmeme.com/memes/nikki-frowning-obsession-how-your-girlfriend-looks-at-you",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "not-quite-my-tempo",
+      "name": "Not Quite My Tempo",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/055/653/not-quite-my-tempo.jpg",
+      "sha256": "35cccb33cebbba919e3007c9c188b5834174e6bb1ff60a5aa53ad6b5b7b1fdee",
+      "source": "https://knowyourmeme.com/memes/not-quite-my-tempo",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "ok-garmin",
+      "name": "OK Garmin, Video speichern",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/054/840/okgcomplete.jpg",
+      "sha256": "b3296d3f3f661c35d4fc8884e08aa3e525ab8e2a9aef10e21ad990507d24cd13",
+      "source": "https://knowyourmeme.com/memes/ok-garmin-video-speichern",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "penguin-to-the-mountains",
+      "name": "Penguin Walking Toward the Mountains",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/056/159/Lonely_Penguin_Mountain_meme_banner_image.jpg",
+      "sha256": "4e69522257ec38d6727b40afa114a398e0720e84306e6cfa119f57ab77d56f5e",
+      "source": "https://knowyourmeme.com/memes/penguin-walking-toward-mountain-nihilist-penguin",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "pigeon-doctor",
+      "name": "Pigeon Doctor",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/056/368/pigeoncover.jpg",
+      "sha256": "c10843916f22ad8b804fe50c6777fabd951a01aabaee83645d3a3817701bbb3c",
+      "source": "https://knowyourmeme.com/memes/pigeon-doctor-walking-down-hallway",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "punch-the-monkey",
+      "name": "Punch the Monkey",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/056/350/punchcover1.jpg",
+      "sha256": "81abe17b18e266bcfd6b3039412b1663d66a53786d2e08fcb0dd66f49e0d4366",
+      "source": "https://knowyourmeme.com/memes/punch-the-monkey-ichikawa-city-zoo",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "randy-marsh",
+      "name": "Randy Marsh vs.",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/057/603/wubcover.jpg",
+      "sha256": "5a231bceb41cccb8b55dd294c74edb4dfa1fffa8393c3bc3c0ae20458ba13f48",
+      "source": "https://knowyourmeme.com/memes/randy-marsh-vs-whats-up-brah",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "beggars-out-of-here",
+      "name": "Somebody Get These Beggars Out of Here",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/057/198/Somebody_Get_These_Beggars_Out_Of_Here_meme_banner_image.jpg",
+      "sha256": "d4ab6f5bb7a55458aa27614ed0fe015b0390cc96da982495443a9d97dc3a0067",
+      "source": "https://knowyourmeme.com/memes/robert-pattinson-somebody-get-these-beggars-out-of-here",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "rumi-kimbap",
+      "name": "Rumi Sniffing Kimbap",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/054/623/kimbap.jpg",
+      "sha256": "df985fefb602916738ce9144e4a8cc549aeeaa26887181a303936a1f0c55d364",
+      "source": "https://knowyourmeme.com/memes/rumi-sniffing-kimbap-k-pop-demon-hunters",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "skeleton-shield",
+      "name": "Skeleton Banging on Shield",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/056/003/skeletoncover.jpg",
+      "sha256": "e8423c77888a7cd18c5b3cb21e9191d612891e35f5e77116dac76ebe49d915a5",
+      "source": "https://knowyourmeme.com/memes/skeleton-banging-shield",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "snow-leopard-paws",
+      "name": "Snow Leopard Paws",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/057/688/Screenshot_2026-10-29_132139.png",
+      "sha256": "849eb359105113094416c670a7ff771c01857f0c1ff8633344151246809d39e4",
+      "source": "https://knowyourmeme.com/memes/snow-leopard-paws-at-you",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "cunningham-pointing",
+      "name": "Sophie Cunningham Pointing",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/057/044/sccover.jpg",
+      "sha256": "cd629cd8dbb0bbdeccb40f3d6dc82dcfac53a09f57503a937a5cabba87ee81ea",
+      "source": "https://knowyourmeme.com/memes/sophie-cunningham-pointing",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "spongebob-big-guy",
+      "name": "SpongeBob Big Guy Pants",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/055/735/spongebob-big-guy-pants-okay.jpg",
+      "sha256": "621dcc4ab52e10dc3ac245e79927c5875c2c450d77a57976b074d32adfb5a263",
+      "source": "https://knowyourmeme.com/memes/spongebob-big-guy-pants-okay",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "spongebob-driving-crazy",
+      "name": "SpongeBob Driving Crazy",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/056/170/spongecover1.jpg",
+      "sha256": "1e75813e406127431187ea43208ef4635f8d2c304859a7c3e3d82e3a22f5e32a",
+      "source": "https://knowyourmeme.com/memes/spongebob-driving-crazy",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "four-squidwards",
+      "name": "Four Squidwards",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/056/652/squidwardcover.jpg",
+      "sha256": "2e425907da0fa71ca81708b9fe553554a7b1ba331800f9092c053984fb5699ae",
+      "source": "https://knowyourmeme.com/memes/squidward-when-you-have-a-friend",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "stay-in-character",
+      "name": "Stay in Character!",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/057/069/Stay_In_Character_meme_banner_image.jpg",
+      "sha256": "eb47cf06516684164b2239e37fcdcaa53a08a4c8e26718b24f59c6324fdb0499",
+      "source": "https://knowyourmeme.com/memes/stay-in-character-backrooms",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "steve-harrington",
+      "name": "Steve Harrington Drawing",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/056/067/stevecover.jpg",
+      "sha256": "8d5180861d7652f1b12a089086a2e098df1c370a230228447d3be5bed5775e07",
+      "source": "https://knowyourmeme.com/memes/steve-harrington-drawing",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "lava-chicken",
+      "name": "Steve's Lava Chicken",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/053/769/lavachickencover.jpg",
+      "sha256": "a908f9a5d7ae08f700c5c476667d0228b10b5d361dc140b0e9ea1e6c29d7a20c",
+      "source": "https://knowyourmeme.com/memes/steves-lava-chicken",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "the-backrooms",
+      "name": "The Backrooms",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/029/775/cover4.jpg",
+      "sha256": "3c31305cce2de111e4837301e5c7655c0b855f38d7ef2757914bf3903ccc9a3f",
+      "source": "https://knowyourmeme.com/memes/the-backrooms",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "thinking-monkey",
+      "name": "Thinking Monkey",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/054/834/thinking.jpg",
+      "sha256": "fc90df0f7c7e2a18fe72c0be1db9a634ee7f9c2950cb6fed719fd45ba7d061ac",
+      "source": "https://knowyourmeme.com/memes/thinking-monkey",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "tole-tole-cat",
+      "name": "Tole Tole Cat",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/048/255/Tole_Tole_Cat.jpg",
+      "sha256": "90eee54447e1dd91e48a5b323f77ad04bb64ae96ee1c47458e7e0c9004fb690f",
+      "source": "https://knowyourmeme.com/memes/tole-tole-cat-mei-mei-cat",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true,
+      "crop": [
+        0,
+        0,
+        0.49,
+        1
+      ]
+    },
+    {
+      "id": "tony-stark-head-turn",
+      "name": "Tony Stark Head Turn",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/057/558/Tony_Stark_Looking_meme_banner.jpg",
+      "sha256": "15ab3c5bc4552dfd1fd522a242634dc51aae151359f29bab09ac1fcc38f48c12",
+      "source": "https://knowyourmeme.com/memes/tony-stark-head-turn-iron-man-looking",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "tra-la-la-spongebob",
+      "name": "Tra La La SpongeBob",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/057/618/Screenshot_2026-10-14_153526.png",
+      "sha256": "9fbfd5539850937b3462929dfcd380ed7353b186e44a580f97cfa002a66586a3",
+      "source": "https://knowyourmeme.com/memes/tra-la-la-spongebob",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "tralalero-tralala",
+      "name": "Tralalero Tralala",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/053/192/tralalero_tral.jpg",
+      "sha256": "39b744bdd3d8882b0dc5ccc1ef7f6580291e2e07d55e6cbe4c92cb20d0a2ad33",
+      "source": "https://knowyourmeme.com/memes/tralalero-tralala",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true,
+      "crop": [
+        0,
+        0,
+        0.505,
+        1
+      ]
+    },
+    {
+      "id": "tung-tung-tung-sahur",
+      "name": "Tung Tung Tung Sahur",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/053/559/tung_tung_tung_sahur.jpg",
+      "sha256": "df1c26e9bc7edafca0158945b017878587a4716852654cba0c6a7586c3be9d44",
+      "source": "https://knowyourmeme.com/memes/tung-tung-tung-sahur",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "tungsten-cube",
+      "name": "Tungsten Cube",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/057/012/tcube.jpg",
+      "sha256": "c9d9cd9c0c5c0e14a44fd19946a6679357c24625158ebed2fcf1348bfc3ce409",
+      "source": "https://knowyourmeme.com/memes/tungsten-cube",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "umi-with-a-candle",
+      "name": "Umi Walking With a Candle",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/055/890/umi-walking-with-a-candle.jpg",
+      "sha256": "693c456ceca90f56f602389afb697faef06beef6c4fdee65e3187fb16f132f45",
+      "source": "https://knowyourmeme.com/memes/umi-walking-with-a-candle",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "wabi-sabi",
+      "name": "It's Got Wabi-Sabi",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/055/732/wabi-sabi.jpg",
+      "sha256": "3c2d75c0abea4428645ba2da0e9dd943ab679bdb4f5770456db54d8c75cc2ae4",
+      "source": "https://knowyourmeme.com/memes/wabi-sabi",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "weapons-run",
+      "name": "Weapons Run",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/055/083/weaponsruncover.jpg",
+      "sha256": "11abc37046f114f19c5b3630a3157f5654c1ce05972f1ac52967bd703e84a2a5",
+      "source": "https://knowyourmeme.com/memes/weapons-run",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "what-sin",
+      "name": "What Sin Do You Relish the Most?",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/054/468/whatsincover.jpg",
+      "sha256": "a5a3c40c890fbcc9c0828a8246b17c319e92854606d64378ea0bc300f2e85ad6",
+      "source": "https://knowyourmeme.com/memes/what-sin-do-you-relish-the-most",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "whining-dog",
+      "name": "Whining Dog",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/055/640/whining-dog-meme.jpg",
+      "sha256": "76081c0f6b24bb16b401c3d0e52d9f1aa829ff19cee91210501fb6b86bd3701b",
+      "source": "https://knowyourmeme.com/memes/whining-dog-german-shepherd-whining",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "white-rabbit-pointing",
+      "name": "White Rabbit Pointing at His Watch",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/054/381/rabbit-clock-meme.jpg",
+      "sha256": "500dc5a2cc89bf1a371dbe42eb14096c23783f830c0f847122007ca9f23f2a6c",
+      "source": "https://knowyourmeme.com/memes/white-rabbit-pointing-at-a-clock",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "joshua-smiling",
+      "name": "Anthony Joshua Smiling at Jake Paul",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/055/998/anthony-joshua-smiling-jake-paul.jpg",
+      "sha256": "ef5a54b269dc0efa825c9e32e29770599cb8e7f04023f9b2f813fa01c1bd8922",
+      "source": "https://knowyourmeme.com/memes/anthony-joshua-smiling-at-jake-paul-before-punching-him",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "lebron-smiling",
+      "name": "LeBron Smiling Through It All",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/039/740/smiling_through_it_all.jpg",
+      "sha256": "d24a54b3948468d9ca6d95ead4d59330a5461abba7c3b65a42173bea47dbcee5",
+      "source": "https://knowyourmeme.com/memes/cant-believe-this-my-life-lebron-smiling-through-it-all",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/editorials/meme-review (Meme des Monats/Jahres)",
+      "bar": true
+    },
+    {
+      "id": "crazy-squidward",
+      "name": "Crazy Squidward",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/056/540/Screenshot_2026-03-24_143859.png",
+      "sha256": "e796a08e603786b2e271a51315b16786868b3fdefec6485acd74be98b493e957",
+      "source": "https://knowyourmeme.com/memes/crazy-squidward",
+      "period": "2026",
+      "evidence": "https://knowyourmeme.com/memes/crazy-squidward",
+      "bar": true
+    },
+    {
+      "id": "real-estate-fish",
+      "name": "Real Estate Fish",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/056/614/Screenshot_2026-04-03_154613.png",
+      "sha256": "63cf5c45997aaf94e4cf9e83a3368423f0e1936251a7473144345ca4c17e3d32",
+      "source": "https://knowyourmeme.com/memes/incidental-49a-spongebob-real-estate-fish-stan-edits",
+      "period": "2026",
+      "evidence": "https://knowyourmeme.com/memes/incidental-49a-spongebob-real-estate-fish-stan-edits",
+      "bar": true,
+      "crop": [
+        0.585,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "didi-camel",
+      "name": "Didi Camel",
+      "image": "https://i.kym-cdn.com/entries/icons/original/000/057/714/didicamelcover.jpg",
+      "sha256": "8545a496ee1f1888f2d74d148e9e33cd5acb06354dbf39de4a4f2b18de24dc80",
+      "source": "https://knowyourmeme.com/memes/didi-camel",
+      "period": "2026",
+      "evidence": "https://knowyourmeme.com/memes/didi-camel",
+      "bar": true
+    },
+    {
+      "id": "higuruma-stressed",
+      "name": "Higuruma Stressed Out",
+      "image": "https://i.imgflip.com/ana2a6.mp4",
+      "sha256": "877666de185040d20d0a6152dff87138c1b819f7c837d7b500496d75857b6dfc",
+      "source": "https://imgflip.com/meme/643762446/Higuruma-Hiromi-facepalm",
+      "period": "2025",
+      "evidence": "https://knowyourmeme.com/memes/higuruma-stressed-out",
+      "frame": 0.4,
+      "bar": true
     }
   ]
 }
