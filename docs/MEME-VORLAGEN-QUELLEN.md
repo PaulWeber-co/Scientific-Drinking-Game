@@ -1,6 +1,19 @@
 # Neuere Meme-Vorlagen: Quellen und Prüfung
 
-Stand: **19. Oktober 2026**. Der Katalog enthält jetzt **320 Vorlagen**, davon **12 neue Bildvorlagen** mit belegter Verbreitung 2024–2026. Zwei davon sind unterschiedliche Moo-Deng-Reaktionen. Die bisherigen 308 Einträge und Bilddateien wurden nicht ersetzt.
+Stand: **27. Dezember 2026**. Der Katalog enthält **513 Vorlagen**: 178 aus den ursprünglichen Sammlungen, 12 Ergänzungen vom 19. Oktober 2026 und **323 vom 27. Dezember 2026**. 130 alte Vorlagen wurden im selben Zug ausgemistet (Liste mit Gründen: `REMOVED` in [import_memegen.py](../scripts/memes/import_memegen.py)).
+
+## Die große Ergänzung vom Dezember 2026
+
+| Quelle | Vorlagen | Auswahl |
+| :--- | ---: | :--- |
+| Know Your Meme | 84 | Einträge aus „Meme des Monats“ Januar 2025 bis November 2026, „Top 20 Memes of 2025“ und „Staff’s Favorite Memes of 2025“, dazu einzelne aus dem Dezember 2026 |
+| Imgflip | 239 | aus den rund 1.570 im Dezember 2026 meistgenutzten Vorlagen (Liste „top 30 days“) |
+
+Ehrliche Einordnung: Rund 120 der 323 Vorlagen sind **ab 2023 entstanden oder verbreitet**. Die übrigen gut 200 sind älter, wurden Ende 2026 aber noch viel benutzt und fehlten bisher (etwa Laughing Leo oder Megamind). `period` in `recent.json` hält das je Vorlage fest. Bei Imgflip ist der Zeitraum aus der fortlaufenden Vorlagennummer geschätzt; sie sagt, wann die Vorlage hochgeladen wurde, nicht wann die Aufnahme entstand.
+
+Alle Bilder und Textfelder wurden einzeln mit Probetext angesehen. Nicht aufgenommen wurden Vorlagen, die Kinder oder unbekannte Privatpersonen vorführen, Beleidigungen, Tagespolitik und Bilder mit fertigem Witz. Reaktionsbilder haben einen **weißen Balken über dem Bild** (`"bar": true`), auf dem der Text steht, so wie heutige Memes aussehen; das Skript setzt ihn beim Import auf.
+
+Die folgenden Abschnitte beschreiben die 12 Ergänzungen vom Oktober.
 
 „Neuer“ bedeutet hier ein neueres oder erneut populäres Meme-Format. Es bedeutet nicht, dass jede Aufnahme, Zeichnung oder Bildmontage erst in diesem Zeitraum entstanden ist. Es gibt keine Behauptung, diese Auswahl bilde alle aktuellen Trends ab.
 
@@ -35,7 +48,7 @@ Die App lädt ausschließlich lokale `public/memes/<id>.webp`-Dateien; zum Spiel
 
 ## Reproduzierbarer Import
 
-[scripts/memes/recent.json](../scripts/memes/recent.json) enthält für jede Ergänzung den festen Bildlink, die SHA-256-Prüfsumme der Originaldatei, den Herkunftslink des Quellkatalogs, den Aktualitätsbeleg und die Textfelder. Der zusätzliche Import verändert keine anders belegte ID und löscht keine vorhandenen Bilder:
+[scripts/memes/recent.json](../scripts/memes/recent.json) enthält für jede Ergänzung den festen Bildlink, die SHA-256-Prüfsumme der Originaldatei, den Herkunftslink des Quellkatalogs, den Aktualitätsbeleg und die Textfelder. Der zusätzliche Import verändert keine anders belegte ID und löscht nur, was in `REMOVED` steht:
 
 ```sh
 python3 scripts/memes/import_recent.py
@@ -47,7 +60,7 @@ Für einen bereits heruntergeladenen Satz Originale:
 python3 scripts/memes/import_recent.py --cache /tmp/pegel-recent-memes
 ```
 
-Nach einem vollständigen Neuimport mit `import_memegen.py` diesen Zusatzimport erneut ausführen. Er benötigt Pillow und dieselben erlaubten GitHub-Verbindungen wie der bisherige Import. Imgflip ist nur als Herkunftslink dokumentiert und wird nicht für Downloads verwendet.
+Nach einem vollständigen Neuimport mit `import_memegen.py` diesen Zusatzimport erneut ausführen. Er benötigt Pillow, für die Standbilder aus Videos ffmpeg und Verbindungen zu GitHub, `i.imgflip.com` und `i.kym-cdn.com`. Liefert eine Quelle inzwischen ein anderes Bild, bricht er wegen der Prüfsumme ab.
 
 ## Rechteangaben
 

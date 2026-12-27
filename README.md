@@ -52,7 +52,7 @@ Handy oder mit einer Lobby, in der jede Person ihr eigenes Gerät benutzt.
 | Chaos-Roulette | Gruppenaufgaben, Duelle, Bewegung | 1 reicht |
 | Wortbombe | Zur Kategorie ein Wort nennen und weitergeben, bevor es knallt – 60 Kategorien, eigene dazu | 1 reicht |
 | Tabu Rush | Zwei Teams, 60 Sekunden, verbotene Wörter | 1 reicht |
-| Meme-Duell | Vorlage ziehen, Text ins Bild, Meme für Meme abstimmen – 320 Vorlagen, vier Modi, Vorlagenwechsel pro Runde oder Partie | eigene nötig |
+| Meme-Duell | Vorlage ziehen, Text ins Bild, Meme für Meme abstimmen – 513 Vorlagen, vier Modi, Vorlagenwechsel pro Runde oder Partie | eigene nötig |
 | Lückenfüller | Lückentext, Karte legen, der Richter kürt die beste | eigene nötig |
 | Schätzfrage | Alle tippen eine Zahl, am weitesten daneben trinkt | eigene nötig |
 | Top Ten | Geheime Zahl 1–10, Antworten sortieren | 1 reicht |

@@ -68,7 +68,7 @@ function voteAndAdvance(
 
 describe('Meme-Duell: Katalog', () => {
   it('hat genug Vorlagen und jede mit gültigen Textfeldern', () => {
-    expect(TEMPLATES.length).toBeGreaterThan(300);
+    expect(TEMPLATES.length).toBeGreaterThan(450);
     const ids = new Set<string>();
     for (const t of TEMPLATES) {
       expect(ids.has(t.id), t.id).toBe(false);
@@ -86,10 +86,24 @@ describe('Meme-Duell: Katalog', () => {
     }
   });
 
-  it('filtert nichts aus – Drogen-Memes gibt es aber nur mit Spicy', () => {
-    for (const id of ['trump', 'sad-obama', 'ugandanknuck', 'surprised-pikachu', 'me-gusta']) {
+  it('führt aktuelle Vorlagen und keine ausgemisteten mehr', () => {
+    for (const id of ['drake', 'surprised-pikachu', 'crazy-squidward', 'chicken-jockey']) {
       expect(templateOf(id), id).not.toBeNull();
     }
+    // Ein Neuimport der alten Sammlungen darf sie nicht zurückbringen.
+    for (const id of ['me-gusta', 'troll-face', 'awkward', 'philosoraptor', 'trump']) {
+      expect(templateOf(id), id).toBeNull();
+    }
+  });
+
+  it('hat zu jeder Vorlage genau ein Bild', () => {
+    const files = Object.keys(import.meta.glob('/public/memes/*.webp')).map((p) =>
+      p.replace(/^.*\/|\.webp$/g, ''),
+    );
+    expect(files.sort()).toEqual(TEMPLATES.map((t) => t.id).sort());
+  });
+
+  it('zeigt Drogen und derbe Sprache nur mit Spicy', () => {
     const roster = players(3);
     const ohne = new Set<string>();
     for (let i = 0; i < 30; i++) createState(roster).deck.forEach((id) => ohne.add(id));

@@ -35,7 +35,7 @@ export interface MemeTemplate {
   boxes: MemeBox[];
   /** Herkunft (Know Your Meme bzw. die Sammlung) – für die Quellenangabe. */
   src?: string;
-  /** Nur mit Spicy-Schalter (ab 18): Drogen, Mord-Witz, vulgärer Titel. */
+  /** Nur mit Spicy-Schalter (ab 18): Drogen, derbe Sprache. */
   sp?: 1;
 }
 
