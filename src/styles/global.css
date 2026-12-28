@@ -1702,35 +1702,65 @@ button.chip--outline {
   }
 }
 
-/* ---------- Fahrer-Karte ---------- */
-.drivercard {
-  border-color: color-mix(in srgb, var(--teal) 40%, transparent);
-  background: color-mix(in srgb, var(--teal) 9%, var(--surface));
+/* ---------- Fahrer: Liste wie in den iOS-Einstellungen ---------- */
+.fahrer .list__item {
+  position: relative;
+  min-height: 68px;
+  gap: 14px;
+  border-bottom: 0;
 }
-.drivercard__badge {
-  width: 38px;
-  height: 38px;
-  border-radius: var(--r-full);
+/* Die Linie beginnt erst unter dem Text, nicht unter dem Zeichen. */
+.fahrer .list__item + .list__item::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 66px;
+  height: 1px;
+  background: var(--hairline);
+}
+.fahrer__zeichen {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
   display: grid;
   place-items: center;
-  color: var(--teal);
-  background: color-mix(in srgb, var(--teal) 20%, transparent);
-  flex-shrink: 0;
+  color: #fff;
+  background: linear-gradient(180deg, #4fbdea, #1f8fc7);
 }
-.drivercard__glass {
+.fahrer__zeichen--wasser {
+  background: linear-gradient(180deg, #4d9dff, #1f6fe8);
+}
+.fahrer__zeichen--wasser svg {
+  fill: currentColor;
+}
+.fahrer__zaehler {
+  flex: none;
+  display: flex;
+  border-radius: 11px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.fahrer__zaehler button {
+  width: 48px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+}
+.fahrer__zaehler button:active {
+  background: var(--surface-3);
+}
+.fahrer__zaehler button:disabled {
   color: var(--label-4);
 }
-.drivercard__glass--on {
-  color: var(--teal);
-  animation: pop-in var(--dur-fast) var(--ease-spring) both;
+.fahrer__zaehler button + button {
+  box-shadow: inset 1px 0 var(--hairline);
 }
 .drivertag {
-  padding: 1px 7px;
-  border-radius: var(--r-full);
-  background: color-mix(in srgb, var(--teal) 22%, transparent);
   color: var(--teal);
-  font-weight: 700;
-  font-size: 11px;
+  font-weight: 650;
+}
+[data-theme='light'] .drivertag {
+  color: #0b6a96;
 }
 
 /* ---------- Abend-Rückblick ---------- */
@@ -2916,42 +2946,3 @@ body:has(.native-tabbar-anchor) .updatebar {
   touch-action: pan-y pinch-zoom;
 }
 
-/* Karte eines gemeinsamen Albums im Album-Tab. Die Tüte links ist das
-   Labor-Kraftpapier aus dem Album selbst. */
-.salbum-karte {
-  display: flex;
-  align-items: center;
-  gap: var(--s-4);
-  width: 100%;
-  text-align: left;
-  color: inherit;
-  border: 0;
-}
-.salbum-karte__dose {
-  flex: 0 0 auto;
-  width: 78px;
-  rotate: -8deg;
-}
-.salbum-karte__stand {
-  align-self: flex-start;
-  margin-bottom: 2px;
-  padding: 2px 8px 1px;
-  border-radius: var(--r-full);
-  font: 700 9.5px/1.4 ui-monospace, 'SF Mono', Menlo, monospace;
-  letter-spacing: 1.6px;
-  text-transform: uppercase;
-  color: var(--brand-ink);
-  background: var(--brand);
-}
-.salbum-karte__stand.is-labor {
-  color: #ffd9d2;
-  background: #8f140b;
-  box-shadow: 0 0 10px rgba(255, 50, 30, 0.45);
-}
-.salbum-karte__text {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  flex: 1;
-  min-width: 0;
-}

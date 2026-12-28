@@ -2,7 +2,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import type { AlbumSource } from './AlbumImage';
-import { DarkroomLab, FilmReveal, LightTable, REVEAL_MS } from './film';
+import { FilmReveal, LightTable, REVEAL_MS } from './film';
+import { NightLine } from './NightLine';
 import type { SharedPhoto } from './server';
 import { useAlbums } from '../../store/albums';
 import { SharedAlbumScreen } from './SharedAlbumScreen';
@@ -20,22 +21,35 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-describe('Im Labor', () => {
-  it('zählt bis zur Entwicklung herunter', () => {
-    vi.useFakeTimers({ now: new Date('2026-12-20T03:00:00') });
-    render(<DarkroomLab total={27} developAt={new Date('2026-12-20T09:00:00').getTime()} />);
-    expect(screen.getByText('06:00:00')).toBeInTheDocument();
-    expect(screen.getByRole('img', { name: /noch 6 Stunden 0 Minuten bis zur Entwicklung/ })).toBeInTheDocument();
-    act(() => {
-      vi.advanceTimersByTime(61_000);
-    });
-    expect(screen.getByText('05:58:59')).toBeInTheDocument();
+describe('Über Nacht', () => {
+  const nine = new Date('2026-12-20T09:00:00').getTime();
+  const evening = new Date('2026-12-19T21:00:00').getTime();
+  const wet = (i: number): SharedPhoto => ({ ...photo(i), at: evening + i * 60_000, developAt: nine });
+
+  it('sagt, wann das Album aufgeht, und zählt mit', () => {
+    vi.useFakeTimers({ now: new Date('2026-12-19T23:00:00') });
+    render(<NightLine photos={[wet(1), wet(2)]} opensAt={nine} nav={null} />);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Morgen früh um neun');
+    expect(screen.getByText('Eure 2 Bilder trocknen über Nacht. Noch 10:00 Stunden.')).toBeInTheDocument();
+    // Das Handy lag über Nacht gesperrt auf dem Tisch.
+    vi.setSystemTime(new Date('2026-12-20T08:30:00'));
+    fireEvent(document, new Event('visibilitychange'));
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Heute früh um neun');
+    expect(screen.getByText(/Noch 30 Minuten\./)).toBeInTheDocument();
+    for (let i = 0; i < 4; i++) {
+      act(() => {
+        vi.advanceTimersByTime(20_000);
+      });
+    }
+    expect(screen.getByText(/Noch 29 Minuten\./)).toBeInTheDocument();
   });
 
-  it('bleibt bei null stehen statt ins Minus zu laufen', () => {
-    vi.useFakeTimers({ now: new Date('2026-12-20T09:00:05') });
-    render(<DarkroomLab total={3} developAt={new Date('2026-12-20T09:00:00').getTime()} />);
-    expect(screen.getByText('00:00:00')).toBeInTheDocument();
+  it('hängt höchstens sechs Abzüge auf und zeigt kein echtes Bild', () => {
+    const { container } = render(
+      <NightLine photos={Array.from({ length: 27 }, (_, i) => wet(i))} opensAt={nine} nav={null} />,
+    );
+    expect(container.querySelectorAll('.haengt')).toHaveLength(6);
+    expect(container.querySelector('img')).toBeNull();
   });
 });
 
@@ -102,10 +116,9 @@ describe('Beispielalbum', () => {
       </MemoryRouter>,
     );
 
-  it('zeigt im Labor die Laboruhr statt Bilder', () => {
+  it('hängt vor dem Entwickeln auf der Leine statt Bilder zu zeigen', () => {
     mount('demo-labor');
-    expect(screen.getByText('Euer Film ist im Labor')).toBeInTheDocument();
-    expect(screen.getByText('Im Labor')).toBeInTheDocument();
+    expect(screen.getByText(/Eure 27 Bilder trocknen über Nacht/)).toBeInTheDocument();
     expect(screen.queryByText('Alle Bilder')).toBeNull();
     expect(screen.getByRole('button', { name: 'Vorschau: Film jetzt entwickeln' })).toBeInTheDocument();
   });

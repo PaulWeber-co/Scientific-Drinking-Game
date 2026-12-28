@@ -217,7 +217,7 @@ async function keepForAlbum(
     await deletePhotos(Object.values(files));
     return undefined;
   }
-  return { album: albumId, ph: newPhotoId(), token: newOwnerToken(), state: 'queued', q: frame.score };
+  return { album: albumId, ph: newPhotoId(), token: newOwnerToken(), state: 'queued', q: frame.score, tone: frame.tone };
 }
 
 /**

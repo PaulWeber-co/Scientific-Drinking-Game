@@ -17,9 +17,11 @@ import { useAvatarImages } from '../party/avatars';
 import { AlbumPrint, useAlbumImage, type AlbumSource } from './AlbumImage';
 import { pickBestOf } from './bestOf';
 import { DEMO_ID, DEMO_LAB_ID, demoImage, demoIndex, isDemoId } from './demo';
-import { Canister, DarkroomLab, FilmReveal, GreaseCircle, LightTable } from './film';
+import { FilmReveal, GreaseCircle, LightTable } from './film';
+import { NightLine } from './NightLine';
 import { preparePrints } from './save';
 import { loadExpiry, loadImage, loadIndex, removeShared, type SharedPhoto } from './server';
+import { useTicker } from './useTicker';
 import './album.css';
 
 const NONE: SharedPhoto[] = [];
@@ -42,8 +44,8 @@ type Saver =
 /**
  * Das gemeinsame Album eines Abends – als Film.
  *
- * Bis zur Entwicklung liegt der Film im Labor. Danach rollt er sich einmal
- * ab, dann kommt das Beste vom Abend auf dem Leuchttisch und darunter alles
+ * Bis zur Entwicklung trocknen die Abzüge über Nacht auf der Leine. Danach
+ * rollt sich der Film einmal ab, dann kommt das Beste vom Abend auf dem Leuchttisch und darunter alles
  * als Kontaktbogen, einer je Person. Bilder lassen sich einzeln oder
  * gesammelt speichern. Was nach einer Woche nicht gesichert ist, ist weg:
  * Das sagt die Seite auch.
@@ -177,6 +179,26 @@ export function SharedAlbumScreen() {
     month: '2-digit',
   });
 
+  if (photos.length && !developed.length && opensAt) {
+    return (
+      <div className="screen salbum salbum--nachts">
+        <NightLine photos={photos} opensAt={opensAt} nav={<NavBar left={<BackButton onBack={goBack} />} />}>
+          {id === DEMO_LAB_ID && (
+            <button
+              className="btn btn--glass nachts__vorschau"
+              onClick={() => {
+                demoRevealed.delete(DEMO_ID);
+                nav(`/album/geteilt/${DEMO_ID}`, { replace: true });
+              }}
+            >
+              Vorschau: Film jetzt entwickeln
+            </button>
+          )}
+        </NightLine>
+      </div>
+    );
+  }
+
   return (
     <Shell
       onBack={goBack}
@@ -211,11 +233,7 @@ export function SharedAlbumScreen() {
 
       <header className="salbum__kopf">
         <p className="salbum__datum">
-          {load.status === 'ready' && photos.length > 0 && (
-            <span className={developed.length ? 'salbum__stand' : 'salbum__stand salbum__stand--labor'}>
-              {developed.length ? 'Entwickelt' : 'Im Labor'}
-            </span>
-          )}
+          {developed.length > 0 && <span className="salbum__stand">Entwickelt</span>}
           {dateLabel}
         </p>
         <h1 className="salbum__titel">Euer Abend</h1>
@@ -241,40 +259,13 @@ export function SharedAlbumScreen() {
         <div className="notice notice--neutral">Dieses Album ist abgelaufen und wurde gelöscht.</div>
       )}
 
-      {load.status === 'ready' && developed.length === 0 && (
-        <section className="salbum__zu stack-4">
-          {photos.length && opensAt ? (
-            <>
-              <DarkroomLab total={photos.length} developAt={opensAt} />
-              <div className="stack-2">
-                <h2 className="t-title2">Euer Film ist im Labor</h2>
-                <p className="t-sub">
-                  {photos.length} {plural(photos.length, 'Bild', 'Bilder')} von {people}{' '}
-                  {plural(people, 'Person', 'Leuten')}. Um {formatTime(opensAt)} Uhr
-                  {sameDay(opensAt, now) ? '' : ' morgen'} geht das Album für alle auf – vorher spickt niemand.
-                </p>
-              </div>
-              {id === DEMO_LAB_ID && (
-                <button
-                  className="btn btn--glass"
-                  onClick={() => {
-                    demoRevealed.delete(DEMO_ID);
-                    nav(`/album/geteilt/${DEMO_ID}`, { replace: true });
-                  }}
-                >
-                  Vorschau: Film jetzt entwickeln
-                </button>
-              )}
-            </>
-          ) : (
-            <>
-              <Canister className="salbum__leer-dose" />
-              <div className="stack-2">
-                <h2 className="t-title2">Noch kein Bild auf dem Film</h2>
-                <p className="t-sub">Jedes Foto aus eurer Runde landet hier – entwickelt am nächsten Morgen.</p>
-              </div>
-            </>
-          )}
+      {load.status === 'ready' && photos.length === 0 && (
+        <section className="album-empty stack-6">
+          <div className="photoframe photoframe--latent album-empty__print" aria-hidden="true" />
+          <div className="stack-2">
+            <h2 className="t-title2">Noch kein Bild</h2>
+            <p className="t-sub">Jedes Foto aus eurer Runde landet hier und ist am nächsten Morgen fertig.</p>
+          </div>
         </section>
       )}
 
@@ -299,7 +290,7 @@ export function SharedAlbumScreen() {
           {latent > 0 && (
             <p className="salbum__nachzuegler t-caption">
               <span className="salbum__punkt" aria-hidden="true" />
-              {latent} {plural(latent, 'weiteres Bild liegt', 'weitere Bilder liegen')} noch im Labor.
+              {latent} {plural(latent, 'weiteres Bild trocknet', 'weitere Bilder trocknen')} noch.
             </p>
           )}
 
@@ -364,6 +355,14 @@ export function SharedAlbumScreen() {
   );
 }
 
+function BackButton({ onBack }: { onBack: () => void }) {
+  return (
+    <button className="btn btn--plain" onClick={onBack} aria-label="Zurück zum Album">
+      <Icon name="chevronLeft" size={20} /> Album
+    </button>
+  );
+}
+
 function Shell({
   children,
   onBack,
@@ -376,11 +375,7 @@ function Shell({
   return (
     <div className="screen salbum">
       <NavBar
-        left={
-          <button className="btn btn--plain" onClick={onBack} aria-label="Zurück zum Album">
-            <Icon name="chevronLeft" size={20} /> Album
-          </button>
-        }
+        left={<BackButton onBack={onBack} />}
         right={right}
       />
       <div className="stack-6">{children}</div>
@@ -653,29 +648,8 @@ function myDevice(): string {
   return device;
 }
 
-/** Aktuelle Zeit, die zur nächsten Entwicklungszeit von selbst weiterspringt. */
-function useTicker(photos: readonly SharedPhoto[]): number {
-  const [now, setNow] = useState(Date.now);
-  useEffect(() => {
-    const next = Math.min(...photos.filter((p) => p.developAt > now).map((p) => p.developAt));
-    if (!Number.isFinite(next)) return;
-    const t = setTimeout(() => setNow(Date.now()), Math.min(2_147_483_647, Math.max(0, next - Date.now())));
-    return () => clearTimeout(t);
-  }, [photos, now]);
-  useEffect(() => {
-    const on = () => document.visibilityState === 'visible' && setNow(Date.now());
-    document.addEventListener('visibilitychange', on);
-    return () => document.removeEventListener('visibilitychange', on);
-  }, []);
-  return now;
-}
-
 function leftLabel(expiresAt: number, now: number): string {
   const days = Math.ceil((expiresAt - now) / 86_400_000);
   if (days <= 0) return 'läuft heute ab';
   return days === 1 ? 'noch 1 Tag online' : `noch ${days} Tage online`;
-}
-
-function sameDay(a: number, b: number): boolean {
-  return new Date(a).toDateString() === new Date(b).toDateString();
 }

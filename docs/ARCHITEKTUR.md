@@ -56,7 +56,8 @@ src/
       sips.ts        Hooks für die persönliche Schluckzahl
     profile/         Profilbild: Auswahl, Zuschnitt, Film-Look, kleine Kopie für die Runde
     album/           Gemeinsames Album: Schlüssel (crypto, useAlbumKeys), Upload/Lesen
-                     (server), Best-of, Film-Ansicht: Labor, Abrollen, Leuchttisch (film, SharedAlbumScreen)
+                     (server), Best-of, Film-Ansicht: Abrollen, Leuchttisch (film, SharedAlbumScreen),
+                     Warten über Nacht (NightLine, sky, tone), Stapel im Album-Tab (SharedAlbums)
     onboarding/ home/ lobby/ bac/ camera/ drinks/ games/ settings/
   games/
     types.ts         GameMeta (Stammdaten) + GameDefinition — das Plugin-Interface

@@ -273,8 +273,12 @@ export function LobbyScreen() {
                     </span>
                     <span className="t-caption row wrap" style={{ gap: 5 }}>
                       {p.isHost && <>Host ·</>}
-                      <Icon name={p.driver ? 'car' : (p.drinkIcon ?? 'water')} size={13} />
-                      {p.driver && <span className="drivertag">fährt</span>}
+                      <Icon
+                        name={p.driver ? 'steering' : (p.drinkIcon ?? 'water')}
+                        size={13}
+                        className={p.driver ? 'drivertag' : undefined}
+                      />
+                      {p.driver && <span className="drivertag">Fährt heute</span>}
                       {t && (
                         <span style={{ whiteSpace: 'nowrap' }}>
                           {formatGlassCount(t.glasses)}

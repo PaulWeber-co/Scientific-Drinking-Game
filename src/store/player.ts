@@ -46,6 +46,8 @@ interface PlayerState {
   /** Nimmt einen bestimmten Eintrag heraus – nicht nur den letzten. */
   removeEvent: (id: string) => void;
   addWater: () => void;
+  /** Ein versehentlich gezähltes Glas zurücknehmen. */
+  removeWater: () => void;
   /** Merkt, dass die Frage nach dem Vorglühen gestellt wurde. */
   markPreloadAsked: () => void;
   /** Startet den Abend ohne Trink-Ereignis – etwa wenn ein Spiel losgeht. */
@@ -119,6 +121,7 @@ export const usePlayer = create<PlayerState>()(
       undoLast: () => set((s) => ({ log: s.log.slice(0, -1) })),
       removeEvent: (id) => set((s) => ({ log: s.log.filter((e) => e.id !== id) })),
       addWater: () => set((s) => ({ waterCount: s.waterCount + 1 })),
+      removeWater: () => set((s) => ({ waterCount: Math.max(0, s.waterCount - 1) })),
       markPreloadAsked: () => set({ preloadAskedAt: Date.now() }),
       beginNight: () => {
         get().noteActivity();

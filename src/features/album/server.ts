@@ -7,6 +7,7 @@ import { usePlayer } from '../../store/player';
 import { shareFiles, useFilm, type Photo } from '../../store/film';
 import { deletePhotos, readPhotoBytes } from '../camera/photoStore';
 import { newDeviceKeys, open, openJson, seal, sealJson, type DeviceKeys } from './crypto';
+import { cleanTone } from './tone';
 import { ALBUM_TTL_MS, PHOTO_ID_RE, bindFor } from './ids';
 
 /**
@@ -126,6 +127,8 @@ export interface PhotoMeta {
   c?: string;
   /** Qualitätswert fürs Best-of. */
   q: number;
+  /** 24 Farbflächen für die Wartezeit, sonst nichts vom Bild. */
+  tone?: string;
 }
 
 let uploading: Promise<void> | null = null;
@@ -197,6 +200,7 @@ async function uploadOne(photo: Photo, album: AlbumEntry & { key: string }): Pro
     by: (profile?.name || 'Jemand').slice(0, 24),
     pid: deviceId(),
     q: share.q,
+    ...(share.tone ? { tone: share.tone } : {}),
     ...(profile?.color ? { c: profile.color } : {}),
     ...(useAvatar.getState().current && profile?.photo ? { av: useAvatar.getState().current!.id } : {}),
   };
@@ -232,6 +236,7 @@ export interface SharedPhoto {
   av?: string;
   c?: string;
   q: number;
+  tone?: string;
 }
 
 /** Das Verzeichnis eines Albums. Einträge, die sich nicht öffnen lassen, fallen weg. */
@@ -242,6 +247,7 @@ export async function loadIndex(album: { id: string; key: string }): Promise<Sha
     Object.entries(raw).map(async ([id, e]) => {
       try {
         const meta = await openJson<PhotoMeta>(album.key, e.m, bindFor(album.id, 'm', id));
+        const tone = cleanTone(meta.tone);
         return {
           id,
           at: e.at,
@@ -251,6 +257,7 @@ export async function loadIndex(album: { id: string; key: string }): Promise<Sha
           q: typeof meta.q === 'number' ? meta.q : 0,
           ...(meta.av ? { av: meta.av } : {}),
           ...(meta.c ? { c: meta.c } : {}),
+          ...(tone ? { tone } : {}),
         } satisfies SharedPhoto;
       } catch {
         return null;

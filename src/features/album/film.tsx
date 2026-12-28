@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { formatTime, plural } from '../../lib/format';
 import { haptic } from '../../lib/haptics';
 import { AlbumPrint, type AlbumSource } from './AlbumImage';
@@ -10,15 +10,13 @@ import type { SharedPhoto } from './server';
  * Die Einwegkamera belichtet einen Film, und ein Film will entwickelt
  * werden. Deshalb erzählt das Album genau das:
  *
- * 1. Labor – solange noch nichts entwickelt ist, liegt die Filmdose im
- *    Entwicklerbad unter Rotlicht, die Laboruhr zählt herunter.
+ * 1. Über Nacht – solange noch nichts entwickelt ist, trocknen die Abzüge
+ *    draußen auf der Leine (siehe `NightLine.tsx`).
  * 2. Abrollen – am Morgen fällt die Dose ins Bild und der Film rollt sich
  *    auf dem Leuchttisch ab, die fertigen Bilder ziehen vorbei.
  * 3. Leuchttisch – das Beste vom Abend als Streifen mit einer Vergrößerung,
  *    darunter alle Bilder als Kontaktbögen, einer je Person.
  */
-
-const v = (vars: Record<string, string | number>) => vars as CSSProperties;
 
 /** So lange läuft das Abrollen, bevor das Album von selbst erscheint. */
 export const REVEAL_MS = 5100;
@@ -111,89 +109,6 @@ export function Canister({
       <rect x="64" y="101" width="172" height="13" rx="3.5" fill="#0b0807" />
       <rect x="66" y="102" width="168" height="3" rx="1.5" fill="#4a3127" opacity="0.85" />
     </svg>
-  );
-}
-
-/* ------------------------------------------------------------------------ */
-/* Im Labor: noch nichts entwickelt                                         */
-/* ------------------------------------------------------------------------ */
-
-/** Sekunden-Takt, nur solange die Laboruhr zu sehen ist. */
-function useClock(): number {
-  const [now, setNow] = useState(Date.now);
-  useEffect(() => {
-    const t = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(t);
-  }, []);
-  return now;
-}
-
-const pad = (n: number) => String(n).padStart(2, '0');
-
-function remaining(ms: number): { text: string; spoken: string } {
-  const s = Math.max(0, Math.ceil(ms / 1000));
-  const h = Math.floor(s / 3600);
-  const m = Math.floor((s % 3600) / 60);
-  const sec = s % 60;
-  const spoken =
-    h > 0 ? `noch ${h} ${plural(h, 'Stunde', 'Stunden')} ${m} ${plural(m, 'Minute', 'Minuten')}` : `noch ${m} ${plural(m, 'Minute', 'Minuten')}`;
-  return { text: `${pad(h)}:${pad(m)}:${pad(sec)}`, spoken };
-}
-
-/** Blasen im Entwickler: Position, Größe, Dauer, Versatz. */
-const BUBBLES: [number, number, number, number][] = [
-  [24, 7, 3.4, 0],
-  [31, 5, 2.8, 1.1],
-  [39, 10, 3.9, 2.2],
-  [47, 6, 3.1, 0.6],
-  [55, 4, 2.6, 1.7],
-  [62, 9, 3.6, 2.9],
-  [70, 5, 3.0, 0.3],
-  [77, 7, 3.3, 1.9],
-  [35, 4, 2.9, 3.3],
-  [58, 6, 2.7, 2.5],
-];
-
-/**
- * Was man sieht, solange der Film im Labor ist: Rotlicht, die Dose im
- * Entwicklerbad, aufsteigende Blasen und die Laboruhr bis zum Aufgehen.
- */
-export function DarkroomLab({ total, developAt }: { total: number; developAt: number }) {
-  const now = useClock();
-  const left = remaining(developAt - now);
-  return (
-    <div className="labor" role="img" aria-label={`Der Film liegt im Labor, ${left.spoken} bis zur Entwicklung`}>
-      <div className="labor__licht" />
-      <div className="labor__lampe">
-        <span className="labor__kabel" />
-        <span className="labor__gehaeuse" />
-        <span className="labor__glas" />
-      </div>
-
-      <div className="labor__bad">
-        <div className="labor__dose">
-          <Canister count={total} />
-        </div>
-        <div className="labor__fluessig">
-          <svg className="labor__welle" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M0 6 Q12.5 0 25 6 T50 6 T75 6 T100 6 T125 6 T150 6 T175 6 T200 6 V12 H0 Z" />
-          </svg>
-        </div>
-        {BUBBLES.map(([x, size, dur, delay], i) => (
-          <span
-            key={i}
-            className="labor__blase"
-            style={v({ '--x': `${x}%`, '--s': `${size}px`, '--d': `${dur}s`, '--t': `${delay}s` })}
-          />
-        ))}
-        <span className="labor__spiegel" />
-      </div>
-
-      <div className="labor__uhr" aria-hidden="true">
-        <span className="labor__uhrtitel">Entwicklung</span>
-        <span className="labor__ziffern">{left.text}</span>
-      </div>
-    </div>
   );
 }
 
