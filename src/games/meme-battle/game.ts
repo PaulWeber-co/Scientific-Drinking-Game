@@ -25,6 +25,11 @@ import { TOPICS } from './topics';
  * Trittbrett mitfährt, bekommt die Hälfte der Punkte des Memes dazu – auch
  * die Hälfte eines Minus. Das Meme selbst bekommt je Mitfahrer +10: wer
  * andere überzeugt, verdient daran mit.
+ *
+ * Zu zweit geht das so nicht: Wer nur das Meme des anderen bewertet, gewinnt
+ * mit immer „Lame". Deshalb das Duell (`state.duel`): Beide sehen beide Memes
+ * und wählen geheim das bessere. Einig heißt 1000 Punkte dafür, uneinig heißt
+ * keine Punkte und beide trinken – stur auf das eigene zu tippen lohnt nicht.
  */
 
 export type Mode = 'klassisch' | 'gleich' | 'themen' | 'entspannt';
@@ -100,6 +105,8 @@ export interface State {
   /** Reihenfolge der Abstimmung, gemischt – so bleibt sie anonym. */
   order: string[];
   showing: number;
+  /** Runde zu zweit: beide Memes auf einmal, jede Person wählt das bessere. */
+  duel?: boolean;
   /** Seit wann das aktuelle Meme auf den Handys steht. */
   shownAt: number;
   /** votes[autor][wähler] */
@@ -134,6 +141,8 @@ const MAX_REACTIONS = 8;
 const DEFAULT_SECONDS = 90;
 /** Höchstens so lange steht ein Meme zur Abstimmung. */
 export const VOTE_MS = 15_000;
+/** Zu zweit stehen zwei Memes auf einmal da – das braucht länger zum Lesen. */
+export const DUEL_MS = 30_000;
 /** Mindestens so lange – auch wenn alle schon abgestimmt haben. Lachen dauert. */
 export const MIN_SHOW_MS = 4_000;
 /**
@@ -189,8 +198,39 @@ export function currentAuthor(state: State): string | null {
 export function allVoted(state: State, players: GamePlayer[]): boolean {
   const author = currentAuthor(state);
   if (!author) return false;
+  if (state.duel) return duelVoters(state, players).every((id) => pickOf(state, id) !== null);
   const cast = state.votes[author] ?? {};
   return votersFor(players, author).every((id) => cast[id] !== undefined);
+}
+
+/** Zu zweit wählen genau die beiden, die gebastelt haben. */
+export function duelVoters(state: State, players: GamePlayer[]): string[] {
+  return present(players)
+    .filter((p) => state.order.includes(p.id))
+    .map((p) => p.id);
+}
+
+/** Welches Meme diese Person im Duell besser findet. */
+export function pickOf(state: Pick<State, 'order' | 'votes'>, voter: string): string | null {
+  return state.order.find((author) => state.votes[author]?.[voter] === 1) ?? null;
+}
+
+export type DuelOutcome = 'einig' | 'uneinig' | 'kampflos' | 'offen';
+
+/**
+ * Wie das Duell ausging. `kampflos`: Es gibt nur ein Meme. `offen`: Niemand
+ * hat gewählt. Wählt nur eine Person, gilt ihre Wahl.
+ */
+export function duelOutcome(state: Pick<State, 'order' | 'votes'>): DuelOutcome {
+  if (state.order.length < 2) return 'kampflos';
+  const picked = state.order.filter((a) => Object.values(state.votes[a] ?? {}).includes(1));
+  return picked.length === 0 ? 'offen' : picked.length === 1 ? 'einig' : 'uneinig';
+}
+
+function duelPoints(state: State, author: string): number {
+  const outcome = duelOutcome(state);
+  if (outcome === 'kampflos') return MAX_POINTS;
+  return outcome === 'einig' && Object.values(state.votes[author] ?? {}).includes(1) ? MAX_POINTS : 0;
 }
 
 /** Punkte eines Memes: +1000 bei einstimmig hoch, anteilig abwärts, auch ins Minus. */
@@ -294,6 +334,7 @@ function newRound(state: State, players: GamePlayer[], round: number): State {
     memes: {},
     order: [],
     showing: 0,
+    duel: false,
     shownAt: 0,
     votes: {},
     riders: {},
@@ -309,14 +350,19 @@ function newRound(state: State, players: GamePlayer[], round: number): State {
 function startVoting(state: State, players: GamePlayer[]): State {
   const order = shuffle(Object.keys(state.memes));
   if (!order.length) return finishRound({ ...state, order }, players);
+  const here = present(players).map((p) => p.id);
+  const duel = here.length === 2 && order.every((id) => here.includes(id));
+  // Nur eine Person ist fertig geworden: Es gibt nichts zu vergleichen.
+  if (duel && order.length === 1) return finishRound({ ...state, order, duel }, players);
   const now = Date.now();
   return {
     ...state,
     phase: 'vote',
     order,
+    duel,
     showing: 0,
     shownAt: now,
-    deadline: now + VOTE_MS,
+    deadline: now + (duel ? DUEL_MS : VOTE_MS),
     votes: {},
     riders: {},
   };
@@ -325,7 +371,9 @@ function startVoting(state: State, players: GamePlayer[]): State {
 function finishRound(state: State, players: GamePlayer[]): State {
   const points: Record<string, number> = {};
   for (const author of state.order) {
-    points[author] = pointsFor(state.votes[author], votersFor(players, author).length);
+    points[author] = state.duel
+      ? duelPoints(state, author)
+      : pointsFor(state.votes[author], votersFor(players, author).length);
   }
   const relaxed = state.options.mode === 'entspannt';
   const bonus: Record<string, number> = {};
@@ -480,7 +528,7 @@ export function reduce(state: State, action: GameAction, players: GamePlayer[]):
       return { ...state, options: { ...state.options, trittbrett: action.on } };
     }
     case 'start': {
-      if (state.phase !== 'setup' || present(players).length < 3) return state;
+      if (state.phase !== 'setup' || present(players).length < 2) return state;
       const rerolls = Object.fromEntries(
         present(players).map((p) => [p.id, state.options.rerolls]),
       );
@@ -559,7 +607,20 @@ export function reduce(state: State, action: GameAction, players: GamePlayer[]):
     }
 
     // ---------- Abstimmen ----------
+    case 'pick': {
+      // Duell: Die Wahl ersetzt die vorige, solange nicht beide fertig sind.
+      if (state.phase !== 'vote' || !state.duel || !state.order.includes(action.by)) return state;
+      const target = String(action.target);
+      if (!state.order.includes(target) || pickOf(state, action.by) === target) return state;
+      const votes: State['votes'] = {};
+      for (const author of state.order) {
+        const { [action.by]: _old, ...rest } = state.votes[author] ?? {};
+        votes[author] = author === target ? { ...rest, [action.by]: 1 } : rest;
+      }
+      return { ...state, votes };
+    }
     case 'vote': {
+      if (state.duel) return state;
       const author = currentAuthor(state);
       // `target` hält die Stimme an genau diesem Meme fest. Kommt sie erst an,
       // wenn schon das nächste läuft, verfällt sie – statt dort zu landen.
@@ -575,7 +636,7 @@ export function reduce(state: State, action: GameAction, players: GamePlayer[]):
     case 'ride': {
       const author = currentAuthor(state);
       if (!author || action.target !== author || action.by === author) return state;
-      if (!state.options.trittbrett || state.options.mode === 'entspannt') return state;
+      if (state.duel || !state.options.trittbrett || state.options.mode === 'entspannt') return state;
       if (state.riders[action.by]) return state;
       return { ...state, riders: { ...state.riders, [action.by]: author } };
     }
@@ -600,6 +661,7 @@ export function reduce(state: State, action: GameAction, players: GamePlayer[]):
       const timeUp = state.deadline !== null && at >= state.deadline;
       const settled = allVoted(state, players) && at >= state.shownAt + MIN_SHOW_MS;
       if (!timeUp && !settled) return state;
+      if (state.duel) return finishRound(state, players);
       const showing = state.showing + 1;
       if (showing >= state.order.length) return finishRound({ ...state, showing }, players);
       const now = Date.now();

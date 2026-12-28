@@ -61,7 +61,9 @@ export function Setup({
   dispatch: (a: GameActionInput) => void;
 }) {
   const count = players.filter((p) => p.online !== false).length;
-  const enough = count >= 3;
+  const enough = count >= 2;
+  // Zu zweit wird anders abgestimmt: beide Memes auf einmal, ohne Trittbrett.
+  const duel = count === 2;
   const host = players.find((p) => p.isHost);
   const { mode, seconds, trittbrett, rerolls } = state.options;
   const scope = rerollScopeOf(state.options);
@@ -88,7 +90,9 @@ export function Setup({
       <p className="t-sub t-center t-balance">
         {mode === 'entspannt'
           ? 'Vorlage ziehen, Text rein, gemeinsam lachen. Ohne Punkte und ohne Trinkansagen.'
-          : 'Vorlage ziehen, Text rein, abstimmen. Das beste Meme holt die Punkte, das schwächste trinkt.'}
+          : duel
+            ? 'Vorlage ziehen, Text rein, dann wählt ihr beide geheim das bessere Meme.'
+            : 'Vorlage ziehen, Text rein, abstimmen. Das beste Meme holt die Punkte, das schwächste trinkt.'}
       </p>
 
       <section className="stack-3">
@@ -187,7 +191,15 @@ export function Setup({
         </p>
       )}
 
-      {mode !== 'entspannt' && (
+      {duel && mode !== 'entspannt' && (
+        <p className="notice notice--neutral">
+          <strong>Zu zweit:</strong> Seid ihr euch einig, bekommt das bessere Meme 1000 Punkte und das
+          andere trinkt. Seid ihr uneinig, gibt es keine Punkte und ihr trinkt beide. Trittbrett gibt
+          es erst ab drei Leuten.
+        </p>
+      )}
+
+      {!duel && mode !== 'entspannt' && (
         <div className={`md-option ${isHost ? '' : 'md-option--locked'}`}>
           <Icon name="bus" size={22} />
           <div className="grow">
@@ -214,8 +226,7 @@ export function Setup({
 
       {!enough && (
         <div className="notice notice--orange">
-          Das Meme-Duell braucht mindestens drei Leute in der Lobby – sonst weiß jede Person, von
-          wem das andere Meme ist.
+          Für ein Duell braucht es zwei. Lade noch jemanden in die Lobby ein.
         </div>
       )}
 

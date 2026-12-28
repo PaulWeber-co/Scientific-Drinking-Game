@@ -21,6 +21,7 @@ import { TimerBar } from './parts';
 import { Results } from './Results';
 import { Setup } from './Setup';
 import { memeUrl } from './templates';
+import { DuelView } from './Duel';
 import { VoteView } from './Vote';
 
 export type { State } from './game';
@@ -67,6 +68,15 @@ function MemeBattleGame(props: GameRuntime<State>) {
   useEffect(() => {
     for (const id of roundTemplates.split(',').filter(Boolean)) new Image().src = memeUrl(id);
   }, [roundTemplates]);
+
+  // Jeder Abschnitt beginnt oben. Beim Texten schiebt die Tastatur die Seite
+  // hoch, und ohne das stünde man beim Abstimmen mitten im ersten Meme.
+  const showing = state?.showing;
+  const round = state?.round;
+  useEffect(() => {
+    const page = document.scrollingElement;
+    if (page) page.scrollTop = 0;
+  }, [phase, round, showing]);
 
   const lastSent = useRef(0);
   const resend = isHost ? RESEND_MS.host : RESEND_MS.guest;
@@ -192,7 +202,11 @@ function MemeBattleGame(props: GameRuntime<State>) {
         subtitle={`${roundLabel} · Abstimmen`}
         onQuit={quit}
       >
-        <VoteView state={state} players={players} me={me} topic={topic} dispatch={dispatch} />
+        {state.duel ? (
+          <DuelView state={state} players={players} me={me} topic={topic} dispatch={dispatch} />
+        ) : (
+          <VoteView state={state} players={players} me={me} topic={topic} dispatch={dispatch} />
+        )}
       </GameFrame>
     );
   }

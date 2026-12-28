@@ -5,6 +5,8 @@ import { useCustomCards } from '../../store/cards';
 import type { GameAction, GamePlayer } from '../types';
 import {
   bestPerRound,
+  duelOutcome,
+  DUEL_MS,
   createState,
   MIN_SHOW_MS,
   pointsFor,
@@ -180,7 +182,7 @@ describe('Meme-Duell: Einrichten', () => {
       expect(reduce(s, act(type, 'p1', values), roster), type).toBe(s);
       expect(reduce(s, act(type, 'p0', values), roster), type).not.toBe(s);
     }
-    expect(reduce(createState(players(2)), act('start'), players(2)).phase).toBe('setup');
+    expect(reduce(createState(players(1)), act('start'), players(1)).phase).toBe('setup');
   });
 
   it('teilt jeder Person eine eigene Vorlage aus', () => {
@@ -718,5 +720,78 @@ describe('Meme-Duell: Update mitten in der Runde', () => {
     const s = reduce(alt, act('restart'), roster);
     expect(s.phase).toBe('setup');
     expect(s.options.mode).toBe('klassisch');
+  });
+});
+
+describe('Meme-Duell zu zweit', () => {
+  const bereit = (mode?: State['options']['mode']) => {
+    const { roster, s } = started(2, mode);
+    return { roster, s: allSubmit(s, roster) };
+  };
+  const pick = (s: State, roster: GamePlayer[], wahl: Record<string, string>) => {
+    for (const [by, target] of Object.entries(wahl)) s = reduce(s, act('pick', by, { target }), roster);
+    return s;
+  };
+  const weiter = (s: State, roster: GamePlayer[], at = s.shownAt + MIN_SHOW_MS) =>
+    reduce(s, act('advance', 'p0', { target: s.order[0], at }), roster);
+
+  it('stellt beide Memes auf einmal zur Wahl', () => {
+    const { s } = bereit();
+    expect(s).toMatchObject({ phase: 'vote', duel: true });
+    expect([...s.order].sort()).toEqual(['p0', 'p1']);
+    expect(s.deadline! - s.shownAt).toBe(DUEL_MS);
+    expect(decodeState(encodeState(s))).toEqual(s);
+  });
+
+  it('gibt bei Einigkeit alle Punkte an das bessere Meme', () => {
+    const { roster, s } = bereit();
+    const halb = pick(s, roster, { p0: 'p1' });
+    expect(weiter(halb, roster), 'erst wenn beide gewählt haben').toBe(halb);
+    const fertig = weiter(pick(halb, roster, { p1: 'p1' }), roster);
+    expect(fertig).toMatchObject({ phase: 'results', points: { p1: 1000, p0: 0 }, scores: { p1: 1000, p0: 0 } });
+    expect(duelOutcome(fertig)).toBe('einig');
+  });
+
+  it('lohnt es nicht, stur das eigene zu wählen', () => {
+    const { roster, s } = bereit();
+    const fertig = weiter(pick(s, roster, { p0: 'p0', p1: 'p1' }), roster);
+    expect(fertig.points).toEqual({ p0: 0, p1: 0 });
+    expect(duelOutcome(fertig)).toBe('uneinig');
+  });
+
+  it('lässt sich umentscheiden und zählt je Person nur eine Wahl', () => {
+    const { roster, s } = bereit();
+    const um = pick(pick(s, roster, { p0: 'p0' }), roster, { p0: 'p1' });
+    expect(um.votes).toEqual({ p0: {}, p1: { p0: 1 } });
+    expect(reduce(um, act('pick', 'p0', { target: 'p1' }), roster)).toBe(um);
+    expect(reduce(um, act('pick', 'p0', { target: 'fremd' }), roster)).toBe(um);
+    expect(reduce(um, act('vote', 'p0', { target: um.order[0], value: -1 }), roster), 'kein Lame zu zweit').toBe(um);
+    expect(reduce(um, act('ride', 'p0', { target: um.order[0] }), roster), 'kein Trittbrett').toBe(um);
+  });
+
+  it('geht nach Ablauf der Uhr weiter, auch wenn jemand nicht gewählt hat', () => {
+    const { roster, s } = bereit();
+    const eine = weiter(pick(s, roster, { p0: 'p1' }), roster, later());
+    expect(eine.points).toEqual({ p1: 1000, p0: 0 });
+    const keine = weiter(s, roster, later());
+    expect(keine.points).toEqual({ p0: 0, p1: 0 });
+    expect(duelOutcome(keine)).toBe('offen');
+  });
+
+  it('gewinnt kampflos, wer als Einzige fertig wird', () => {
+    const { roster, s } = started(2);
+    const eins = reduce(s, act('submit', 'p1', { texts: ['fertig'] }), roster);
+    const fertig = reduce(eins, act('timeout', 'p0', { at: later() }), roster);
+    expect(fertig).toMatchObject({ phase: 'results', points: { p1: 1000 } });
+    expect(duelOutcome(fertig)).toBe('kampflos');
+  });
+
+  it('spielt ab drei Leuten wie bisher, auch in der Runde nach einem Duell', () => {
+    const { roster, s } = bereit();
+    const drei = players(3);
+    let next = reduce(weiter(pick(s, roster, { p0: 'p1', p1: 'p1' }), roster), act('next'), drei);
+    next = allSubmit(next, drei);
+    expect(next).toMatchObject({ phase: 'vote', duel: false });
+    expect(next.order).toHaveLength(3);
   });
 });

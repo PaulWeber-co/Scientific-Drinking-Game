@@ -10,7 +10,9 @@ import { draftStorageKey, Editor } from './Editor';
 import { Results } from './Results';
 import { Setup } from './Setup';
 import { SaveMeme } from './parts';
+import { DuelView } from './Duel';
 import { VoteView } from './Vote';
+import { defaultProfile, usePlayer } from '../../store/player';
 import { renderMeme, shareMeme } from './render';
 
 vi.mock('./render', () => ({ renderMeme: vi.fn(), shareMeme: vi.fn() }));
@@ -361,5 +363,77 @@ describe('Meme-Duell: Update während einer alten Runde', () => {
     expect(screen.getByText('Neue Version')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Neu starten' }));
     expect(dispatch).toHaveBeenCalledWith({ type: 'restart' });
+  });
+});
+
+describe('Meme-Duell zu zweit: Oberfläche', () => {
+  const zwei = roster.slice(0, 2);
+  const abstimmung = () => {
+    let s = reduce(createState(zwei), { type: 'start', by: 'p0' }, zwei);
+    for (const p of zwei) s = reduce(s, { type: 'submit', by: p.id, texts: [`von ${p.name}`] }, zwei);
+    return s;
+  };
+
+  it('lässt zu zweit starten und erklärt die andere Wertung statt des Trittbretts', () => {
+    render(<Setup state={createState(zwei)} players={zwei} isHost dispatch={vi.fn()} />);
+    expect(screen.getByRole('button', { name: 'Vorlagen austeilen' })).toBeEnabled();
+    expect(screen.getByText(/Seid ihr uneinig, gibt es keine Punkte/)).toBeInTheDocument();
+    expect(screen.queryByRole('switch', { name: 'Trittbrett' })).toBeNull();
+  });
+
+  it('zeigt beide Memes und hält die Wahl der anderen Person geheim', () => {
+    const dispatch = vi.fn();
+    let s = abstimmung();
+    const view = (x: State) => <DuelView state={x} players={zwei} me={zwei[0]} topic={null} dispatch={dispatch} />;
+    const { rerender } = render(view(s));
+    const berta = screen.getByRole('button', { name: /Von Berta/ });
+    expect(screen.getByRole('button', { name: /Dein Meme/ })).toBeInTheDocument();
+    fireEvent.click(berta);
+    expect(dispatch).toHaveBeenCalledWith({ type: 'pick', target: 'p1' });
+    // Berta wählt zuerst: Bei Anna darf davon nichts zu sehen sein.
+    s = reduce(s, { type: 'pick', by: 'p1', target: 'p1' }, zwei);
+    rerender(view(s));
+    for (const b of screen.getAllByRole('button', { pressed: false })) expect(b).not.toHaveTextContent('Besser');
+    expect(screen.queryByRole('button', { pressed: true })).toBeNull();
+    s = reduce(s, { type: 'pick', by: 'p0', target: 'p1' }, zwei);
+    rerender(view(s));
+    expect(screen.getByRole('button', { pressed: true })).toHaveAccessibleName(/Von Berta/);
+  });
+
+  it('sagt bei Uneinigkeit, dass beide trinken', () => {
+    usePlayer.setState({ profile: { ...defaultProfile(), name: 'Anna' }, log: [] });
+    let s = abstimmung();
+    for (const p of zwei) s = reduce(s, { type: 'pick', by: p.id, target: p.id }, zwei);
+    s = reduce(s, { type: 'advance', by: 'p0', target: s.order[0], at: s.deadline! }, zwei);
+    render(
+      <MemoryRouter>
+        <PartyCtx.Provider value={{ me: zwei[0], players: zwei } as unknown as PartyValue}>
+          <Results state={s} players={zwei} me={zwei[0]} topic={null} dispatch={vi.fn()} />
+        </PartyCtx.Provider>
+      </MemoryRouter>,
+    );
+    expect(screen.getByText('Uneinig – keine Punkte')).toBeInTheDocument();
+    // Die eigene Ansage nennt den Grund, die andere Person steht daneben.
+    expect(screen.getByText(/uneinig/)).toBeInTheDocument();
+    expect(screen.getByText(/Berta sieht die eigene Menge/)).toBeInTheDocument();
+    expect(document.querySelector('.md-print--winner')).toBeNull();
+  });
+
+  it('beginnt das Abstimmen oben, auch wenn man beim Texten gescrollt hat', () => {
+    const page = document.documentElement;
+    Object.defineProperty(document, 'scrollingElement', { value: page, configurable: true });
+    const Game = memeBattle.Component;
+    const view = (state: State) => (
+      <MemoryRouter>
+        <PartyCtx.Provider value={{ me: zwei[0], players: zwei } as unknown as PartyValue}>
+          <Game state={state} players={zwei} me={zwei[0]} isHost online dispatch={vi.fn()} quit={vi.fn()} />
+        </PartyCtx.Provider>
+      </MemoryRouter>
+    );
+    const { rerender } = render(view(reduce(createState(zwei), { type: 'start', by: 'p0' }, zwei)));
+    page.scrollTop = 400;
+    rerender(view(abstimmung()));
+    expect(screen.getByText('Welches ist besser?')).toBeInTheDocument();
+    expect(page.scrollTop).toBe(0);
   });
 });
