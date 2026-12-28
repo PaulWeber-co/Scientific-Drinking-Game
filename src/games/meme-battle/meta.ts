@@ -16,7 +16,7 @@ export const meta: GameMeta = {
   image,
   world: '#101c2a',
   ambient: { kind: 'glint', x: 0.5, y: 0.5 },
-  minPlayers: 3,
+  minPlayers: 2,
   maxPlayers: 12,
   duration: '15-30 Min',
   intensity: 2,
@@ -28,6 +28,7 @@ export const meta: GameMeta = {
     'Jede Person braucht ein eigenes Handy. Alle bekommen eine Meme-Vorlage und schreiben ihre Texte hinein – die Uhr läuft. Passt die Vorlage nicht: neu würfeln (wie oft, stellt ihr vorher ein) oder zurück zur vorigen.',
     'Danach kommen die Memes einzeln und anonym auf alle Handys: Fire, OK oder Lame, dazu Reaktionen, die bei allen übers Bild fliegen. Einstimmig Fire bringt 1000 Punkte, jedes Lame zieht ab – auch ins Minus.',
     'Einmal pro Runde darfst du aufs Trittbrett eines fremden Memes springen: die Hälfte seiner Punkte geht an dich, das Meme bekommt +10 je Mitfahrer. Das schwächste Meme der Runde trinkt.',
+    'Zu zweit seht ihr beide Memes nebeneinander und wählt geheim das bessere. Seid ihr euch einig, bekommt es 1000 Punkte und das andere trinkt. Seid ihr uneinig, gibt es keine Punkte und ihr trinkt beide.',
     'Vier Modi: Klassisch, Gleiches Meme (alle dieselbe Vorlage), Themen (eigene Karten werden zu Themen) und Entspannt ohne Punkte. Am Ende: Podest und alle Memes von Fire bis Lame – antippen, groß ansehen, speichern.',
   ],
 };

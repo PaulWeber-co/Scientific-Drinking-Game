@@ -20,7 +20,7 @@ import { currentAuthor, type State } from '../../src/games/meme-battle/game';
 import { templateOf } from '../../src/games/meme-battle/templates';
 import type { GameActionInput, GamePlayer } from '../../src/games/types';
 
-const PLAYERS: GamePlayer[] = [
+const ALL: GamePlayer[] = [
   { id: 'p0', name: 'Paul', color: 'indigo', online: true, isHost: true },
   { id: 'p1', name: 'Lisa', color: 'pink', online: true },
   { id: 'p2', name: 'Tobi', color: 'orange', online: true },
@@ -42,6 +42,8 @@ const IDEAS = [
 const idea = () => IDEAS[Math.floor(Math.random() * IDEAS.length)];
 
 const params = new URLSearchParams(location.search);
+/** `?players=2` spielt zu zweit – dann kommt das Duell statt der Einzelabstimmung. */
+const PLAYERS = ALL.slice(0, Math.max(2, Number(params.get('players') ?? 4)));
 const PHONE_W = Number(params.get('w') ?? 390);
 const PHONE_H = Number(params.get('h') ?? 844);
 
@@ -64,6 +66,11 @@ function Preview() {
   const botsVote = () => {
     const author = currentAuthor(state);
     if (!author) return;
+    if (state.duel) {
+      for (const p of bots)
+        run(p.id, { type: 'pick', target: state.order[Math.floor(Math.random() * state.order.length)] });
+      return;
+    }
     for (const p of bots) {
       if (p.id === author) continue;
       run(p.id, {

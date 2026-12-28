@@ -5,7 +5,7 @@ import { DrinkCallList } from '../shared/DrinkCall';
 import { BigCard, RankTag } from '../shared/pieces';
 import { isOver } from '../shared/rounds';
 import type { GameActionInput, GamePlayer } from '../types';
-import { creators, type State } from './game';
+import { creators, duelOutcome, type State } from './game';
 import { MemeLightbox, type LightboxEntry } from './Lightbox';
 import { MemeImage, MemePrint, PointsBadge } from './Meme';
 import { CountTo, SaveMeme, Tally, TopicNote, tallyOf, tiltFor } from './parts';
@@ -45,10 +45,27 @@ export function Results({
   const winners = ranked.filter((id) => (state.points[id] ?? 0) === top);
   const rest = ranked.slice(winners.length);
   const tied = winners.length > 1;
-  const iWon = winners.includes(me.id);
-  const kicker = tied
-    ? (iWon ? 'Du teilst dir den Rundensieg' : `Gleichstand – ${winners.length} Memes teilen sich die Runde`)
-    : (iWon ? 'Dein Meme gewinnt die Runde' : 'Meme der Runde');
+  const iWon = winners.includes(me.id) && !(state.duel && winners.length > 1);
+  const duel = state.duel ? duelOutcome(state) : null;
+  // Ohne Einigung gibt es zwei Memes, aber keinen Sieger.
+  const split = duel === 'uneinig' || duel === 'offen';
+  const noPoints = relaxed ? '' : ' – keine Punkte';
+  const kicker =
+    duel === 'uneinig'
+      ? `Uneinig${noPoints}`
+      : duel === 'offen'
+        ? `Keine Wahl${noPoints}`
+        : duel === 'kampflos'
+          ? iWon
+            ? 'Kampflos gewonnen'
+            : `${nameOf(winners[0])} gewinnt kampflos`
+          : tied
+            ? iWon
+              ? 'Du teilst dir den Rundensieg'
+              : `Gleichstand – ${winners.length} Memes teilen sich die Runde`
+            : iWon
+              ? 'Dein Meme gewinnt die Runde'
+              : 'Meme der Runde';
   const low = values.length ? Math.min(...values) : 0;
   const losers = top > low ? ranked.filter((id) => (state.points[id] ?? 0) === low) : [];
   const noShows = creators(state, players).filter((id) => !state.memes[id]);
@@ -58,7 +75,8 @@ export function Results({
   const asPlayers = (ids: string[]) => ids.map(byId).filter(Boolean) as GamePlayer[];
 
   // Gewonnen fühlt sich anders an als erwischt – und beides anders als zuschauen.
-  const iLost = losers.includes(me.id) || noShows.includes(me.id);
+  const stubborn = duel === 'uneinig' ? state.order : [];
+  const iLost = losers.includes(me.id) || stubborn.includes(me.id) || noShows.includes(me.id);
   useEffect(() => {
     haptic(iWon ? 'success' : !relaxed && iLost ? 'warn' : 'press');
     // eslint-disable-next-line react-hooks/exhaustive-deps -- einmal je Auflösung
@@ -129,11 +147,11 @@ export function Results({
             return (
               <div key={id} className="md-hero__winner">
                 <MemePrint
-                  className="md-print--winner"
+                  className={split ? '' : 'md-print--winner'}
                   tilt={i % 2 === 0 ? -2 : 2}
                   ar={template ? template.w / template.h : undefined}
                   caption={nameOf(id)}
-                  badge={!relaxed ? <PointsBadge points={top} tone="gold" slap /> : undefined}
+                  badge={!relaxed && !split ? <PointsBadge points={top} tone="gold" slap /> : undefined}
                 >
                   {template && <MemeImage template={template} texts={meme.x} />}
                 </MemePrint>
@@ -141,7 +159,7 @@ export function Results({
                   className={`row-between md-hero__meta md-rise${tied ? ' wrap' : ''}`}
                   style={{ ['--i' as string]: 1 }}
                 >
-                  <Tally {...tallyOf(state.votes[id])} />
+                  {state.duel ? <span /> : <Tally {...tallyOf(state.votes[id])} />}
                   <SaveMeme meme={meme} caption={caption} compact={tied} />
                 </div>
               </div>
@@ -178,13 +196,13 @@ export function Results({
                       meme: m,
                       caption: `${caption} · Runde ${state.round}`,
                       badge,
-                      footer: <Tally {...tallyOf(state.votes[id])} />,
+                      footer: state.duel ? undefined : <Tally {...tallyOf(state.votes[id])} />,
                     });
                   }}
                 >
                   {t && <MemeImage template={t} texts={m.x} />}
                 </MemePrint>
-                <Tally {...tallyOf(state.votes[id])} />
+                {!state.duel && <Tally {...tallyOf(state.votes[id])} />}
               </div>
             );
           })}
@@ -230,10 +248,21 @@ export function Results({
           {losers.length > 0 && (
             <DrinkCallList
               players={asPlayers(losers)}
-              baseSips={low < 0 ? 4 : 3}
+              // Zu zweit trifft es jede Runde jemanden, deshalb etwas weniger.
+              // Und weniger als bei Uneinigkeit: Nachgeben soll sich lohnen.
+              baseSips={state.duel ? 2 : low < 0 ? 4 : 3}
               label={low < 0 ? 'Minuspunkte' : 'schwächstes Meme'}
               source="meme-battle"
               resetKey={`${state.round}-low`}
+            />
+          )}
+          {stubborn.length > 0 && (
+            <DrinkCallList
+              players={asPlayers(stubborn)}
+              baseSips={3}
+              label="uneinig"
+              source="meme-battle"
+              resetKey={`${state.round}-uneinig`}
             />
           )}
           {noShows.length > 0 && (

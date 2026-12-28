@@ -26,6 +26,18 @@ eigenen deutschen Themen und Trinkregeln.
 - **Mitfahrer-Bonus:** Das Meme bekommt **+10 je Person**, die darauf mitfährt.
 - Wer nicht abstimmt, zählt wie OK.
 
+### Zu zweit
+
+Bewertet jeder nur das Meme des anderen, gewinnt, wer immer „Lame" drückt. Sind genau zwei Leute
+da, läuft die Abstimmung deshalb als Duell (`state.duel`, `Duel.tsx`):
+
+- Beide Memes stehen untereinander, jede Person wählt geheim das bessere (30 Sekunden).
+- **Einig:** 1000 Punkte für dieses Meme, das andere trinkt (2).
+- **Uneinig:** keine Punkte, beide trinken (3). Stur das eigene zu wählen kostet also mehr als
+  nachzugeben.
+- Wählt nur eine Person, gilt ihre Wahl. Wird nur ein Meme fertig, gewinnt es kampflos.
+- Kein Trittbrett. Kommt eine dritte Person dazu, wird ab der nächsten Runde normal abgestimmt.
+
 ### Modi
 
 | Modus         | Unterschied                                                                                                                                                                            |

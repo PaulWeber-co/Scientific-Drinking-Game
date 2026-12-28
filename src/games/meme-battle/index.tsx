@@ -21,6 +21,7 @@ import { TimerBar } from './parts';
 import { Results } from './Results';
 import { Setup } from './Setup';
 import { memeUrl } from './templates';
+import { DuelView } from './Duel';
 import { VoteView } from './Vote';
 
 export type { State } from './game';
@@ -192,7 +193,11 @@ function MemeBattleGame(props: GameRuntime<State>) {
         subtitle={`${roundLabel} · Abstimmen`}
         onQuit={quit}
       >
-        <VoteView state={state} players={players} me={me} topic={topic} dispatch={dispatch} />
+        {state.duel ? (
+          <DuelView state={state} players={players} me={me} topic={topic} dispatch={dispatch} />
+        ) : (
+          <VoteView state={state} players={players} me={me} topic={topic} dispatch={dispatch} />
+        )}
       </GameFrame>
     );
   }

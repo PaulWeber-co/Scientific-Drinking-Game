@@ -457,6 +457,8 @@ describe('Registry', () => {
         'chaos-roulette',
         'kings-cup',
         'maexchen',
+        // Zu zweit als Duell: beide waehlen das bessere von zwei Memes.
+        'meme-battle',
         'most-likely',
         'never-have-i-ever',
         'schaetzfrage',
@@ -471,11 +473,11 @@ describe('Registry', () => {
     );
   });
 
-  it('haelt die fuenf Spiele draussen, die mehr Leute brauchen', () => {
-    // Undercover braucht Verdaechtige, Meme-Duell und Lueckenfueller eine
+  it('haelt die vier Spiele draussen, die mehr Leute brauchen', () => {
+    // Undercover braucht Verdaechtige, Lueckenfueller eine
     // Jury, Tabu zwei Teams, und Top Ten waere bei zwei Eintraegen immer
     // "perfekt". Sie stehen bewusst hoeher.
-    for (const id of ['undercover', 'meme-battle', 'lueckenfueller', 'tabu', 'top-ten']) {
+    for (const id of ['undercover', 'lueckenfueller', 'tabu', 'top-ten']) {
       expect(getGame(id)!.minPlayers, id).toBeGreaterThanOrEqual(3);
     }
   });

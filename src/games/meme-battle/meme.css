@@ -568,6 +568,28 @@
 .md-vote .md-print {
   --maxh: 50dvh;
 }
+/* Zu zweit: zwei Memes untereinander, beide ohne Scrollen lesbar. */
+.md-duel__paar {
+  gap: 12px;
+}
+.md-duel__wahl {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  border-radius: 6px;
+  transition: opacity 220ms linear;
+}
+.md-duel .md-print {
+  --maxh: 27dvh;
+}
+.md-duel__wahl--on .md-print {
+  box-shadow:
+    0 0 0 3px var(--mint),
+    0 16px 40px rgba(0, 0, 0, 0.45);
+}
+.md-duel__paar:has(.md-duel__wahl--on) .md-duel__wahl:not(.md-duel__wahl--on) {
+  opacity: 0.55;
+}
 .md-votebar {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
