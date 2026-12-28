@@ -1,4 +1,5 @@
 import { Icon } from '../../components/icons';
+import { BodyCheck } from '../profile/BodyCheck';
 import { DriverCard } from './DriverCard';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
@@ -156,6 +157,8 @@ export function PegelScreen() {
             <Icon name="plus" size={17} /> Getränk eintragen
           </button>
         </section>
+
+        <BodyCheck />
 
         <section className="stack-3">
           <div className="row-between">

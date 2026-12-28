@@ -20,6 +20,7 @@ import { defaultUndercoverRules, useApp, type GameLength } from '../../store/app
 import { Link } from 'react-router-dom';
 import { useGoBack } from '../../app/navigation';
 import { useSwipeBack } from '../../lib/gestures';
+import { QuickGuests } from '../lobby/QuickGuests';
 
 /**
  * Abschnitte statt Filterzeile: Ein Filter kann angeschaltet bleiben, dann
@@ -176,6 +177,12 @@ export function GamesScreen() {
   );
 }
 
+/** „Lisa", „Lisa und Tobi", „Lisa, Tobi und Mia" – ab vier Namen gekürzt. */
+function nameList(names: string[]): string {
+  if (names.length > 3) return `${names.slice(0, 2).join(', ')} und ${names.length - 2} weitere`;
+  return names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} und ${names.at(-1)}`;
+}
+
 export function GameDetail() {
   const { id = '' } = useParams();
   const nav = useNavigate();
@@ -189,7 +196,8 @@ export function GameDetail() {
   const undercoverCount = useApp((s) => s.undercoverCount);
   const setUndercoverCount = useApp((s) => s.setUndercoverCount);
   const game = getGame(id);
-  const [sheet, setSheet] = useState<null | 'laenge' | 'karten' | 'regeln' | 'undercover'>(null);
+  const [sheet, setSheet] = useState<null | 'laenge' | 'karten' | 'regeln' | 'undercover' | 'leute'>(null);
+  const [lobby, setLobby] = useState<'nein' | 'laeuft' | 'fehler'>('nein');
   const [startet, setStartet] = useState<'nein' | 'laeuft' | 'fehler'>('nein');
   const goBack = useGoBack('/');
   // Wisch nach rechts führt zurück zur Spielewand – der Knopf oben links
@@ -244,6 +252,31 @@ export function GameDetail() {
     nav('/spiel');
   };
 
+  const toLobby = () => nav('/lobby', { state: { from: game.id } });
+  // An einem Handy trägt man die Leute gleich hier ein und bleibt beim Spiel.
+  const managePeople = () => {
+    haptic('tap');
+    if (party.mode === 'online' || needsDevices || tooMany) toLobby();
+    else setSheet('leute');
+  };
+  const localGuests = party.players.filter((p) => p.local).map((p) => p.name);
+
+  // Der Knopf hält, was er sagt: Er legt die Lobby an und zeigt dann Code
+  // und QR. Vorher führte er nur auf eine Seite, auf der man den richtigen
+  // Schalter erst noch finden musste.
+  const openLobby = async () => {
+    if (lobby === 'laeuft') return;
+    haptic('press');
+    setLobby('laeuft');
+    try {
+      await party.createOnline();
+      haptic('success');
+      toLobby();
+    } catch {
+      setLobby('fehler');
+    }
+  };
+
   return (
     <div
       ref={swipeRef}
@@ -296,7 +329,7 @@ export function GameDetail() {
       <div className="detailchips">
         <button
           className={`chip pressable ${tooFew || tooMany ? 'chip--warn' : ''}`}
-          onClick={() => nav('/lobby', { state: { from: game.id } })}
+          onClick={managePeople}
         >
           <Icon name="people" size={13} />
           {tooFew ? `${count} von ${game.minPlayers} Spielern` : tooMany ? `${count} Spieler · maximal ${game.maxPlayers}` : `${count} Spieler`}
@@ -336,25 +369,29 @@ export function GameDetail() {
         )}
       </div>
 
-      {needsDevices && (
-        <p className="detailhinweis">
-          Bei {game.name} darf niemand die Eingaben der anderen sehen – dafür braucht ihr eine
-          Online-Lobby.
-        </p>
-      )}
-      {tooFew && !needsDevices && (
-        <p className="detailhinweis">
-          {game.name} braucht mindestens {game.minPlayers} Leute.
-        </p>
-      )}
-      {tooMany && (
-        <p className="detailhinweis">
-          {game.name} ist für höchstens {game.maxPlayers} Leute ausgelegt. Passt eure Runde an oder wählt ein anderes Spiel.
-        </p>
-      )}
-
       {/* Kein gesperrter Knopf: Er sagt stattdessen, was als Nächstes fehlt. */}
       <div className="detailstart">
+        {/* Der Grund steht direkt über dem Knopf, nicht irgendwo darunter
+            versteckt: Er erklärt, warum dort nicht „Los geht's" steht. */}
+        {needsDevices && !tooMany && (
+          <p className="detailhinweis" role={lobby === 'fehler' ? 'alert' : undefined}>
+            {lobby === 'fehler'
+              ? `${party.error ?? 'Die Lobby ließ sich nicht erstellen.'} Versuch es nochmal.`
+              : localGuests.length
+                ? `Hier hat jeder etwas Geheimes auf dem Schirm. ${nameList(localGuests)} ${localGuests.length === 1 ? 'braucht' : 'brauchen'} dafür das eigene Handy.`
+                : 'Hier hat jeder etwas Geheimes auf dem Schirm, also braucht jeder das eigene Handy.'}
+          </p>
+        )}
+        {tooFew && !needsDevices && (
+          <p className="detailhinweis">
+            {game.name} braucht mindestens {game.minPlayers} Leute.
+          </p>
+        )}
+        {tooMany && (
+          <p className="detailhinweis">
+            {game.name} ist für höchstens {game.maxPlayers} Leute ausgelegt. Passt eure Runde an oder wählt ein anderes Spiel.
+          </p>
+        )}
         {undercoverGuest ? (
           <button
             className="btn btn--brand btn--block btn--lg"
@@ -365,9 +402,22 @@ export function GameDetail() {
           >
             {canJoinUndercover ? 'Mitspielen' : 'Zur Lobby'}
           </button>
-        ) : tooFew || tooMany || needsDevices ? (
-          <button className="btn btn--brand btn--block btn--lg" onClick={() => nav('/lobby', { state: { from: game.id } })}>
-            {tooMany ? 'Runde anpassen' : needsDevices ? 'Online-Lobby starten' : 'Leute hinzufügen'}
+        ) : tooMany ? (
+          <button className="btn btn--brand btn--block btn--lg" onClick={toLobby}>
+            Runde anpassen
+          </button>
+        ) : needsDevices ? (
+          <button
+            className="btn btn--brand btn--block btn--lg"
+            onClick={() => void openLobby()}
+            disabled={lobby === 'laeuft'}
+            aria-busy={lobby === 'laeuft'}
+          >
+            {lobby === 'laeuft' ? 'Lobby wird erstellt …' : 'Lobby starten und einladen'}
+          </button>
+        ) : tooFew ? (
+          <button className="btn btn--brand btn--block btn--lg" onClick={managePeople}>
+            Leute hinzufügen
           </button>
         ) : (
           <>
@@ -387,6 +437,13 @@ export function GameDetail() {
           </>
         )}
       </div>
+
+      <QuickGuests
+        open={sheet === 'leute'}
+        onClose={() => setSheet(null)}
+        need={game.minPlayers}
+        onOwnDevices={toLobby}
+      />
 
       <Sheet open={sheet === 'regeln'} onClose={() => setSheet(null)} title={game.name}>
         <div className="stack-3">

@@ -1,10 +1,13 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { useState } from 'react';
 import { LobbyScreen } from './LobbyScreen';
+import { guestProfile } from './guests';
 import { PartyCtx, type PartyValue } from '../party/PartyContext';
 import { defaultProfile, usePlayer } from '../../store/player';
 import type { GamePlayer } from '../../games/types';
+import type { Profile } from '../../engine/types';
 import { findDrink, sipsPerServing } from '../../engine/drinks';
 import { gamesForGroup, loadGame } from '../../games/registry';
 import { makeDrinkEvent } from '../../engine/sips';
@@ -45,27 +48,142 @@ function party(patch: Partial<PartyValue> = {}): PartyValue {
   } as PartyValue;
 }
 
-function openGuestSheet() {
-  const addLocalPlayer = vi.fn();
+const anna: GamePlayer = {
+  id: 'g1',
+  name: 'Anna',
+  color: 'pink',
+  online: true,
+  local: { profile: guestProfile('Anna', 'pink'), drinkId: 'beer-pils', log: [] },
+};
+
+/** Öffnet das ausführliche Formular eines Gastes. */
+function openGuestSheet(guest: GamePlayer = anna) {
+  const updateLocalPlayer = vi.fn();
   render(
     <MemoryRouter initialEntries={['/lobby']}>
-      <PartyCtx.Provider value={party({ addLocalPlayer })}>
+      <PartyCtx.Provider value={party({ players: [me, guest], updateLocalPlayer })}>
         <LobbyScreen />
       </PartyCtx.Provider>
     </MemoryRouter>,
   );
-  fireEvent.click(screen.getByRole('button', { name: 'Mitspieler hinzufügen' }));
-  fireEvent.change(screen.getByPlaceholderText('Name'), { target: { value: 'Anna' } });
-  return addLocalPlayer;
+  fireEvent.click(screen.getByRole('button', { name: new RegExp(`^${guest.name}`) }));
+  return updateLocalPlayer;
 }
 
-function submitted(addLocalPlayer: ReturnType<typeof vi.fn>) {
+function submitted(updateLocalPlayer: ReturnType<typeof vi.fn>) {
   fireEvent.click(screen.getByRole('button', { name: 'Fertig' }));
-  expect(addLocalPlayer).toHaveBeenCalledTimes(1);
-  return addLocalPlayer.mock.calls[0][0] as Parameters<PartyValue['addLocalPlayer']>[0];
+  expect(updateLocalPlayer).toHaveBeenCalledTimes(1);
+  return updateLocalPlayer.mock.calls[0][1] as { name: string; profile: Profile; drinkId: string };
 }
 
-describe('Mitspieler auf diesem Handy', () => {
+/** Eine Runde, in der Eintragen, Ändern und Entfernen wirklich etwas tun. */
+function LiveParty({ start = [me], children, patch }: { start?: GamePlayer[]; children: React.ReactNode; patch?: Partial<PartyValue> }) {
+  const [players, setPlayers] = useState(start);
+  const value = party({
+    players,
+    addLocalPlayer: (g) =>
+      setPlayers((cur) => [
+        ...cur,
+        { id: `g${cur.length}`, name: g.name, color: g.color, online: true, local: { profile: g.profile, drinkId: g.drinkId, log: [] } },
+      ]),
+    updateLocalPlayer: (id, p) =>
+      setPlayers((cur) =>
+        cur.map((x) => (x.id === id && x.local ? { ...x, name: p.name ?? x.name, local: { ...x.local, ...p } } : x)),
+      ),
+    removeLocalPlayer: (id) => setPlayers((cur) => cur.filter((x) => x.id !== id)),
+    ...patch,
+  });
+  seen = players;
+  return <PartyCtx.Provider value={value}>{children}</PartyCtx.Provider>;
+}
+let seen: GamePlayer[] = [];
+
+describe('Leute schnell eintragen', () => {
+  beforeEach(() => {
+    // Der Host hat auffällige Werte – nichts davon darf beim Gast landen.
+    usePlayer.setState({
+      profile: { ...defaultProfile(), name: 'Paul', age: 34, heightCm: 190, stomach: 'empty', targetBac: 0.6, alcoholFree: true },
+      onboarded: true,
+      bodyGuess: false,
+    });
+    render(
+      <MemoryRouter initialEntries={['/lobby']}>
+        <LiveParty>
+          <LobbyScreen />
+        </LiveParty>
+      </MemoryRouter>,
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Mitspieler hinzufügen' }));
+  });
+  const type = (text: string) => fireEvent.change(screen.getByRole('textbox', { name: 'Name' }), { target: { value: text } });
+  const enter = () => fireEvent.click(screen.getByRole('button', { name: 'Hinzufügen' }));
+
+  it('braucht nur einen Namen und erbt nichts vom Host', () => {
+    type('Anna');
+    enter();
+    expect(seen[1].local).toMatchObject({
+      drinkId: 'beer-pils',
+      profile: {
+        name: 'Anna', sex: 'female', age: 25, weightKg: 65, heightCm: undefined, stomach: 'light',
+        targetBac: 0.4, alcoholFree: false, designatedDriver: false,
+      },
+    });
+    // Feld leer und bereit für den nächsten Namen, das Fenster bleibt offen.
+    expect(screen.getByRole('textbox', { name: 'Name' })).toHaveValue('');
+    expect(screen.getByRole('textbox', { name: 'Name' })).toHaveFocus();
+  });
+
+  it('nimmt mehrere Namen auf einmal und gibt jedem eine eigene Farbe', () => {
+    type('Lisa, Tobi,, Mia ');
+    enter();
+    expect(seen.map((p) => p.name)).toEqual(['Paul', 'Lisa', 'Tobi', 'Mia']);
+    expect(new Set(seen.map((p) => p.color)).size).toBe(4);
+  });
+
+  it('nimmt den getippten Namen auch mit, wenn man direkt Fertig drückt', () => {
+    type('Anna');
+    fireEvent.click(screen.getByRole('button', { name: 'Fertig' }));
+    expect(seen.map((p) => p.name)).toEqual(['Paul', 'Anna']);
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
+  it('legt ohne Namen niemanden an', () => {
+    enter();
+    fireEvent.click(screen.getByRole('button', { name: 'Fertig' }));
+    expect(seen).toHaveLength(1);
+  });
+
+  it('stellt die Spielweise mit einem Tipp um und wieder zurück', () => {
+    type('Anna');
+    enter();
+    fireEvent.click(screen.getByRole('button', { name: 'Anna: Fährt' }));
+    expect(seen[1].local).toMatchObject({ drinkId: 'soft', profile: { alcoholFree: true, designatedDriver: true } });
+    fireEvent.click(screen.getByRole('button', { name: 'Anna: Mit Alkohol' }));
+    expect(seen[1].local).toMatchObject({ drinkId: 'beer-pils', profile: { alcoholFree: false, designatedDriver: false } });
+  });
+
+  it('entfernt ohne Rückfrage, solange nichts eingetragen ist', () => {
+    const ask = vi.spyOn(window, 'confirm');
+    type('Anna');
+    enter();
+    fireEvent.click(screen.getByRole('button', { name: 'Anna entfernen' }));
+    expect(seen).toHaveLength(1);
+    expect(ask).not.toHaveBeenCalled();
+  });
+
+  it('öffnet über den Namen die genauen Werte und kommt zur Liste zurück', () => {
+    type('Anna');
+    enter();
+    fireEvent.click(screen.getByRole('button', { name: 'Werte von Anna ändern' }));
+    const edit = screen.getByRole('dialog', { name: 'Anna ändern' });
+    fireEvent.click(within(edit).getByRole('button', { name: /^Gewicht erhöhen/ }));
+    fireEvent.click(within(edit).getByRole('button', { name: 'Fertig' }));
+    expect(seen[1].local!.profile.weightKg).toBe(66);
+    expect(screen.getByRole('dialog', { name: 'Wer spielt mit?' })).toBeInTheDocument();
+  });
+});
+
+describe('Werte eines Gastes ändern', () => {
   beforeEach(() => {
     // Der Host hat auffällige Werte – nichts davon darf beim Gast landen.
     usePlayer.setState({
@@ -80,23 +198,6 @@ describe('Mitspieler auf diesem Handy', () => {
       },
       onboarded: true,
     });
-  });
-
-  it('erbt nichts vom Host, sondern bekommt App-Standardwerte', () => {
-    const { profile, drinkId } = submitted(openGuestSheet());
-    expect(profile).toEqual({
-      name: 'Anna',
-      color: expect.any(String),
-      sex: 'female',
-      age: 25,
-      weightKg: 65,
-      heightCm: undefined,
-      stomach: 'light',
-      targetBac: 0.4,
-      alcoholFree: false,
-      designatedDriver: false,
-    });
-    expect(drinkId).toBe('beer-pils');
   });
 
   it('übernimmt Zielpegel, Magen und Körpergröße aus dem Formular', () => {
@@ -128,32 +229,6 @@ describe('Mitspieler auf diesem Handy', () => {
     expect(profile.alcoholFree).toBe(true);
     expect(profile.designatedDriver).toBe(false);
     expect(drinkId).toBe('soft');
-  });
-
-  it('startet für den nächsten Gast wieder mit Standardwerten', () => {
-    const add = openGuestSheet();
-    fireEvent.click(screen.getByRole('button', { name: 'Leer' }));
-    fireEvent.change(screen.getByLabelText('Zielpegel'), { target: { value: '55' } });
-    fireEvent.click(screen.getByRole('button', { name: '+ Körpergröße angeben (genauer)' }));
-    // Gewicht und Alter hochzählen – genau die Felder, die früher hängen blieben.
-    fireEvent.click(screen.getByRole('button', { name: /^Gewicht erhöhen/ }));
-    fireEvent.click(screen.getByRole('button', { name: /^Alter erhöhen/ }));
-    fireEvent.click(screen.getByRole('button', { name: 'Alkoholfrei' }));
-    submitted(add);
-    fireEvent.click(screen.getByRole('button', { name: 'Mitspieler hinzufügen' }));
-    fireEvent.change(screen.getByPlaceholderText('Name'), { target: { value: 'Ben' } });
-    fireEvent.click(screen.getByRole('button', { name: 'Fertig' }));
-    const second = add.mock.calls[1][0] as Parameters<PartyValue['addLocalPlayer']>[0];
-    expect(second.profile).toMatchObject({
-      name: 'Ben',
-      age: 25,
-      weightKg: 65,
-      stomach: 'light',
-      targetBac: 0.4,
-      heightCm: undefined,
-      alcoholFree: false,
-    });
-    expect(second.drinkId).toBe('beer-pils');
   });
 
   it('fährt heute heißt auch alkoholfrei', () => {
@@ -383,16 +458,17 @@ describe('Spieler in einer Online-Lobby entfernen', () => {
 });
 
 describe('Gast-Formular: Abbrechen und Fertig', () => {
-  it('Abbrechen legt niemanden an', () => {
-    const add = openGuestSheet();
+  it('Abbrechen ändert nichts', () => {
+    const update = openGuestSheet();
+    fireEvent.click(screen.getByRole('button', { name: 'Leer' }));
     fireEvent.click(screen.getByRole('button', { name: 'Abbrechen' }));
-    expect(add).not.toHaveBeenCalled();
+    expect(update).not.toHaveBeenCalled();
     expect(screen.queryByPlaceholderText('Name')).toBeNull();
   });
 
-  it('Fertig legt an und schließt', () => {
-    const add = openGuestSheet();
-    expect(submitted(add).name).toBe('Anna');
+  it('Fertig speichert und schließt', () => {
+    const update = openGuestSheet();
+    expect(submitted(update).name).toBe('Anna');
     expect(screen.queryByPlaceholderText('Name')).toBeNull();
   });
 });
@@ -489,7 +565,7 @@ describe('Spielweise und Spieleauswahl', () => {
 
   it.each([
     ['ok', () => Promise.resolve(), /^Einladung kopiert$/],
-    ['fehler', () => Promise.reject(new Error()), /Kopieren ging nicht.*#\/lobby\?code=ABC123/],
+    ['fehler', () => Promise.reject(new Error()), /Kopieren ging nicht.*#\/lobby\?code=ABC123&von=Paul/],
   ])('meldet das Kopieren der Einladung (%s)', async (_fall, writeText, meldung) => {
     Object.defineProperty(navigator, 'clipboard', { value: { writeText: vi.fn(writeText) }, configurable: true });
     mount(party({ mode: 'online', code: 'ABC123', connection: 'online' }));
@@ -502,7 +578,7 @@ describe('Spielweise und Spieleauswahl', () => {
     Object.defineProperty(navigator, 'clipboard', { value: { writeText: vi.fn(() => Promise.reject(new Error())) }, configurable: true });
     mount(party({ mode: 'online', code: 'ABC123', connection: 'online' }));
     fireEvent.click(screen.getByRole('button', { name: /Einladung teilen/ }));
-    const link = await screen.findByText(/#\/lobby\?code=ABC123$/, { selector: '.markierbar' });
+    const link = await screen.findByText(/#\/lobby\?code=ABC123&von=Paul$/, { selector: '.markierbar' });
     expect(link).toBeInTheDocument();
   });
 

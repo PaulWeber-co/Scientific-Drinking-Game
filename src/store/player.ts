@@ -28,6 +28,12 @@ interface PlayerState {
   /** Gläser Wasser heute Abend – zählt nur, wer will. */
   waterCount: number;
   /**
+   * Die Körperwerte sind geraten: Wer über eine Einladung kommt, gibt erst
+   * nur Name und Spielweise an. Bis er sie ergänzt, rechnet die App mit
+   * vorsichtigen Werten und erinnert daran (`BodyCheck`).
+   */
+  bodyGuess: boolean;
+  /**
    * Wann zuletzt gefragt wurde, was vor dem Start schon getrunken war.
    * `null` heißt: diesen Abend noch nicht gefragt. Ohne diesen Startwert
    * rechnet die Promille-Schätzung mit einem Nullpunkt, den es nie gab.
@@ -36,7 +42,7 @@ interface PlayerState {
 
   setProfile: (p: Profile) => void;
   patchProfile: (p: Partial<Profile>) => void;
-  completeOnboarding: (p: Profile, drinkId: string) => void;
+  completeOnboarding: (p: Profile, drinkId: string, bodyGuess?: boolean) => void;
   setDrink: (id: string) => void;
   addCustomDrink: (d: DrinkDefinition) => void;
   removeCustomDrink: (id: string) => void;
@@ -84,13 +90,22 @@ export const usePlayer = create<PlayerState>()(
       nightStartedAt: null,
       lastActiveAt: null,
       waterCount: 0,
+      bodyGuess: false,
       preloadAskedAt: null,
 
       setProfile: (profile) => set({ profile }),
       patchProfile: (patch) =>
-        set((s) => (s.profile ? { profile: { ...s.profile, ...patch } } : s)),
-      completeOnboarding: (profile, drinkId) =>
-        set({ profile, currentDrinkId: drinkId, onboarded: true }),
+        set((s) =>
+          s.profile
+            ? {
+                profile: { ...s.profile, ...patch },
+                // Wer Gewicht oder Geschlecht anfasst, hat sie angegeben.
+                bodyGuess: s.bodyGuess && patch.weightKg === undefined && patch.sex === undefined,
+              }
+            : s,
+        ),
+      completeOnboarding: (profile, drinkId, bodyGuess = false) =>
+        set({ profile, currentDrinkId: drinkId, onboarded: true, bodyGuess }),
       setDrink: (currentDrinkId) => set({ currentDrinkId }),
       addCustomDrink: (d) =>
         set((s) => ({ customDrinks: [...s.customDrinks, d], currentDrinkId: d.id })),
@@ -196,6 +211,7 @@ export const usePlayer = create<PlayerState>()(
           carryoverLog: [],
           nightStartedAt: null,
           lastActiveAt: null,
+          bodyGuess: false,
           waterCount: 0,
           preloadAskedAt: null,
           customDrinks: [],
