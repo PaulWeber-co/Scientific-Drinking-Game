@@ -16,6 +16,8 @@ import { defaultProfile, usePlayer } from '../../store/player';
 import { useApp } from '../../store/app';
 import { useSwipeBack } from '../../lib/gestures';
 import { DrinkPhoto } from '../../components/ui/DrinkPhoto';
+import { readInvite } from '../lobby/invite';
+import { InviteStart } from './InviteStart';
 
 const STEPS = ['start', 'name', 'alter', 'modus', 'koerper', 'magen', 'drink', 'ziel'] as const;
 type Step = (typeof STEPS)[number];
@@ -26,7 +28,29 @@ const PLAY_MODES = [
   { value: 'driver', label: 'Ich fahre', description: 'Alkoholfrei · für deine Runde sichtbar', icon: 'steering' },
 ] as const;
 
+/** Mit Einladung reicht der kurze Weg, sonst geht es Schritt für Schritt. */
 export function Onboarding() {
+  const nav = useNavigate();
+  const returnTo = useLocation().state?.returnTo;
+  const invite = useMemo(() => readInvite(returnTo), [returnTo]);
+  const complete = usePlayer((s) => s.completeOnboarding);
+  const acceptDisclaimer = useApp((s) => s.acceptDisclaimer);
+  const [full, setFull] = useState(false);
+  if (!invite || full) return <OnboardingSteps />;
+  return (
+    <InviteStart
+      invite={invite}
+      onFull={() => setFull(true)}
+      onJoin={(profile, drinkId, bodyGuess) => {
+        acceptDisclaimer();
+        complete(profile, drinkId, bodyGuess);
+        nav(returnTo, { replace: true });
+      }}
+    />
+  );
+}
+
+function OnboardingSteps() {
   const nav = useNavigate();
   const location = useLocation();
   const complete = usePlayer((s) => s.completeOnboarding);

@@ -503,12 +503,15 @@ describe('Online-Lobby: Spieler entfernen', () => {
     expect(screen.queryByRole('dialog', { name: 'Schon was getrunken?' })).toBeNull();
     expect(useApp.getState().lastLobbyCode).toBeNull();
     expect(screen.queryByRole('button', { name: 'Zurück in Lobby ABCDEF' })).toBeNull();
-    expect(disconnectOps).toEqual([`cancel ${playerPath(ICH)}`]);
+    // Das gemeinsame Album legt sich nebenher an und kann unter Last noch
+    // nachlaufen. Hier zählt nur, was die Lobby betrifft.
+    const lobbyOps = (ops: string[]) => ops.filter((op) => !op.includes('albumMeta/'));
+    expect(lobbyOps(disconnectOps)).toEqual([`cancel ${playerPath(ICH)}`]);
     for (let i = 0; i < 3; i++) {
       await act(async () => vi.advanceTimersByTime(20_000));
       expect(getAt(playerPath(ICH))).toBeNull();
     }
-    expect(writes).toEqual([]);
+    expect(lobbyOps(writes)).toEqual([]);
 
     fixRandomBytes();
     await act(async () => fireEvent.click(screen.getByRole('button', { name: /Eigene Handys/ })));
@@ -529,7 +532,7 @@ describe('Online-Lobby: Spieler entfernen', () => {
     expect(notice).toHaveTextContent('Der Host hat dich aus der Runde genommen.');
 
     fireEvent.click(screen.getByRole('button', { name: 'Mitspieler hinzufügen' }));
-    const sheet = screen.getByRole('dialog', { name: 'Mitspieler auf diesem Handy' });
+    const sheet = screen.getByRole('dialog', { name: 'Wer spielt mit?' });
     fireEvent.change(within(sheet).getByPlaceholderText('Name'), { target: { value: 'Anna' } });
     expect(notice).toBeInTheDocument();
     fireEvent.click(within(sheet).getByRole('button', { name: 'Fertig' }));

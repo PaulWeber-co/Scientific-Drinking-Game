@@ -21,7 +21,7 @@ export const meta: GameMeta = {
   allowSpicy: true,
   howTo: [
     'Frage vorlesen. Auf drei zeigen alle gleichzeitig mit dem Finger auf eine Person.',
-    'Eine Person zählt nach und trägt ein, wie viele Finger auf wen zeigten.',
-    'Jede Person trinkt so viele Schlucke, wie Finger auf sie gezeigt haben.',
+    'An einem Handy: Tippt an, wer die meisten Finger abbekommt. Diese Person trinkt.',
+    'Mit eigenen Handys oder „Finger genau zählen" trinkt jede Person pro Finger, der auf sie zeigt.',
   ],
 };

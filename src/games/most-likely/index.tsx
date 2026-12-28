@@ -1,11 +1,11 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { haptic } from '../../lib/haptics';
 import { markTextsSeen } from '../../store/seen';
 import { spicyDeck } from '../shared/prompts';
 import { GameFrame } from '../shared/GameFrame';
 import { GameOver } from '../shared/GameOver';
 import { DrinkCallList } from '../shared/DrinkCall';
-import { BigCard, FingerTally, VoteGrid, VoteResult, WaitingFor } from '../shared/pieces';
+import { BigCard, FingerTally, PickMost, VoteGrid, VoteResult, WaitingFor } from '../shared/pieces';
 import { baseFor, isOver, roundGoal } from '../shared/rounds';
 import { hasOnlineGuests } from '../shared/partyMode';
 import { AbsentAction, canSkipAbsent, extendOrder, lastAbsentId, playerNames, presentPlayer, waitingNames } from '../shared/presence';
@@ -190,7 +190,16 @@ interface State {
   goal: number | null;
   /** Stimmen über die ganze Partie, aus allen ausgezählten Runden. */
   tally: Record<string, number>;
+  /**
+   * Nur am geteilten Handy: wer die meisten Finger hatte, ohne genaue Zahl.
+   * Gesetzt statt `votes`, solange die Auflösung zu sehen ist.
+   */
+  picked?: string[];
 }
+
+/** Schlucke für „die meisten Finger", bei Gleichstand etwas weniger. */
+const PICKED_SIPS = 3;
+const TIED_SIPS = 2;
 
 function pendingVoters(state: State, players: GamePlayer[]) {
   return extendOrder(Object.keys(state.names ?? {}), players).filter((id) => !state.votes[id]);
@@ -265,6 +274,23 @@ export const mostLikely: GameDefinition<State> = {
         }
         return resolveVotes(state, votes);
       }
+      case 'pickMost': {
+        // Schnellweg am geteilten Handy: Wer hatte die meisten Finger? Das
+        // sieht jeder am Tisch sofort, nachzählen muss es niemand.
+        if (state.phase !== 'vote' || online || !Array.isArray(action.targets)) return state;
+        const picked = active.filter((id) => (action.targets as unknown[]).includes(id));
+        if (!picked.length) return state;
+        const tally = { ...state.tally };
+        for (const id of picked) tally[id] = (tally[id] ?? 0) + 1;
+        return { ...state, votes: {}, picked, phase: 'result', tally };
+      }
+      case 'skipPrompt': {
+        // Passt eine Frage nicht zur Runde, kommt eine andere – ohne dass sie
+        // als gespielt zählt.
+        if (state.phase !== 'vote' || online) return state;
+        const deck = state.deck.length ? state.deck : spicyDeck(PROMPTS, 'most-likely', (p) => p.text, players.length);
+        return { ...state, prompt: deck[0], deck: deck.slice(1), votes: {} };
+      }
       case 'next': {
         // Nur aus der Auflösung heraus: zwei fast gleichzeitige Taps auf
         // „Weiter" würden sonst zwei Runden zählen, und die letzte Runde
@@ -279,6 +305,7 @@ export const mostLikely: GameDefinition<State> = {
           prompt: deck[0],
           deck: deck.slice(1),
           votes: {},
+          picked: undefined,
           ...(online && { names: playerNames(players) }),
           round,
         };
@@ -296,6 +323,8 @@ export const mostLikely: GameDefinition<State> = {
 function MostLikelyGame({ state, players, me, dispatch, quit, online, isHost }: GameRuntime<State>) {
   const send = (a: GameActionInput) => dispatch(a);
   const prompt = PROMPTS[state.prompt]?.text ?? '';
+  // Gilt für die ganze Partie: Wer einmal genau zählt, will das meist weiter.
+  const [exact, setExact] = useState(false);
   // Gemerkt, damit die naechste Partie am selben Abend andere Fragen zieht.
   useEffect(() => {
     if (prompt) markTextsSeen([prompt]);
@@ -373,16 +402,49 @@ function MostLikelyGame({ state, players, me, dispatch, quit, online, isHost }: 
         ) : (
           <>
             <p className="t-sub t-center t-balance">
-              Auf drei zeigen alle gleichzeitig auf eine Person. Trag danach ein, wie viele
-              Finger jede Person abbekommen hat.
+              {exact
+                ? 'Tippe jede Person so oft an, wie Finger auf sie zeigen.'
+                : 'Auf drei zeigen alle gleichzeitig. Tippe an, wer die meisten Finger abbekommt.'}
             </p>
-            <FingerTally
-              players={players}
-              onSubmit={(counts) => {
-                haptic('success');
-                send({ type: 'countVotes', counts });
-              }}
-            />
+            {exact ? (
+              <FingerTally
+                players={players}
+                onSubmit={(counts) => {
+                  haptic('success');
+                  send({ type: 'countVotes', counts });
+                }}
+              />
+            ) : (
+              // Der Schlüssel leert die Auswahl, wenn eine andere Frage kommt.
+              <PickMost
+                key={`${state.round}/${state.prompt}`}
+                players={players}
+                onSubmit={(targets) => {
+                  haptic('success');
+                  send({ type: 'pickMost', targets });
+                }}
+              />
+            )}
+            <div className="row" style={{ justifyContent: 'center' }}>
+              <button
+                className="btn btn--plain"
+                onClick={() => {
+                  haptic('tap');
+                  setExact((e) => !e);
+                }}
+              >
+                {exact ? 'Nur die meisten' : 'Finger genau zählen'}
+              </button>
+              <button
+                className="btn btn--plain"
+                onClick={() => {
+                  haptic('tap');
+                  send({ type: 'skipPrompt' });
+                }}
+              >
+                Andere Frage
+              </button>
+            </div>
           </>
         )}
       </GameFrame>
@@ -415,8 +477,16 @@ function MostLikelyGame({ state, players, me, dispatch, quit, online, isHost }: 
       onQuit={quit}
     >
       <BigCard kicker="Ergebnis">{prompt}</BigCard>
-      <VoteResult players={players} counts={counts} highlight={winners[0]?.id ?? null} />
-      {sortedGroups.length > 0 ? (
+      {!state.picked && <VoteResult players={players} counts={counts} highlight={winners[0]?.id ?? null} />}
+      {state.picked ? (
+        <DrinkCallList
+          players={players.filter((p) => state.picked?.includes(p.id))}
+          baseSips={state.picked.length > 1 ? TIED_SIPS : PICKED_SIPS}
+          source="most-likely"
+          label={state.picked.length > 1 ? 'gleich viele Finger' : 'die meisten Finger'}
+          resetKey={state.round}
+        />
+      ) : sortedGroups.length > 0 ? (
         <div className="stack-3">
           {sortedGroups.map(([n, group]) => (
             <DrinkCallList

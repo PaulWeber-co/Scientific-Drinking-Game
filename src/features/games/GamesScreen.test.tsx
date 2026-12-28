@@ -67,12 +67,45 @@ describe('Spielergrenzen in der Spieleauswahl', () => {
 });
 
 
-it.each(['Leute hinzufügen', '1 von 2 Spielern'])('kehrt nach %s zur Spielseite zurück', (label) => {
-  const startGame = mount(1, '/spiele/kings-cup');
+it.each(['Leute hinzufügen', '1 von 2 Spielern'])('trägt nach %s die Leute direkt auf der Spielseite ein', (label) => {
+  const addLocalPlayer = vi.fn();
+  const startGame = mount(1, '/spiele/kings-cup', undefined, { addLocalPlayer });
   fireEvent.click(screen.getByRole('button', { name: label }));
-  fireEvent.click(screen.getByRole('button', { name: 'Zurück zu Ring of Fire ›' }));
+  expect(screen.getByRole('status')).toHaveTextContent('1 Person mit dir, es fehlt noch 1.');
+  fireEvent.change(screen.getByRole('textbox', { name: 'Name' }), { target: { value: 'Lisa' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Fertig' }));
+  expect(addLocalPlayer).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ name: 'Lisa' }));
   expect(screen.getByRole('heading', { name: 'Ring of Fire' })).toBeInTheDocument();
   expect(startGame).not.toHaveBeenCalled();
+});
+
+it('führt vom Eintragen zur Lobby, wenn jeder sein eigenes Handy nimmt', () => {
+  mount(1, '/spiele/kings-cup');
+  fireEvent.click(screen.getByRole('button', { name: 'Leute hinzufügen' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Lieber jeder am eigenen Handy' }));
+  expect(screen.getByRole('button', { name: 'Zurück zu Ring of Fire ›' })).toBeInTheDocument();
+  expect(screen.getByRole('status')).toHaveTextContent('Ring of Fire braucht mindestens 2 Leute, es fehlt noch 1.');
+});
+
+describe('Spiele mit eigenen Handys', () => {
+  it('legt die Lobby wirklich an und zeigt sie dann', async () => {
+    let fertig!: () => void;
+    const createOnline = vi.fn(() => new Promise<string>((r) => { fertig = () => r('ABC123'); }));
+    mount(3, '/spiele/stichmagie', undefined, { createOnline });
+    fireEvent.click(screen.getByRole('button', { name: 'Lobby starten und einladen' }));
+    expect(createOnline).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole('button', { name: 'Lobby wird erstellt …' })).toBeDisabled();
+    fertig();
+    expect(await screen.findByRole('button', { name: /zu Stichmagie/ })).toBeInTheDocument();
+  });
+
+  it('bleibt beim Spiel und nennt den Grund, wenn das Netz fehlt', async () => {
+    const createOnline = vi.fn().mockRejectedValue(new Error());
+    mount(3, '/spiele/stichmagie', undefined, { createOnline, error: 'Keine Verbindung.' });
+    fireEvent.click(screen.getByRole('button', { name: 'Lobby starten und einladen' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('Keine Verbindung. Versuch es nochmal.');
+    expect(screen.getByRole('button', { name: 'Lobby starten und einladen' })).toBeEnabled();
+  });
 });
 
 it('zeigt den Kurztext und öffnet die Regeln über den beschrifteten Knopf', () => {

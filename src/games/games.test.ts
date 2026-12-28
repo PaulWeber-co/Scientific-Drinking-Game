@@ -83,13 +83,13 @@ const VARIANTS: Record<string, unknown>[] = [
     text: 'Antwort', target: 'p1', mode: 'wahrheit', heat: 1, answer: 'rot',
     order: ['p1', 'p0'], winner: 'p1', value: 42, index: 0, side: 'left',
     lie: 0, statements: ['a', 'b', 'c'], id: 'p1', word: 'a', who: 'p1',
-    counts: { p1: 1 }, guesses: { p1: 0 }, slot: 0,
+    counts: { p1: 1 }, targets: ['p1'], guesses: { p1: 0 }, slot: 0,
   },
   {
     text: 'Zweite', target: 'p2', mode: 'pflicht', heat: 3, answer: 'hoch',
     order: ['p0', 'p1'], winner: 'p2', value: 7, index: 1, side: 'right',
     lie: 1, statements: ['x', 'y', 'z'], id: 'p2', word: 'b', who: 'p2',
-    counts: { p2: 2 }, guesses: { p2: 1 }, slot: 31,
+    counts: { p2: 2 }, targets: ['p1', 'p2'], guesses: { p2: 1 }, slot: 31,
   },
   // Spielerbezuege ueber den GANZEN Kader, nicht nur p1/p2: Top Ten deckt
   // nacheinander jede Person auf und blieb mit zwei IDs nach zwei Schritten

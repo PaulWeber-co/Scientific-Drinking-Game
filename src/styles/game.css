@@ -849,6 +849,12 @@
 }
 
 /* ---------- Abstimmung ---------- */
+.fingerzeile {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  text-align: left;
+}
 .votegrid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));

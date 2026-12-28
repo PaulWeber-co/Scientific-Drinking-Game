@@ -216,6 +216,56 @@ export function VoteResult({
 }
 
 /**
+ * Wer hat die meisten Finger? Ein Tipp auf den Namen, bestätigen, fertig.
+ *
+ * Bei Gleichstand lassen sich mehrere antippen. Der Knopf sagt, wen es
+ * trifft – so fällt ein Vertipper auf, bevor jemand zu Unrecht trinkt.
+ */
+export function PickMost({ players, onSubmit }: { players: GamePlayer[]; onSubmit: (ids: string[]) => void }) {
+  const [picked, setPicked] = useState<string[]>([]);
+  const names = players.filter((p) => picked.includes(p.id)).map((p) => p.name);
+  const label =
+    names.length === 0
+      ? 'Wen trifft es?'
+      : names.length === 1
+        ? `${names[0]} trinkt`
+        : names.length === 2
+          ? `${names.join(' und ')} trinken`
+          : `Diese ${names.length} trinken`;
+  return (
+    <div className="stack-3">
+      <div className="votegrid">
+        {players.map((p, i) => {
+          const on = picked.includes(p.id);
+          return (
+            <button
+              key={p.id}
+              className={`votecard pressable ${on ? 'votecard--on' : ''}`}
+              style={{ ['--i' as string]: i }}
+              aria-pressed={on}
+              onClick={() => {
+                haptic('select');
+                setPicked((cur) => (on ? cur.filter((id) => id !== p.id) : [...cur, p.id]));
+              }}
+            >
+              <Avatar name={p.name} color={p.color} photo={p.photo} />
+              <span className="votecard__name">{p.name}</span>
+            </button>
+          );
+        })}
+      </div>
+      <button
+        className="btn btn--brand btn--block btn--lg"
+        disabled={!picked.length}
+        onClick={() => onSubmit(picked)}
+      >
+        {label}
+      </button>
+    </div>
+  );
+}
+
+/**
  * Abstimmen auf einem geteilten Handy: alle zeigen auf drei gleichzeitig,
  * danach trägt die Person mit dem Handy ein, wie viele Finger wer bekam.
  *
@@ -262,8 +312,16 @@ export function FingerTally({
       <div className="stack-2">
         {players.map((p, i) => (
           <div key={p.id} className="result-row" style={{ ['--i' as string]: i }}>
-            <PlayerChip player={p} />
-            <span className="grow" />
+            {/* Die ganze linke Hälfte zählt hoch: ein großes Ziel statt des
+                kleinen Plus, an dem man im Halbdunkel vorbeitippt. */}
+            <button
+              className="grow pressable fingerzeile"
+              aria-hidden="true"
+              tabIndex={-1}
+              onClick={() => bump(p.id, 1)}
+            >
+              <PlayerChip player={p} />
+            </button>
             <button
               className="btn btn--gray btn--sm"
               aria-label={`Weniger Finger bei ${p.name}`}

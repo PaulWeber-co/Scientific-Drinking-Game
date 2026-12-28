@@ -31,6 +31,8 @@ function bisZumAlter(returnTo?: string) {
       </Routes>
     </MemoryRouter>,
   );
+  const full = screen.queryByRole('button', { name: 'Lieber gleich alles einstellen' });
+  if (full) fireEvent.click(full);
   weiter();
   fireEvent.change(screen.getByPlaceholderText('Spitzname'), { target: { value: 'Lea' } });
   weiter();
@@ -149,6 +151,7 @@ describe('Altersgrenzen bleiben für alle Modi erhalten', () => {
 
 describe('Einladung nach dem Onboarding', () => {
   it.each([/^Mit Alkohol/, /^Alkoholfrei/, /^Ich fahre/])('behält die Einladung bei %s', (choice) => {
+    // Über „Lieber gleich alles einstellen" – der kurze Weg steht in Router.test.
     bisZumModus(25, '/lobby?code=AB12');
     fireEvent.click(screen.getByRole('button', { name: choice }));
     if (choice.test('Mit Alkohol')) {

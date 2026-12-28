@@ -1,23 +1,14 @@
 import { GroupLevel } from './GroupLevel';
 import { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import {
-  DEFAULT_TARGET_BAC,
-  MAX_TARGET_BAC,
-  MIN_AGE_ALCOHOL,
-  MIN_AGE_APP,
-  MIN_TARGET_BAC,
-} from '../../engine/constants';
-import { DRINK_CATALOG, findDrink } from '../../engine/drinks';
-import type { Profile, Sex, StomachState } from '../../engine/types';
-import { ColorPicker, NavBar, OptionalStepper, Segmented, Sheet, Stepper } from '../../components/ui';
-import { AVATAR_COLORS, Avatar, type AvatarColor } from '../../components/ui/Avatar';
+import { NavBar, Sheet } from '../../components/ui';
+import { Avatar } from '../../components/ui/Avatar';
 import { Icon } from '../../components/icons';
 import { QrCode } from '../../components/ui/QrCode';
 import { haptic } from '../../lib/haptics';
 import { isNativeApp } from '../../lib/platform';
 import { LEGAL } from '../../legal/site';
-import { formatBac } from '../../lib/format';
+import { plural } from '../../lib/format';
 import { GAMES, gamesForGroup } from '../../games/registry';
 import type { GamePlayer } from '../../games/types';
 import { GameCard } from '../games/GameCard';
@@ -29,7 +20,10 @@ import { LogDrinkSheet } from '../../games/shared/LogDrinkSheet';
 import { formatGlassCount, tally } from '../../engine/tally';
 import { useGoBack } from '../../app/navigation';
 import { useSwipeBack } from '../../lib/gestures';
-import { DrinkPhoto } from '../../components/ui/DrinkPhoto';
+import { BodyCheck } from '../profile/BodyCheck';
+import { GuestSheet } from './GuestSheet';
+import { QuickGuests } from './QuickGuests';
+import { inviteLink } from './invite';
 
 export function LobbyScreen() {
   const party = useParty();
@@ -58,6 +52,11 @@ export function LobbyScreen() {
 
   const online = party.mode === 'online' && !!party.code;
   const players = party.players;
+  // Läuft das Spiel schon, geht es einfach zurück; vorher zählt, ob genug da sind.
+  const planned = party.status === 'playing' ? undefined : returnGame;
+  const missing = planned ? planned.minPlayers - players.length : 0;
+  const readyForGame =
+    !!planned && missing <= 0 && players.length <= planned.maxPlayers && (online || !planned.requiresOwnDevice);
   const removing = online && party.isHost && removingId !== party.me.id
     ? players.find((p) => p.id === removingId)
     : undefined;
@@ -75,10 +74,14 @@ export function LobbyScreen() {
   // Lobby statt als Fenster davor.
   // Ist das Online-Sheet beim Entfernen offen, gibt es beim Wechsel in den
   // lokalen Modus den Hinweis frei.
+  //
+  // Wer über eine Einladung kam, kennt die App seit zehn Sekunden. Ihm fehlen
+  // noch die Körperwerte (siehe BodyCheck): erst die, dann diese Frage.
   const fragenOffen = preloadAskedAt === null && !alcoholFree;
+  const bodyGuess = usePlayer((s) => s.bodyGuess);
   useEffect(() => {
-    if (online && fragenOffen) setPreloadMode('online');
-  }, [online, fragenOffen]);
+    if (online && fragenOffen && !bodyGuess) setPreloadMode('online');
+  }, [online, fragenOffen, bodyGuess]);
   const suitable = gamesForGroup(players.length, online);
 
   // Wer wartet, schaut nicht dauernd aufs Display. Ein Beitritt ist die
@@ -93,7 +96,7 @@ export function LobbyScreen() {
   // http://localhost – ein Link oder QR-Code dorthin führt beim Empfänger ins
   // Nichts (siehe `lib/platform.ts`). Dann gilt die öffentliche Adresse.
   const appUrl = isNativeApp() ? LEGAL.url : `${location.origin}${location.pathname}`;
-  const inviteUrl = `${appUrl}#/lobby?code=${party.code}`;
+  const inviteUrl = inviteLink(appUrl, party.code ?? '', party.me.name);
 
   const shareLink = () => {
     const url = inviteUrl;
@@ -137,15 +140,23 @@ export function LobbyScreen() {
 
       <div className="stack-6">
         {returnGame && (
-          <button
-            className="btn btn--plain btn--block"
-            onClick={() => {
-              haptic('tap');
-              backToGame();
-            }}
-          >
-            Zurück zu {returnGame.name} ›
-          </button>
+          <div className="stack-2">
+            <button
+              className={`btn btn--block ${readyForGame ? 'btn--brand' : 'btn--plain'}`}
+              onClick={() => {
+                haptic('tap');
+                backToGame();
+              }}
+            >
+              {readyForGame ? 'Weiter zu' : 'Zurück zu'} {returnGame.name} ›
+            </button>
+            {missing > 0 && (
+              <p className="t-caption t-center" role="status">
+                {returnGame.name} braucht mindestens {returnGame.minPlayers} Leute, es{' '}
+                {plural(missing, 'fehlt', 'fehlen')} noch {missing}.
+              </p>
+            )}
+          </div>
         )}
         {online ? (
           <section className="card card--pad-lg stack-3">
@@ -241,13 +252,15 @@ export function LobbyScreen() {
         {party.notice && <div className="notice notice--neutral" role="status">{party.notice}</div>}
         {party.error && !joinOpen && <div className="notice notice--red" role="alert">{party.error}</div>}
 
+        <BodyCheck />
+
         <GroupLevel players={players} />
 
-        {!online && fragenOffen && players.length > 1 && (
+        {(!online || bodyGuess) && fragenOffen && players.length > 1 && (
           <button
             className="notice notice--mint row"
             style={{ textAlign: 'left', width: '100%' }}
-            onClick={() => setPreloadMode('local')}
+            onClick={() => setPreloadMode(party.mode)}
           >
             <span className="grow">Schon was getrunken, bevor es losging?</span>
             <Icon name="chevronRight" size={17} />
@@ -411,8 +424,8 @@ export function LobbyScreen() {
           }
         }}
       />
-      <AddPlayerSheet open={addOpen} onClose={() => setAddOpen(false)} />
-      <AddPlayerSheet open={editing !== null} onClose={() => setEditing(null)} edit={editing} />
+      <QuickGuests open={addOpen} onClose={() => setAddOpen(false)} need={returnGame?.minPlayers} />
+      <GuestSheet edit={editing} onClose={() => setEditing(null)} />
       <Sheet
         open={!!removing}
         onClose={() => setRemovingId(null)}
@@ -502,197 +515,5 @@ function JoinSheet({
         </p>
       </div>
     </Sheet>
-  );
-}
-
-function AddPlayerSheet({
-  open,
-  onClose,
-  edit,
-}: {
-  open: boolean;
-  onClose: () => void;
-  edit?: GamePlayer | null;
-}) {
-  const submit = useRef<(() => void) | null>(null);
-  // Das Formular lebt nur, solange das Sheet offen ist: jeder neue Gast
-  // startet mit frischen Standardwerten, nichts bleibt vom vorigen hängen.
-  // Beim Bearbeiten sorgt der key dafür, dass die Felder zum richtigen Gast
-  // gehören, auch wenn direkt danach ein anderer geöffnet wird.
-  return (
-    <Sheet
-      open={open}
-      onClose={onClose}
-      title={edit ? `${edit.name} ändern` : 'Mitspieler auf diesem Handy'}
-      // „Fertig" legt an – vorher schloss es nur und der Gast fehlte.
-      action={{ label: 'Fertig', onClick: () => submit.current?.() }}
-    >
-      <GuestForm key={edit?.id ?? 'neu'} onDone={onClose} edit={edit ?? null} submitRef={submit} />
-    </Sheet>
-  );
-}
-
-function GuestForm({
-  onDone,
-  edit,
-  submitRef,
-}: {
-  onDone: () => void;
-  edit?: GamePlayer | null;
-  /** Der Kopf des Sheets speichert: er ruft hierüber das Absenden auf. */
-  submitRef: { current: (() => void) | null };
-}) {
-  const party = useParty();
-  // Beim Bearbeiten stehen die gespeicherten Werte im Formular, sonst die
-  // Standardwerte. Der Trink-Log des Gastes bleibt in beiden Fällen unberührt.
-  const alt = edit?.local?.profile ?? null;
-  const [name, setName] = useState(alt?.name ?? '');
-  // Jeder neue Gast bekommt automatisch eine noch freie Avatarfarbe.
-  const taken = party.players.filter((p) => p.id !== edit?.id).map((p) => p.color);
-  const [color, setColor] = useState<AvatarColor>(
-    () => alt?.color ?? AVATAR_COLORS.find((c) => !taken.includes(c)) ?? 'purple',
-  );
-  const [sex, setSex] = useState<Sex>(alt?.sex ?? 'female');
-  const [weight, setWeight] = useState(alt?.weightKg ?? 65);
-  const [heightCm, setHeightCm] = useState<number | undefined>(alt?.heightCm);
-  const [age, setAge] = useState(alt?.age ?? 25);
-  const [stomach, setStomach] = useState<StomachState>(alt?.stomach ?? 'light');
-  const [targetBac, setTargetBac] = useState(alt?.targetBac ?? DEFAULT_TARGET_BAC);
-  // Die Spielweise steuert die benoetigten Fragen; versteckte Eingaben
-  // bleiben beim Wechsel erhalten, etwa beim Bearbeiten eines Gastes.
-  const [alcoholFree, setAlcoholFree] = useState(alt?.alcoholFree ?? false);
-  const [driver, setDriver] = useState(alt?.designatedDriver ?? false);
-  const [drinkId, setDrinkId] = useState(edit?.local?.drinkId ?? 'beer-pils');
-  const effectiveDry = alcoholFree || driver || age < MIN_AGE_ALCOHOL;
-  const mode = driver ? 'driver' : effectiveDry ? 'dry' : 'alcohol';
-  const setMode = (next: string) => {
-    setDriver(next === 'driver');
-    setAlcoholFree(next !== 'alcohol');
-  };
-
-  const submit = () => {
-    // Bewusst kein Spread aus dem eigenen Profil: ein Gast erbt nichts vom
-    // Host. Alles, was das Formular nicht fragt, ist ein App-Standardwert.
-    const profile: Profile = {
-      name: name.trim() || 'Gast',
-      color,
-      sex,
-      age,
-      weightKg: weight,
-      heightCm,
-      stomach,
-      targetBac,
-      alcoholFree: effectiveDry,
-      designatedDriver: driver,
-    };
-    const drink = effectiveDry ? 'soft' : drinkId;
-    if (edit) party.updateLocalPlayer(edit.id, { name: profile.name, color, profile, drinkId: drink });
-    else party.addLocalPlayer({ name: profile.name, color, profile, drinkId: drink });
-    haptic('success');
-    onDone();
-  };
-  submitRef.current = submit;
-
-  const who = name.trim() || 'Der Gast';
-
-  return (
-    <div className="stack">
-      <p className="t-sub t-balance">
-        {edit
-          ? 'Änderungen gelten ab der nächsten Ansage. Was diese Person heute schon getrunken hat, bleibt erhalten.'
-          : 'Für Pass-&-Play: Die App rechnet auch für diese Person die richtige Menge aus. Was du nicht angibst, rechnet sie mit Standardwerten. Alles bleibt auf diesem Gerät und wird beim Schließen der App nicht gespeichert.'}
-      </p>
-      <input className="input" aria-label="Name" placeholder="Name" maxLength={16} value={name} onChange={(e) => setName(e.target.value)} />
-      <div className="row" style={{ justifyContent: 'center' }}>
-        <Avatar name={name || 'Gast'} color={color} size="lg" />
-      </div>
-      <ColorPicker value={color} onChange={setColor} />
-
-      <div className="field" role="group" aria-label="Alter">
-        <span className="field__label">Alter</span>
-        <Stepper label="Alter" value={age} onChange={setAge} min={MIN_AGE_APP} max={99} unit="Jahre" />
-      </div>
-      <div className="field" role="group" aria-label="Spielweise">
-        <span className="field__label">Wie spielt {name.trim() || 'die Person'} heute?</span>
-        <Segmented
-          value={mode}
-          onChange={setMode}
-          options={[
-            ...(age >= MIN_AGE_ALCOHOL ? [{ value: 'alcohol', label: 'Mit Alkohol' }] : []),
-            { value: 'dry', label: 'Alkoholfrei' },
-            { value: 'driver', label: 'Ich fahre' },
-          ]}
-        />
-      </div>
-      {effectiveDry ? (
-        <div className="notice notice--neutral">{driver ? `${who} fährt heute und trinkt alkoholfrei mit.` : age < MIN_AGE_ALCOHOL ? `Unter ${MIN_AGE_ALCOHOL}: ${who} trinkt alkoholfrei mit.` : `${who} trinkt alkoholfrei mit.`}</div>
-      ) : (
-        <>
-          <div className="list-header t-upper">Körperdaten</div>
-          <Segmented<Sex> value={sex} onChange={setSex} options={[
-            { value: 'male', label: 'Männlich' }, { value: 'female', label: 'Weiblich' }, { value: 'diverse', label: 'Divers' },
-          ]} />
-          <div className="field" role="group" aria-label="Gewicht">
-            <span className="field__label">Gewicht</span>
-            <Stepper label="Gewicht" value={weight} onChange={setWeight} min={35} max={200} unit="kg" />
-          </div>
-          <div className="field" role="group" aria-label="Körpergröße">
-            <span className="field__label">Körpergröße (optional)</span>
-            <OptionalStepper label="Körpergröße" value={heightCm} onChange={setHeightCm} defaultValue={175}
-              addLabel="+ Körpergröße angeben (genauer)" removeLabel="Ohne Körpergröße rechnen"
-              min={140} max={215} unit="cm" />
-          </div>
-          <div className="field">
-            <span className="field__label">Magen</span>
-            <Segmented<StomachState> value={stomach} onChange={setStomach} options={[
-              { value: 'empty', label: 'Leer' }, { value: 'light', label: 'Snack' }, { value: 'full', label: 'Satt' },
-            ]} />
-          </div>
-          <div className="field">
-            <span className="field__label">Getränk: {findDrink(drinkId).name}</span>
-            <div className="drinkgrid">
-              {DRINK_CATALOG.filter((d) => d.abvPercent > 0).map((d) => (
-                <button
-                  key={d.id}
-                  className={`drinktile pressable ${drinkId === d.id ? 'drinktile--on' : ''}`}
-                  aria-pressed={drinkId === d.id}
-                  onClick={() => setDrinkId(d.id)}
-                >
-                  <DrinkPhoto id={d.id} fallback={d.icon} />
-                  <span className="drinktile__name">{d.name}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-          <div className="targetpick">
-            <div className="t-upper">Zielpegel</div>
-            <div className="targetpick__value t-mono-num">{formatBac(targetBac)}</div>
-            <input
-              className="slider"
-              type="range"
-              aria-label="Zielpegel"
-              min={MIN_TARGET_BAC * 100}
-              max={MAX_TARGET_BAC * 100}
-              step={5}
-              value={targetBac * 100}
-              onChange={(e) => setTargetBac(Number(e.target.value) / 100)}
-            />
-          </div>
-        </>
-      )}
-      {edit && (
-        <button
-          className="btn btn--danger btn--block"
-          onClick={() => {
-            haptic('warn');
-            if (!confirm(`${edit.name} entfernen? Dabei gehen alle für ${edit.name} eingetragenen Getränke verloren.`)) return;
-            party.removeLocalPlayer(edit.id);
-            onDone();
-          }}
-        >
-          Entfernen
-        </button>
-      )}
-    </div>
   );
 }

@@ -2698,7 +2698,7 @@ body:has(.native-tabbar-anchor) .updatebar {
   gap: var(--s-4);
   /* Ohne Mindesthöhe greift `margin-top: auto` am Startknopf nicht und er
      klebt am Text statt am Daumen. */
-  min-height: calc(100dvh - var(--safe-top) - var(--tabbar-space));
+  min-height: 100dvh;
 }
 /* Der Farbraum des Spiels hinter der ganzen Seite. Hell bleibt es Papier,
    dort färbt der Ton nur den Titel. */
@@ -2718,7 +2718,9 @@ body:has(.native-tabbar-anchor) .updatebar {
    den Farbraum aus. Beim Öffnen hebt sich der Abzug von der Wand an. */
 .detailbuehne {
   position: relative;
-  height: min(60vh, 500px);
+  /* Das Foto gibt nach, nicht der Text: Was unter dem Titel steht, soll ohne
+     Scrollen über dem Startknopf Platz haben. */
+  height: clamp(190px, calc(100dvh - 480px), 480px);
   margin: calc(-1 * (var(--safe-top) + var(--s-3))) calc(-1 * var(--s-4)) 0;
   overflow: hidden;
   animation: abzug-heben 0.5s var(--ease-emph) both;
@@ -2861,6 +2863,29 @@ body:has(.native-tabbar-anchor) .updatebar {
   position: sticky;
   bottom: calc(var(--tabbar-space) + var(--s-3));
   z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+/* Bleibt auf kleinen Handys doch etwas unter dem Knopf, läuft es weich aus,
+   statt hart abgeschnitten zu werden. */
+.detailstart::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -20px calc(-1 * var(--s-4)) calc(-1 * (var(--tabbar-space) + var(--s-3)));
+  /* Unten wieder weich: Dort beginnt der Schatten der Tab-Leiste. */
+  background: linear-gradient(
+    180deg,
+    transparent,
+    var(--welt-grund) 28px calc(100% - 72px),
+    transparent
+  );
+  pointer-events: none;
+}
+.detailstart .detailhinweis {
+  text-align: center;
+  text-wrap: balance;
 }
 
 /* In der Lobby stehen nur die passenden Vorschlaege – drei schmale Spalten
@@ -2946,3 +2971,90 @@ body:has(.native-tabbar-anchor) .updatebar {
   touch-action: pan-y pinch-zoom;
 }
 
+
+/* ---------- Leute schnell eintragen ---------- */
+.schnellgast {
+  display: flex;
+  gap: var(--s-2);
+}
+.schnellgast .input {
+  flex: 1;
+  min-width: 0;
+}
+.schnellgast .btn {
+  flex: none;
+  width: 54px;
+  padding: 0;
+}
+.schnellgast__zeile {
+  gap: var(--s-2);
+  padding: var(--s-2) var(--s-2) var(--s-2) var(--s-4);
+}
+.schnellgast__name {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  text-align: left;
+}
+.schnellgast__name > :last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.schnellgast__art {
+  flex: none;
+  display: flex;
+  padding: 2px;
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+.schnellgast__art button {
+  width: 44px;
+  height: 40px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  color: var(--label-3);
+}
+.schnellgast__art button[aria-pressed='true'] {
+  background: var(--surface-solid);
+  color: var(--brand);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+.schnellgast__weg {
+  flex: none;
+  width: 40px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  color: var(--label-3);
+}
+
+/* ---------- Einladung und Werte nachtragen ---------- */
+.einladung__code {
+  color: var(--label-2);
+  font-size: var(--t-subhead);
+}
+.einladung__code strong {
+  color: var(--brand);
+  letter-spacing: 2px;
+}
+.einladung__name {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+.einladung h1:focus {
+  outline: none;
+}
+.einladung__offen,
+.koerpercheck__fehlt {
+  color: var(--orange);
+}
+.koerpercheck {
+  width: 100%;
+  text-align: left;
+}

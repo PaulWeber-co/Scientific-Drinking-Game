@@ -106,6 +106,55 @@ describe('Wer aus der Runde ohne eigene Geräte', () => {
   });
 });
 
+describe('Wer aus der Runde: wer hat die meisten Finger?', () => {
+  it('zählt je Runde einmal und nimmt nur Leute aus der Runde an', () => {
+    const players = runde(4);
+    const start = mostLikely.createState(players);
+    expect(tun(start, { type: 'pickMost', targets: [] }, players)).toBe(start);
+    expect(tun(start, { type: 'pickMost', targets: ['fremd'] }, players)).toBe(start);
+    let s = tun(start, { type: 'pickMost', targets: ['p1', 'p2', 'fremd'] }, players);
+    expect(s).toMatchObject({ phase: 'result', picked: ['p1', 'p2'], tally: { p1: 1, p2: 1 }, votes: {} });
+    expect(tun(s, { type: 'pickMost', targets: ['p3'] }, players), 'kein zweites Mal').toBe(s);
+    s = tun(s, { type: 'next' }, players);
+    expect(s.picked).toBeUndefined();
+    s = tun(s, { type: 'pickMost', targets: ['p1'] }, players);
+    expect(s.tally).toEqual({ p1: 2, p2: 1 });
+  });
+
+  it('tauscht eine unpassende Frage, ohne dass sie als gespielt zählt', () => {
+    const players = runde(3);
+    const start = mostLikely.createState(players);
+    const s = tun(start, { type: 'skipPrompt' }, players);
+    expect(s.prompt).toBe(start.deck[0]);
+    expect(s.round).toBe(1);
+  });
+
+  it('nennt auf dem Knopf, wen es trifft, und leert die Auswahl zur nächsten Frage', () => {
+    const players = runde(3);
+    const initial = mostLikely.createState(players);
+    function Harness() {
+      const [s, setS] = useState(initial);
+      const Game = mostLikely.Component;
+      return (
+        <PartyCtx.Provider value={{ me, players } as unknown as PartyValue}>
+          <Game state={s} players={players} me={me} isHost online={false}
+            dispatch={(a: GameActionInput) => setS((cur) => tun(cur, a, players))} quit={() => {}} />
+        </PartyCtx.Provider>
+      );
+    }
+    render(<MemoryRouter><Harness /></MemoryRouter>);
+    expect(screen.getByRole('button', { name: 'Wen trifft es?' })).toBeDisabled();
+    fireEvent.click(screen.getByRole('button', { name: 'Gast 1' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Paul' }));
+    expect(screen.getByRole('button', { name: 'Paul und Gast 1 trinken' })).toBeEnabled();
+    fireEvent.click(screen.getByRole('button', { name: 'Paul' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Gast 1 trinkt' }));
+    expect(screen.queryByText('Keine einzige Stimme diese Runde.')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: /Nächste Frage/ }));
+    expect(screen.getByRole('button', { name: 'Wen trifft es?' })).toBeDisabled();
+  });
+});
+
 describe('Wer aus der Runde: Ablauf an einem geteilten Handy', () => {
   it('laeuft vom Fingerzaehlen bis zum Endstand durch', () => {
     // "kurz" statt "endlos", damit die Partie tatsaechlich im Endstand endet
@@ -141,6 +190,7 @@ describe('Wer aus der Runde: Ablauf an einem geteilten Handy', () => {
 
     for (let runde_ = 1; runde_ <= goal!; runde_++) {
       // Auf drei zeigen: Paul bekommt zwei Finger, Gast 1 einen.
+      if (runde_ === 1) fireEvent.click(screen.getByRole('button', { name: 'Finger genau zählen' }));
       fireEvent.click(screen.getByRole('button', { name: `Mehr Finger bei ${players[0].name}` }));
       fireEvent.click(screen.getByRole('button', { name: `Mehr Finger bei ${players[0].name}` }));
       fireEvent.click(screen.getByRole('button', { name: `Mehr Finger bei ${players[1].name}` }));
@@ -179,6 +229,7 @@ describe('Wer aus der Runde: Ablauf an einem geteilten Handy', () => {
         <Harness />
       </MemoryRouter>,
     );
+    fireEvent.click(screen.getByRole('button', { name: 'Finger genau zählen' }));
     fireEvent.click(screen.getByRole('button', { name: `Weniger Finger bei ${players[0].name}` }));
     expect(screen.getByText('Insgesamt eingetragen: 0 von 3')).toBeTruthy();
   });
