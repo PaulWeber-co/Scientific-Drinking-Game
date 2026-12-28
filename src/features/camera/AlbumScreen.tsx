@@ -120,10 +120,15 @@ export function AlbumScreen() {
           </section>
         )}
 
+        {hasShared && gruppen.length > 0 && <h2 className="t-title2 album__deine">Deine Bilder</h2>}
         {gruppen.map(([nightId, bilder]) => (
           <section key={nightId ?? 'current'} className="stack-3">
             <div className="row-between">
-              <h2 className="t-title2">{titelFor(nightId)}</h2>
+              {hasShared ? (
+                <h3 className="t-headline">{titelFor(nightId)}</h3>
+              ) : (
+                <h2 className="t-title2">{titelFor(nightId)}</h2>
+              )}
               <span className="t-caption">
                 {bilder.length} {plural(bilder.length, 'Bild', 'Bilder')}
               </span>

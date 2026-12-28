@@ -64,6 +64,8 @@ export interface PhotoShare {
   state: 'queued' | 'up' | 'removed';
   /** Qualitätswert fürs Best-of, 0 bis 1. */
   q: number;
+  /** Farbprobe für die Wartezeit – siehe `features/album/tone.ts`. */
+  tone?: string;
 }
 
 /** Hilfsdateien eines Bildes fürs gemeinsame Album: volle Fassung ohne Korn, Vorschau. */

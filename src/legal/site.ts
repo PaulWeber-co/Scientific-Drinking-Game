@@ -130,7 +130,7 @@ export const LEGAL: LegalConfig = {
     {
       label: 'Gemeinsames Album (nur Bilder, die du in einer Online-Lobby mit der Einwegkamera machst)',
       provider: 'Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland',
-      data: 'Je Bild: eine verkleinerte Fassung (höchstens 1080 × 1620 Pixel, meist 100–350 KB), ein Vorschaubild (320 Pixel kurze Kante) und die Angaben, wer es gemacht hat (Spitzname, Avatarfarbe, Kennung des Profilbilds) – alles Ende-zu-Ende verschlüsselt (AES-256-GCM). Den Schlüssel haben nur die Geräte der Runde; Google und wir sehen nur verschlüsselte Zeichen. Unverschlüsselt sind lediglich Aufnahme- und Entwicklungszeitpunkt, die Größe der Daten, eine zufällige Kennung je Bild sowie die IP-Adresse der Verbindung',
+      data: 'Je Bild: eine verkleinerte Fassung (höchstens 1080 × 1620 Pixel, meist 100–350 KB), ein Vorschaubild (320 Pixel kurze Kante), 24 grobe Farbflächen für die Wartezeit und die Angaben, wer es gemacht hat (Spitzname, Avatarfarbe, Kennung des Profilbilds) – alles Ende-zu-Ende verschlüsselt (AES-256-GCM). Den Schlüssel haben nur die Geräte der Runde; Google und wir sehen nur verschlüsselte Zeichen. Unverschlüsselt sind lediglich Aufnahme- und Entwicklungszeitpunkt, die Größe der Daten, eine zufällige Kennung je Bild sowie die IP-Adresse der Verbindung',
       purpose:
         'Damit alle aus der Runde am nächsten Morgen sehen und sichern können, was in der Nacht fotografiert wurde – gebündelt nach Person. Die Bilder werden nur von den Geräten derselben Runde geladen und erst nach dem Entwickeln angezeigt.',
       legalBasis:
@@ -185,7 +185,7 @@ export const LEGAL: LegalConfig = {
       key: 'sdg.film',
       label: 'Einwegkamera und Album',
       content:
-        'Nur die Angaben ZU den Bildern: Aufnahmezeit, Entwicklungszeitpunkt, Dateiname, der Abend, zu dem sie gehören, und – bei Bildern aus einer Online-Lobby – Kennung und Status der Kopie im gemeinsamen Album. Die Bilder selbst liegen als Dateien im Speicher der App. Ohne Lobby werden sie weder hochgeladen noch ausgewertet; in einer Lobby misst die App vor dem Hochladen nur Schärfe und Belichtung, um ein „Best-of" vorzuschlagen.',
+        'Nur die Angaben ZU den Bildern: Aufnahmezeit, Entwicklungszeitpunkt, Dateiname, der Abend, zu dem sie gehören, und – bei Bildern aus einer Online-Lobby – Kennung und Status der Kopie im gemeinsamen Album. Die Bilder selbst liegen als Dateien im Speicher der App. Ohne Lobby werden sie weder hochgeladen noch ausgewertet; in einer Lobby misst die App vor dem Hochladen nur Schärfe, Belichtung und die groben Farben – für das „Best-of" und die Farbflächen, die bis zum Entwickeln zu sehen sind.',
       retention:
         'Bilder verschwinden mit ihrem Abend – gelöscht, verdrängt oder über „Alles zurücksetzen".',
     },

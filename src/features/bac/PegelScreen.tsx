@@ -171,6 +171,7 @@ export function PegelScreen() {
               <span className="chip__text">{drink.name}</span>
             </button>
           </div>
+          <DriverCard />
           {log.length ? (
             <div className="list">
               {/* Nach Uhrzeit, nicht nach Eingabe: ein nachgetragener
@@ -210,7 +211,7 @@ export function PegelScreen() {
                   </div>
                 ))}
             </div>
-          ) : (
+          ) : profile.designatedDriver ? null : (
             <div className="notice notice--neutral">
               Noch nichts getrunken. Trinkansagen aus den Spielen landen automatisch hier.
             </div>
@@ -249,8 +250,6 @@ export function PegelScreen() {
             <BacChart points={series} now={now} target={profile.targetBac} />
           </section>
         )}
-
-        <DriverCard />
 
         {/* Eingeklappt, bis jemand fahren muss: sonst nimmt die Rechnung
             jedem den Platz, der heute gar nicht fährt. */}

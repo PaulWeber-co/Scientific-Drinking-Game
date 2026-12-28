@@ -1,5 +1,6 @@
 import { DISPOSABLE, addGrain, applyFilmLook, photoFormat, viewfinderCrop } from './filmLook';
 import { scoreFrame } from '../album/score';
+import { toneOf } from '../album/tone';
 
 /** Was beim Auslösen entsteht. */
 export interface DevelopedFrame {
@@ -16,6 +17,8 @@ export interface SharedFrame {
   thumb: Blob;
   /** Qualitätswert fürs Best-of, 0 bis 1. */
   score: number;
+  /** 24 Farbflächen, die beim Warten auf der Leine hängen – siehe `tone.ts`. */
+  tone: string;
 }
 
 /** Kurze Kante der Vorschau. Reicht für ein Dreierraster auf jedem Telefon. */
@@ -91,7 +94,12 @@ async function sharedFrame(canvas: HTMLCanvasElement): Promise<SharedFrame | und
   const pixels = sctx.getImageData(0, 0, small.width, small.height);
   const thumb = await encode(small, 0.7);
   if (!thumb) return undefined;
-  return { full, thumb, score: scoreFrame(pixels.data, small.width, small.height) };
+  return {
+    full,
+    thumb,
+    score: scoreFrame(pixels.data, small.width, small.height),
+    tone: toneOf(pixels.data, small.width, small.height),
+  };
 }
 
 function encode(canvas: HTMLCanvasElement, quality: number): Promise<Blob | null> {

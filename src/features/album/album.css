@@ -1,8 +1,8 @@
 /* ==========================================================================
    Gemeinsames Album – als Film
-   Die Einwegkamera belichtet, das Labor entwickelt, der Leuchttisch zeigt.
-   Drei Lichter tragen die Seite: Rotlicht (noch im Labor), Leuchttisch
-   (entwickelt) und das warme Papier der Abzüge.
+   Die Einwegkamera belichtet, über Nacht trocknet es, der Leuchttisch zeigt.
+   Drei Lichter tragen die Seite: der Himmel über der Leine (entwickelt
+   noch), der Leuchttisch (fertig) und das warme Papier der Abzüge.
    ========================================================================== */
 
 .salbum {
@@ -36,11 +36,6 @@
   color: var(--brand-ink);
   background: var(--brand);
 }
-.salbum__stand--labor {
-  color: #ffd9d2;
-  background: #8f140b;
-  box-shadow: 0 0 12px rgba(255, 50, 30, 0.45);
-}
 .salbum__titel {
   font-family: var(--font-display);
   font-weight: 400;
@@ -69,21 +64,6 @@
   text-align: center;
   padding-top: var(--s-4);
 }
-.salbum__zu {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  padding-top: var(--s-2);
-}
-.salbum__zu .labor {
-  margin-bottom: var(--s-2);
-}
-.salbum__leer-dose {
-  width: 210px;
-  margin: var(--s-4) 0 var(--s-2);
-  rotate: -4deg;
-}
 .salbum__nachzuegler {
   display: flex;
   align-items: center;
@@ -94,9 +74,7 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #ff3b22;
-  box-shadow: 0 0 8px rgba(255, 50, 30, 0.9);
-  animation: glimmen 2.4s ease-in-out infinite;
+  background: var(--brand);
 }
 
 /* ---------- Der Abzug im Album ---------- */
@@ -222,214 +200,310 @@
   }
 }
 
-/* ---------- Im Labor: Rotlicht, Entwicklerbad, Laboruhr ---------- */
-.labor {
-  position: relative;
-  width: 100%;
-  height: 372px;
-  border-radius: 26px;
+/* ---------- Über Nacht: die Abzüge trocknen auf der Leine ---------- */
+.latent {
+  position: absolute;
+  inset: 0;
   overflow: hidden;
-  isolation: isolate;
-  background: radial-gradient(120% 75% at 50% 0%, #8a130a 0%, #3a0603 48%, #110101 100%);
-  box-shadow:
-    inset 0 0 0 1px rgba(255, 120, 100, 0.14),
-    0 24px 60px rgba(0, 0, 0, 0.45);
+  background: #cdbfa6;
 }
-.labor__licht {
+.latent__farbe {
   position: absolute;
-  inset: -30% -20% 25%;
-  z-index: 0;
-  background: radial-gradient(closest-side at 50% 32%, rgba(255, 40, 18, 0.55), transparent 75%);
-  animation: glimmen 4.6s ease-in-out infinite;
+  inset: -14%;
+  background-size: 100% 100%;
+  filter: blur(9px) saturate(1.15);
 }
-/* Eine Dunkelkammerlampe atmet nicht gleichmäßig – ab und zu zuckt sie. */
-@keyframes glimmen {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  46% {
-    opacity: 0.74;
-  }
-  48% {
-    opacity: 0.5;
-  }
-  50% {
-    opacity: 0.82;
-  }
-}
-.labor__lampe {
+.latent__milch {
   position: absolute;
-  top: 0;
-  left: 50%;
-  translate: -50% 0;
-  z-index: 3;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  inset: 0;
+  background: linear-gradient(160deg, #efe4cf, #cdbfa6);
+  transition: opacity 2s linear;
 }
-.labor__kabel {
-  width: 2px;
-  height: 26px;
-  background: #2b0c08;
-}
-.labor__gehaeuse {
-  width: 96px;
-  height: 34px;
-  border-radius: 48px 48px 5px 5px / 34px 34px 5px 5px;
-  background: linear-gradient(180deg, #3a2722, #150c0a 70%);
-  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.08);
-}
-.labor__glas {
-  width: 80px;
-  height: 9px;
-  margin-top: -1px;
-  border-radius: 0 0 6px 6px;
-  background: #ff3b22;
-  box-shadow:
-    0 0 20px 5px rgba(255, 55, 30, 0.85),
-    0 0 80px 26px rgba(255, 30, 10, 0.4);
-  animation: glimmen 4.6s ease-in-out infinite;
-}
-.labor__bad {
-  position: absolute;
-  left: 50%;
-  bottom: 86px;
-  translate: -50% 0;
-  z-index: 1;
-  width: min(84%, 330px);
-  height: 186px;
-  overflow: hidden;
-  border: 2px solid rgba(255, 190, 175, 0.2);
-  border-top: 0;
-  border-radius: 4px 4px 30px 30px / 4px 4px 24px 24px;
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0.05), transparent 24%, transparent 72%, rgba(255, 255, 255, 0.07));
-}
-/* Der Rand oben: eine schmale Ellipse aus Glas. */
-.labor__bad::before {
+.latent::after {
   content: '';
   position: absolute;
-  left: 0;
-  right: 0;
-  top: -5px;
-  height: 12px;
+  inset: 0;
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.16) 0 22%, transparent 42%);
+}
+
+.salbum.salbum--nachts {
+  max-width: none;
+  padding-bottom: 0;
+}
+.nachts {
+  --himmel-hell: #fff8ec;
+  --himmel-dunkel: #17203d;
+  margin: calc(-1 * (var(--safe-top) + var(--s-3))) calc(var(--s-4) * -1) 0;
+  position: relative;
+  isolation: isolate;
+  min-height: 100dvh;
+  overflow: hidden;
+  display: flex;
+}
+.nachts__himmel,
+.nachts__himmel > i,
+.nachts__sterne {
+  position: absolute;
+  inset: 0;
+}
+.nachts__himmel {
+  z-index: -1;
+}
+.nachts__himmel > i {
+  transition: opacity 2s linear;
+}
+.nachts__sterne {
+  bottom: 38%;
+}
+.nachts__sterne > b {
+  position: absolute;
   border-radius: 50%;
-  border: 2px solid rgba(255, 200, 190, 0.22);
+  background: #fff;
 }
-.labor__dose {
-  position: absolute;
-  left: 9%;
-  width: 82%;
-  top: 34px;
-  animation: schaukeln 3.8s ease-in-out infinite;
+.nachts__sterne > .funkelt {
+  animation: funkeln 4.5s ease-in-out var(--v) infinite alternate;
 }
-@keyframes schaukeln {
-  0%,
-  100% {
-    transform: translateY(0) rotate(-1.8deg);
-  }
-  50% {
-    transform: translateY(7px) rotate(1.4deg);
-  }
-}
-.labor__fluessig {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 60%;
-  z-index: 1;
-  background: linear-gradient(180deg, rgba(190, 30, 14, 0.42), rgba(70, 6, 3, 0.88));
-  -webkit-backdrop-filter: blur(0.8px) saturate(1.25);
-  backdrop-filter: blur(0.8px) saturate(1.25);
-}
-.labor__welle {
-  position: absolute;
-  left: 0;
-  bottom: calc(100% - 1px);
-  width: 200%;
-  height: 12px;
-  fill: rgba(190, 30, 14, 0.42);
-  animation: welle 3.4s linear infinite;
-}
-@keyframes welle {
+@keyframes funkeln {
   to {
-    transform: translateX(-50%);
+    opacity: 0.12;
   }
 }
-.labor__blase {
+.nachts__sonne {
   position: absolute;
-  z-index: 2;
-  left: var(--x);
-  bottom: 10px;
-  width: var(--s);
-  height: var(--s);
+  width: min(160vw, 760px);
+  aspect-ratio: 1;
+  left: 74%;
+  top: 40%;
   border-radius: 50%;
-  border: 1.5px solid rgba(255, 214, 200, 0.75);
-  background: radial-gradient(circle at 34% 30%, rgba(255, 255, 255, 0.7), transparent 50%);
-  box-shadow: 0 0 6px rgba(255, 120, 100, 0.35);
-  opacity: 0;
-  animation: blubb var(--d) ease-in var(--t) infinite;
+  background: radial-gradient(
+    circle,
+    #fffbe9 0 7%,
+    rgba(255, 214, 140, 0.9) 11%,
+    rgba(255, 160, 80, 0.38) 30%,
+    transparent 66%
+  );
+  transition:
+    transform 2s linear,
+    opacity 2s linear;
 }
-@keyframes blubb {
-  0% {
-    opacity: 0;
-    transform: translate(0, 0) scale(0.6);
-  }
-  14% {
-    opacity: 0.9;
-  }
-  60% {
-    transform: translate(5px, -64px) scale(1);
-  }
-  86% {
-    opacity: 0.85;
-  }
-  100% {
-    opacity: 0;
-    transform: translate(-3px, -102px) scale(1.15);
-  }
-}
-.labor__spiegel {
+.nachts__dunst {
   position: absolute;
-  z-index: 3;
-  top: 10px;
-  bottom: 16px;
-  left: 6%;
-  width: 6%;
-  border-radius: 40px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.02));
-  pointer-events: none;
+  inset: auto 0 0;
+  height: 46%;
+  background: linear-gradient(180deg, transparent, rgba(6, 8, 22, 0.62));
+  transition: opacity 2s linear;
 }
-.labor__uhr {
-  position: absolute;
-  left: 50%;
-  bottom: 20px;
-  translate: -50% 0;
-  z-index: 3;
+.nachts__inhalt {
+  width: 100%;
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding: calc(var(--safe-top) + var(--s-3)) var(--s-4) calc(var(--safe-bottom) + 52px);
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 3px;
-  padding: 8px 20px 9px;
-  border-radius: 12px;
-  background: linear-gradient(180deg, #1d1210, #0a0505);
+}
+.nachts .navbar,
+.nachts .navbar .btn {
+  color: var(--himmel-hell);
+  transition: color 0.6s linear;
+}
+.nachts--obenhell .navbar,
+.nachts--obenhell .navbar .btn {
+  color: var(--himmel-dunkel);
+}
+.nachts .navbar {
+  margin-bottom: 0;
+}
+.nachts__leinen {
+  position: relative;
+  aspect-ratio: 390 / 372;
+  margin-inline: calc(var(--s-4) * -1);
+}
+.nachts__leinen > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: rgba(240, 228, 210, 0.7);
+  stroke-width: 1.4;
+}
+.nachts--obenhell .nachts__leinen > svg {
+  stroke: rgba(38, 44, 74, 0.6);
+}
+.haengt {
+  position: absolute;
+  aspect-ratio: 1 / 1.42;
+  transform-origin: 50% -4px;
+  animation: wehen var(--d) ease-in-out var(--v) infinite alternate;
+  will-change: transform;
+}
+@keyframes wehen {
+  from {
+    transform: rotate(-1.7deg);
+  }
+  to {
+    transform: rotate(1.9deg);
+  }
+}
+.haengt__papier {
+  position: absolute;
+  inset: 0;
+  border-radius: 3px;
+  padding: 6% 6% 20%;
+  background: linear-gradient(170deg, #fbf7ef, #e9e1d3);
+  box-shadow: 0 14px 26px rgba(5, 6, 20, 0.34);
+}
+.haengt__papier > .latent {
+  position: relative;
+  display: block;
+  inset: auto;
+  height: 100%;
+}
+.haengt__nacht {
+  position: absolute;
+  inset: 0;
+  border-radius: 3px;
+  background: #070a1c;
+  transition: opacity 2s linear;
+}
+.haengt__klammer {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: -10px;
+  width: 7px;
+  height: 22px;
+  margin-left: -3.5px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #e2b98a, #a97a4b);
+}
+.haengt__klammer::after {
+  content: '';
+  position: absolute;
+  inset: 8px 0 auto;
+  height: 2.5px;
+  background: rgba(60, 36, 16, 0.55);
+}
+.haengt--fern .haengt__klammer {
+  transform: scale(0.65);
+}
+.nachts__text {
+  margin-top: auto;
+  padding: var(--s-6) var(--s-2) 0;
+  color: var(--himmel-hell);
+  transition: color 0.6s linear;
+}
+.nachts--untenhell .nachts__text {
+  color: var(--himmel-dunkel);
+}
+.nachts__text h1 {
+  font-size: 40px;
+  line-height: 1.04;
+  font-weight: 750;
+  letter-spacing: -1.2px;
+  outline: none;
+}
+.nachts__text p {
+  margin-top: 10px;
+  font-size: 18px;
+  line-height: 1.4;
+  opacity: 0.9;
+}
+.nachts .nachts__vorschau {
+  margin-top: var(--s-5);
+  color: inherit;
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+/* ---------- Album-Tab: jeder Abend ein Stapel Abzüge ---------- */
+.stapelwand {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 30px 14px;
+}
+.stapel {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  text-align: center;
+}
+.stapel__bilder {
+  margin-top: 6px;
+  display: block;
+  position: relative;
+  height: 206px;
+  margin-bottom: 14px;
+}
+.stapel__abzug {
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  width: 128px;
+  height: 186px;
+  margin-left: -64px;
+  padding: 5px 5px 17px;
+  border-radius: 3px;
+  background: linear-gradient(170deg, #fbf7ef, #e9e1d3);
   box-shadow:
-    inset 0 0 0 1px rgba(255, 90, 70, 0.2),
-    0 10px 22px rgba(0, 0, 0, 0.5);
+    0 18px 34px -14px rgba(0, 0, 0, 0.7),
+    0 5px 12px rgba(0, 0, 0, 0.28);
+  transition: transform 0.6s cubic-bezier(0.25, 1.35, 0.45, 1);
 }
-.labor__uhrtitel {
-  font: 700 9px ui-monospace, 'SF Mono', Menlo, monospace;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  color: rgba(255, 125, 105, 0.65);
+[data-theme='light'] .stapel__abzug {
+  box-shadow:
+    0 16px 28px -14px rgba(60, 36, 14, 0.5),
+    0 3px 9px rgba(60, 36, 14, 0.2);
 }
-.labor__ziffern {
-  font: 700 28px/1 ui-monospace, 'SF Mono', Menlo, monospace;
-  letter-spacing: 2px;
-  font-variant-numeric: tabular-nums;
-  color: #ff3b2a;
-  text-shadow: 0 0 10px rgba(255, 50, 30, 0.85);
+.stapel__abzug:nth-child(1) {
+  transform: rotate(var(--a)) translate(-7px, 2px);
+}
+.stapel__abzug:nth-child(2) {
+  transform: rotate(var(--b)) translate(7px, 0);
+}
+.stapel:active .stapel__abzug:nth-child(1),
+.stapel.is-offen .stapel__abzug:nth-child(1) {
+  transform: rotate(-14deg) translate(-24px, 2px);
+}
+.stapel:active .stapel__abzug:nth-child(2),
+.stapel.is-offen .stapel__abzug:nth-child(2) {
+  transform: rotate(12deg) translate(24px, 0);
+}
+.stapel:active .stapel__abzug:nth-child(3),
+.stapel.is-offen .stapel__abzug:nth-child(3) {
+  transform: translateY(-10px) scale(1.04);
+}
+.stapel__abzug > .latent,
+.stapel__foto {
+  position: relative;
+  display: block;
+  inset: auto;
+  height: 100%;
+  overflow: hidden;
+}
+.stapel__foto > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: einblenden 0.4s linear both;
+}
+.stapel__titel {
+  display: block;
+  font-size: var(--t-headline);
+  font-weight: 650;
+  letter-spacing: -0.2px;
+}
+.stapel__zeile {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--t-footnote);
+  color: var(--label-2);
+}
+.stapel__zeile--bald {
+  color: var(--brand);
 }
 
 /* ---------- Abrollen: das Album geht auf ---------- */

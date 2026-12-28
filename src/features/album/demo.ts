@@ -1,9 +1,10 @@
 import { applyFilmLook, DISPOSABLE } from '../camera/filmLook';
 import type { SharedPhoto } from './server';
+import { toneOf } from './tone';
 
 /**
  * Ein Beispielalbum ohne Datenbank – unter `#/album/geteilt/demo`, noch im
- * Labor unter `#/album/geteilt/demo-labor`.
+ * Trocknen unter `#/album/geteilt/demo-labor`.
  *
  * Damit lässt sich das Album ansehen, ohne erst eine Runde
  * mit fünf Telefonen zu starten. Die Bilder werden gezeichnet: Lichter,
@@ -11,7 +12,7 @@ import type { SharedPhoto } from './server';
  */
 
 export const DEMO_ID = 'demo';
-/** Dasselbe Beispiel, aber noch im Labor – zeigt, wie das Warten aussieht. */
+/** Dasselbe Beispiel, aber noch auf der Leine – zeigt, wie das Warten aussieht. */
 export const DEMO_LAB_ID = 'demo-labor';
 
 export function isDemoId(id: string): boolean {
@@ -62,10 +63,27 @@ export function demoIndex(now: number = Date.now(), locked = false): SharedPhoto
         pid: p.pid,
         c: p.c,
         q: Math.round((0.35 + r() * 0.6) * 1000) / 1000,
+        tone: demoTone(n),
       });
     }
   }
   return out.sort((a, b) => a.at - b.at);
+}
+
+/** Eine Farbprobe wie von einem Bild aus der Bar: dunkler Rand, warmes Licht, bunte Shirts. */
+function demoTone(seed: number): string {
+  const r = rng(seed * 97 + 13);
+  const px = new Uint8ClampedArray(4 * 6 * 4);
+  const lamp = [220 + r() * 35, 120 + r() * 60, 40 + r() * 50];
+  const shirt = [r() * 200, r() * 130, r() * 170];
+  for (let i = 0; i < 24; i++) {
+    const row = i >> 2;
+    const mid = i % 4 === 1 || i % 4 === 2;
+    const base = row < 2 ? lamp : row < 4 && mid ? [214, 150, 112] : shirt;
+    const light = (mid ? 0.95 : 0.5) * (0.65 + r() * 0.35);
+    px.set([base[0] * light, base[1] * light, base[2] * light, 255], i * 4);
+  }
+  return toneOf(px, 4, 6);
 }
 
 const drawn = new Map<string, Promise<Blob>>();
