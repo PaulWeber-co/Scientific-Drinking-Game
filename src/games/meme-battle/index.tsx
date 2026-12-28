@@ -69,6 +69,15 @@ function MemeBattleGame(props: GameRuntime<State>) {
     for (const id of roundTemplates.split(',').filter(Boolean)) new Image().src = memeUrl(id);
   }, [roundTemplates]);
 
+  // Jeder Abschnitt beginnt oben. Beim Texten schiebt die Tastatur die Seite
+  // hoch, und ohne das stünde man beim Abstimmen mitten im ersten Meme.
+  const showing = state?.showing;
+  const round = state?.round;
+  useEffect(() => {
+    const page = document.scrollingElement;
+    if (page) page.scrollTop = 0;
+  }, [phase, round, showing]);
+
   const lastSent = useRef(0);
   const resend = isHost ? RESEND_MS.host : RESEND_MS.guest;
 

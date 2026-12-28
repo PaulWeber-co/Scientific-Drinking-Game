@@ -418,4 +418,22 @@ describe('Meme-Duell zu zweit: Oberfläche', () => {
     expect(screen.getByText(/Berta sieht die eigene Menge/)).toBeInTheDocument();
     expect(document.querySelector('.md-print--winner')).toBeNull();
   });
+
+  it('beginnt das Abstimmen oben, auch wenn man beim Texten gescrollt hat', () => {
+    const page = document.documentElement;
+    Object.defineProperty(document, 'scrollingElement', { value: page, configurable: true });
+    const Game = memeBattle.Component;
+    const view = (state: State) => (
+      <MemoryRouter>
+        <PartyCtx.Provider value={{ me: zwei[0], players: zwei } as unknown as PartyValue}>
+          <Game state={state} players={zwei} me={zwei[0]} isHost online dispatch={vi.fn()} quit={vi.fn()} />
+        </PartyCtx.Provider>
+      </MemoryRouter>
+    );
+    const { rerender } = render(view(reduce(createState(zwei), { type: 'start', by: 'p0' }, zwei)));
+    page.scrollTop = 400;
+    rerender(view(abstimmung()));
+    expect(screen.getByText('Welches ist besser?')).toBeInTheDocument();
+    expect(page.scrollTop).toBe(0);
+  });
 });
