@@ -8,6 +8,8 @@
     "dev": "vite",
     "build": "tsc -b --noEmit && vite build",
     "preview": "vite preview",
+    "dev:v2": "vite --config vite.v2.config.ts",
+    "build:v2": "vite build --config vite.v2.config.ts && node scripts/v2-einzeldatei.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc -b --noEmit",

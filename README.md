@@ -9,6 +9,9 @@ mit dem Ziel, einen angenehmen Pegel zu erreichen und zu **halten**, statt ihn z
 Ausgelegt auf **2–16 Spieler** (die volle Auswahl ab vier), entweder mit einem geteilten
 Handy oder mit einer Lobby, in der jede Person ihr eigenes Gerät benutzt.
 
+> **Pegel 2.0** ist als spielbarer Prototyp dabei: ohne Trinkfokus, mit sieben eigenen Spielen.
+> Konzept: [`docs/v2/KONZEPT.md`](docs/v2/KONZEPT.md), starten mit `npm run dev:v2`.
+
 ---
 
 ## Was drin ist
